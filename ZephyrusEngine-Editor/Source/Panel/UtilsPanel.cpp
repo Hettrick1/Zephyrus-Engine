@@ -125,11 +125,11 @@ void UtilsPanel::DrawDropDownButton(const ImVec2& pWindowSize)
     float x = ImGui::GetCursorPosX();
     float y = ImGui::GetCursorPosY();
 
-    ImVec2 size(20, 30);
+    ImVec2 size(20.0f, 30.0f);
     ImVec2 popupPos;
 
-    popupPos.x = pWindowSize.x * 0.5 - 30;
-    popupPos.y = pWindowSize.y + 54.5;
+    popupPos.x = pWindowSize.x * 0.5f - 30.0f;
+    popupPos.y = pWindowSize.y + 54.5f;
 
     Zephyrus::Assets::ITexture2D* arrowTex = AssetsManager::GetInstance().LoadTexture(TEX_ARROWDOWN_ICON);
     mMyIcon = (ImTextureID)(intptr_t)arrowTex->GetHandle();

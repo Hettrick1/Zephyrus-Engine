@@ -26,7 +26,7 @@ namespace Zephyrus::Render {
 
 		std::vector<Matrix4DRow> mBoxesWithMatrices; // deprecated
 
-		std::vector<Zephyrus::Debug::PersistantDebugBox> mPersistantBoxes;
+		std::vector<Zephyrus::Debug::PersistentDebugBox> mPersistantBoxes;
 
 		unsigned mNbOfLineVertices = 0;
 		unsigned mNbOfBoxVertices = 0;
@@ -435,7 +435,7 @@ namespace Zephyrus::Render {
 			{
 				Matrix4DRow wt = box.WorldTransform;
 
-				glLineWidth(box.LineWidth);
+				glLineWidth((GLfloat)box.LineWidth);
 
 				mDebugShaderProgram->setMatrix4Row("uWorldTransform", wt);
 				mDebugShaderProgram->setMatrix4Row("uViewProj", mView * mProj);
@@ -566,12 +566,12 @@ namespace Zephyrus::Render {
 		mImpl->mNeedRecomputeArrowBuffer = true;
 	}
 
-	void DebugRenderer::AddPersistantDebugBox(const Zephyrus::Debug::PersistantDebugBox& pBox)
+	void DebugRenderer::AddPersistantDebugBox(const Zephyrus::Debug::PersistentDebugBox& pBox)
 	{
 		mImpl->mPersistantBoxes.push_back(pBox);
 	}
 
-	void DebugRenderer::RemovePersistantDebugBox(const Zephyrus::Debug::PersistantDebugBox& pBox)
+	void DebugRenderer::RemovePersistantDebugBox(const Zephyrus::Debug::PersistentDebugBox& pBox)
 	{
 		std::erase(mImpl->mPersistantBoxes, pBox);
 	}

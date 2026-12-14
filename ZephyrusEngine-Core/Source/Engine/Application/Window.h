@@ -4,24 +4,29 @@
 #include "Vector2D.h"
 #include "Log.h"
 
-/**
- * @brief Manages an SDL window and its dimensions for the editor.
- */
-namespace Zephyrus::Application {
+namespace Zephyrus::Application 
+{
+	/// Represents a GLFW window and its dimensions.
 	class Window
 	{
 	public:
-		Window(int pWidth = 800, int pHseight = 700, bool pIsResizable = false, bool pFullscreen = false); // Constructs a window with the given width and height.
+		/// Constructs a window.
+		Window(int pWidth = 800, int pHseight = 700, bool pIsResizable = false, bool pFullscreen = false);
 		Window(const Window&) = delete;
 		void operator = (const Window&) = delete;
 
-		Vector2D GetDimensions() const; // Returns the current window dimensions.
+		/// Returns the current window dimensions.
+		Vector2D GetDimensions() const;
+		/// Sets the window dimensions.
 		void SetDimensions(const Vector2D& pDimensions);
 
-		GLFWwindow* GetGlfwWindow() const; // Returns the underlying SDL_Window pointer.
+		/// Returns the underlying GLFW window.
+		GLFWwindow* GetGlfwWindow() const;
 
-		bool Open(const std::string& pTitle); // Opens the SDL window.
-		void Close(); // Closes and destroys the SDL window.
+		/// Opens the window.
+		bool Open(const std::string& pTitle);
+		/// Closes and destroys the window.
+		void Close();
 
 	private:
 		GLFWwindow* mGlfwWindow = nullptr;
@@ -29,4 +34,5 @@ namespace Zephyrus::Application {
 		bool mResizable = false;
 		bool mFullscreen = false;
 	};
+
 }

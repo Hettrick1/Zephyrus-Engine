@@ -1,11 +1,6 @@
 #pragma once
 
-#include "IActionListener.h"
 #include "Component.h"
-
-using Zephyrus::Inputs::IActionListener;
-using Zephyrus::Inputs::InputAction;
-using Zephyrus::Inputs::ActionType;
 
 namespace Zephyrus::Inputs
 {
@@ -20,7 +15,7 @@ using Zephyrus::Inputs::Axis2DAction;
 
 namespace Zephyrus::ActorComponent
 {
-	class DoomPC : public IActionListener, public Component
+	class DoomPC : public Component
 	{
 	public:
 		DoomPC(Actor* pOwner, int pUpdateOrder = 100);
@@ -41,9 +36,6 @@ namespace Zephyrus::ActorComponent
 		void Rotate(Vector2D axis);
 		void Shoot();
 		
-		void OnActionStarted(InputAction* action) override;
-		void OnActionTriggered(InputAction* action) override;
-		void OnActionEnded(InputAction* action) override;
 	public:
 		void Update() override;
 	private:

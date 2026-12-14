@@ -33,8 +33,8 @@ namespace Zephyrus::Render {
 		void AddDebugBox(const Zephyrus::Debug::DebugBox& pBox, int index = -1);
 		void AddDebugArrow(const Zephyrus::Debug::Debug2DArrow& pBox, int index = -1);
 
-		void AddPersistantDebugBox(const Zephyrus::Debug::PersistantDebugBox& pBox);
-		void RemovePersistantDebugBox(const Zephyrus::Debug::PersistantDebugBox& pBox);
+		void AddPersistantDebugBox(const Zephyrus::Debug::PersistentDebugBox& pBox);
+		void RemovePersistantDebugBox(const Zephyrus::Debug::PersistentDebugBox& pBox);
 
 		void DrawSelectedBox(const Matrix4DRow& pWorldTransform);
 

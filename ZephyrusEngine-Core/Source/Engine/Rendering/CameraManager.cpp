@@ -19,7 +19,7 @@ void CameraManager::AddCamera(CameraComponent* pCam)
     if (std::find(mCameras.begin(), mCameras.end(), pCam) == mCameras.end())
     {
         mCameras.push_back(pCam);
-        if (pCam->usage == CameraUsage::Game)
+        if (pCam->mUsage == CameraUsage::Game)
         {
             mActiveCamera = pCam;
         }
@@ -58,7 +58,7 @@ void CameraManager::OnPlay()
     {
         for (auto* cam : mCameras)
         {
-            if (cam->usage == CameraUsage::Game)
+            if (cam->mUsage == CameraUsage::Game)
             {
                 mActiveCamera = cam;
                 break;

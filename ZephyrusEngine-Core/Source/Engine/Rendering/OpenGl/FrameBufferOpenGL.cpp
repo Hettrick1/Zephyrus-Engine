@@ -89,7 +89,7 @@ void FrameBufferOpenGL::Init()
         index++;
     }
 
-    glDrawBuffers(drawBuffers.size(), drawBuffers.data());
+    glDrawBuffers((GLsizei)drawBuffers.size(), drawBuffers.data());
 
     if (mDepthAttachement.mTextureAttachement != 0)
     {

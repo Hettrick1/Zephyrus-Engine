@@ -16,7 +16,7 @@ namespace Zephyrus::ActorComponent
 		bool mShowNodeConnections = false;
 		bool mShowNodePos = true;
 		bool mShowAgentCollision = false;
-		Debug::PersistantDebugBox mDebugBoxBackup = Debug::PersistantDebugBox(Matrix4DRow::Identity, Vector3D(0.0, 0.0, 1.0));
+		Debug::PersistentDebugBox mDebugBoxBackup = Debug::PersistentDebugBox(Matrix4DRow::Identity, Vector3D(0.0, 0.0, 1.0));
 	};
 
 	NavGridVolumeComponent::NavGridVolumeComponent(Actor* pOwner)
@@ -67,7 +67,7 @@ namespace Zephyrus::ActorComponent
 		wt = Matrix4DRow::CreateScale(mImpl->mGridSize * 2.0f);
 		wt *= Matrix4DRow::CreateTranslation(GetWorldPosition());
 
-		Debug::PersistantDebugBox box = Debug::PersistantDebugBox(wt, Vector3D(0.0, 0.0, 1.0));
+		Debug::PersistentDebugBox box = Debug::PersistentDebugBox(wt, Vector3D(0.0, 0.0, 1.0));
 
 		mOwner->GetSceneContext()->GetRenderer()->GetDebugRenderer()->AddPersistantDebugBox(box);
 		mImpl->mDebugBoxBackup = box;
@@ -100,7 +100,7 @@ namespace Zephyrus::ActorComponent
 		wt = Matrix4DRow::CreateScale(mImpl->mGridSize * 2.0f);
 		wt *= Matrix4DRow::CreateTranslation(GetWorldPosition());
 
-		Debug::PersistantDebugBox box = Debug::PersistantDebugBox(wt, Vector3D(0.0, 0.0, 1.0));
+		Debug::PersistentDebugBox box = Debug::PersistentDebugBox(wt, Vector3D(0.0, 0.0, 1.0));
 
 		if (box != mImpl->mDebugBoxBackup)
 		{

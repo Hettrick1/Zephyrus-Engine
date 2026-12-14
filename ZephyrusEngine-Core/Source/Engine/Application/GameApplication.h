@@ -12,12 +12,11 @@
 #include <iostream>
 #include <vector>
 
-/**
- * @brief Main class responsible for managing the game loop, window, rendering, input, and scene.
- */
 using Zephyrus::Inputs::InputManager;
 
-namespace Zephyrus::Application {
+namespace Zephyrus::Application 
+{
+	/// Represents the application that manages the game loop, window, rendering, input, and scene.
 	class GameApplication
 	{
 	private:
@@ -29,21 +28,28 @@ namespace Zephyrus::Application {
 		std::string mStartMapId;
 		bool mIsRunning = true;
 	public:
+		/// Constructs the application.
 		GameApplication(const std::string& pTitle, const std::string& pGameConfigFile);
+		/// Destructs the application.
 		~GameApplication();
 
-		// Initializes the game systems and window
+		/// Initializes the game systems and window.
 		void Initialize();
+		/// Initializes the editor configuration.
 		void InitializeEditorConfig();
 
-		// Main game loop
+		/// Runs the main game loop.
 		void Loop();
 
+		/// Updates the game.
 		void Update();
+		/// Renders the game.
 		void Render();
+		/// Processes the inputs.
 		void Input();
 
-		// Closes and cleans up the game
+		/// Closes and cleans up the game.
 		void Close();
 	};
+
 }

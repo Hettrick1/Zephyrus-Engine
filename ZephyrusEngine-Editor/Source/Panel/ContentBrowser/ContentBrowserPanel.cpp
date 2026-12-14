@@ -231,7 +231,7 @@ void ContentBrowserPanel::DrawDirectoryTree(const std::string& folderPath)
 
 void ContentBrowserPanel::DrawDirectoryContent()
 {
-    int columns = ImGui::GetContentRegionAvail().x / 120;
+    int columns = static_cast<int>(ImGui::GetContentRegionAvail().x / 120);
     columns = std::max<int>(1, columns);
     
     ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(10, 10));

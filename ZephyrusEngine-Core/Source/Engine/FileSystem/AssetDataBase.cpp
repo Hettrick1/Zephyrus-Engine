@@ -92,7 +92,7 @@ std::string AssetDataBase::CreateMetaFromFile(const std::filesystem::path& pFile
     std::string id = uuids::to_string(uuids::uuid_system_generator{}());
         
     writer->WriteString("id", id);
-    writer->WriteInt("version", 1.0);
+    writer->WriteInt("version", 1);
         
     writer->SaveDocument(metaPath.string());
 

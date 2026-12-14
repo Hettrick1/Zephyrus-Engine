@@ -1,11 +1,6 @@
 #pragma once
 
 #include "Component.h"
-#include "IActionListener.h"
-
-using Zephyrus::Inputs::IActionListener;
-using Zephyrus::Inputs::InputAction;
-using Zephyrus::Inputs::ActionType;
 
 namespace Zephyrus::Inputs
 {
@@ -19,7 +14,7 @@ using Zephyrus::Inputs::BooleanActions;
 using Zephyrus::Inputs::Axis2DAction;
 
 namespace Zephyrus::ActorComponent {
-	class EditorControllerComponent : public Component, IActionListener
+	class EditorControllerComponent : public Component
 	{
 	private:
 		float mSpeed = 10.0;

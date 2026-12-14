@@ -2,7 +2,7 @@
 #include "RendererOpenGl.h"
 #include "SpriteComponent.h"
 #include "MeshComponent.h"
-#include "TransformComponent.h"
+#include "Transform.h"
 #include "Maths.h"
 #include "Actor.h"
 #include "glew.h"

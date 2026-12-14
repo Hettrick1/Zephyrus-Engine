@@ -2,7 +2,9 @@
 
 namespace Zephyrus::Debug
 {
-    enum class LogType {
+    /// Defines the types of a log message.
+    enum class LogType 
+    {
         ZLT_INFO,
         ZLT_LOAD,
         ZLT_WARN,
@@ -10,17 +12,19 @@ namespace Zephyrus::Debug
         ZLT_ASSERT
     };
 
-    enum class Logger {
+    /// Defines the sources of a log message.
+    enum class Logger 
+    {
         ZP_ZEPHYRUS,
-        ZP_APP,
+        ZP_EDITOR,
         ZP_GAME
     };
 
+    /// Represents a log message.
     struct ZPMessage
     {
-        std::string pTexte;
-        LogType pType;
-        Logger pLogger;
+        std::string text;
+        LogType type;
+        Logger logger;
     };
-
 }

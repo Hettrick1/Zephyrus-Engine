@@ -42,26 +42,6 @@ namespace Zephyrus::ActorComponent
 		mPressEnter = new Zephyrus::UI::HudText(mOwner->GetSceneContext(), "Press Enter To Begin", Vector2D(0.0f, -800.0f), 1.0f, Vector4D(1.0, 1.0, 1.0, 0.0), Zephyrus::UI::TextAlignment::CENTER);
 	}
 
-	void DoomMenuPC::OnActionStarted(InputAction* action)
-	{
-		// if (action->GetType() == ActionType::Boolean)
-		// {
-		// 	BooleanActions* Triggeredaction = static_cast<BooleanActions*>(action);
-		// 	if (Triggeredaction && Triggeredaction->GetName() == "Play")
-		// 	{
-		// 		mOwner->GetSceneContext()->LoadSceneWithFile("../Content/Maps/LevelDoom.zpmap");
-		// 	}
-		// }
-	}
-
-	void DoomMenuPC::OnActionTriggered(InputAction* action)
-	{
-	}
-
-	void DoomMenuPC::OnActionEnded(InputAction* action)
-	{
-	}
-
 	void DoomMenuPC::Update()
 	{
 		Component::Update();

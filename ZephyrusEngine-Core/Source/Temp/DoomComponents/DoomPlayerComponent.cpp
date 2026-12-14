@@ -188,7 +188,7 @@ namespace Zephyrus::ActorComponent
 				auto enemyComp = hit.HitActor->GetComponentOfType<DoomEnemyComponent>();
 				if (enemyComp != nullptr)
 				{
-					enemyComp->TakeDamage(gunDamages, static_cast<int>(mWeapon));
+					enemyComp->TakeDamage(static_cast<int>(gunDamages), static_cast<int>(mWeapon));
 				}
 			}
 

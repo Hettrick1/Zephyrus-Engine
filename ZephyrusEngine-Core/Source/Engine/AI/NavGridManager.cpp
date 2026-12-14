@@ -123,9 +123,9 @@ namespace Zephyrus::AI
 
 		debugRenderer->FlushDebugElements();
 
-		for (int y = 0; y < mImpl->mNumPointsY; ++y) 
+		for (unsigned int y = 0; y < mImpl->mNumPointsY; ++y) 
 		{
-			for (int x = 0; x < mImpl->mNumPointsX; ++x) 
+			for (unsigned int x = 0; x < mImpl->mNumPointsX; ++x)
 			{
 				// je fais un big line trace ca me retourne tous les hits
 				// je get la normale du hit, si elle est trop horizontale ca veut dire que mon agent pourra pas passer
@@ -423,8 +423,8 @@ namespace Zephyrus::AI
 			int nx = node.gridX + dir[0];
 			int ny = node.gridY + dir[1];
 
-			if (nx >= 0 && nx < mNumPointsX && ny >= 0 && ny < mNumPointsY) {
-				int neighborIndex = ny * mNumPointsX + nx;
+			if (nx >= 0 && nx < (int)mNumPointsX && ny >= 0 && ny < (int)mNumPointsY) {
+				int neighborIndex = ny * (int)mNumPointsX + nx;
 				GridNode& neighbor = mGrid[neighborIndex];
 
 				if (!neighbor.isWalkable)

@@ -90,7 +90,7 @@ namespace Zephyrus::Debug
         case Logger::ZP_ZEPHYRUS:
             output << "[ ZEPHYRUS - ";
             break;
-        case Logger::ZP_APP:
+        case Logger::ZP_EDITOR:
             output << "[ EDITOR - ";
             break;
         case Logger::ZP_GAME:
@@ -111,9 +111,9 @@ namespace Zephyrus::Debug
             for (auto* listener : mListeners)
             {
                 ZPMessage message;
-                message.pTexte = output.str();
-                message.pLogger = logger;
-                message.pType = level;
+                message.text = output.str();
+                message.logger = logger;
+                message.type = level;
 
                 listener->OnLogMessage(message);
             }

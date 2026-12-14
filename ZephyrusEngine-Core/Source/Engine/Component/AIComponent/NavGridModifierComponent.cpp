@@ -12,7 +12,7 @@ namespace Zephyrus::ActorComponent
 	{
 		NavGridModifierComponent::Impl() = default;
 		Vector3D mVolumeSize{ 10.0f, 10.0f, 10.0f };
-		Debug::PersistantDebugBox mDebugBoxBackup = Debug::PersistantDebugBox(Matrix4DRow::Identity, Vector3D(0.0, 0.0, 1.0));
+		Debug::PersistentDebugBox mDebugBoxBackup = Debug::PersistentDebugBox(Matrix4DRow::Identity, Vector3D(0.0, 0.0, 1.0));
 		Physics::OrientedBoundingBox mObb = Physics::OrientedBoundingBox(0, 0, Matrix4DRow::Identity);
 
 		float mWeight = 1.0f;
@@ -52,7 +52,7 @@ namespace Zephyrus::ActorComponent
 		wt *= rotationMatrix;
 		wt *= Matrix4DRow::CreateTranslation(GetWorldPosition());
 
-		Debug::PersistantDebugBox box = Debug::PersistantDebugBox(wt, Vector3D(0.0, 0.0, 1.0));
+		Debug::PersistentDebugBox box = Debug::PersistentDebugBox(wt, Vector3D(0.0, 0.0, 1.0));
 
 		mOwner->GetSceneContext()->GetRenderer()->GetDebugRenderer()->AddPersistantDebugBox(box);
 		mImpl->mDebugBoxBackup = box;
@@ -75,7 +75,7 @@ namespace Zephyrus::ActorComponent
 		wt *= rotationMatrix;
 		wt *= Matrix4DRow::CreateTranslation(GetWorldPosition());
 
-		Debug::PersistantDebugBox box = Debug::PersistantDebugBox(wt, Vector3D(0.0, 0.0, 1.0));
+		Debug::PersistentDebugBox box = Debug::PersistentDebugBox(wt, Vector3D(0.0, 0.0, 1.0));
 
 		if (box != mImpl->mDebugBoxBackup)
 		{

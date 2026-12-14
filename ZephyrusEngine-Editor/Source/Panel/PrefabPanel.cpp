@@ -31,15 +31,15 @@ void PrefabPanel::Draw()
 	Zephyrus::Assets::ITexture2D* arrowTex = AssetsManager::GetInstance().LoadTexture(TEX_PREFAB36_ICON);
 	ImTextureID myIcon = (ImTextureID)(intptr_t)arrowTex->GetHandle();
 
-	ImVec2 iconSize(36, 36);
-	ImVec2 buttonSize(330, 48);
+	ImVec2 iconSize(36.0f, 36.0f);
+	ImVec2 buttonSize(330.0f, 48.0f);
 
 	ImGuiWindow* window = ImGui::GetCurrentWindow();
 	ImVec2 pos = ImGui::GetCursorScreenPos();
 	ImVec2 windowSize = ImGui::GetContentRegionAvail();
 
-	pos.x += (windowSize.x * 0.5 - buttonSize.x * 0.5) + 5;
-	pos.y += 20;
+	pos.x += (windowSize.x * 0.5f - buttonSize.x * 0.5f) + 5.0f;
+	pos.y += 20.0f;
 
 	ImGui::SetCursorScreenPos(pos);
 

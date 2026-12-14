@@ -76,10 +76,10 @@ namespace Zephyrus::ActorComponent {
 
 			std::string MainMenuPngID = "e89d92d8-11f6-47a6-a6d8-48c8486cd80d";
 			Assets::ITexture2D* damageIndicator = Zephyrus::Assets::AssetsManager::GetInstance().LoadTexture(MainMenuPngID);
-			mCrossHair = new Zephyrus::UI::HudImage(mOwner->GetSceneContext(), damageIndicator, Vector2D(0, 0), 0.03);
+			mCrossHair = new Zephyrus::UI::HudImage(mOwner->GetSceneContext(), damageIndicator, Vector2D(0, 0), 0.03f);
 			mCrossHair->SetTint(Vector4D(1.0, 1.0, 1.0, 1.0));
 
-			mFpsText = new UI::HudText(mOwner->GetSceneContext(), "AAAAAAAAA", Vector2D(-1900.0f, 1000.0f), 0.5f, Vector4D(1, 0, 1, 1));
+			mFpsText = new UI::HudText(mOwner->GetSceneContext(), "AAAAAAAAA", Vector2D(-1900.0f, 1000.0f), 0.5f, Vector4D(1.0f, 0.0f, 1.0f, 1.0f));
 			mFpsText->SetDrawOrder(101.0f);
 		}
 	}

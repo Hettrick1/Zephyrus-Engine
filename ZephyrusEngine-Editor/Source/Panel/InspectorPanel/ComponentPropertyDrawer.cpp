@@ -21,7 +21,8 @@
 #include <windows.h>
 #include <shellapi.h>
 #endif
-
+namespace Zephyrus
+{
 ComponentPropertyDrawer::ComponentPropertyDrawer()
 {
 	mPropertySetters[PropertyType::Float] = [this](const std::string& i, const PropertyDescriptor& p, float lw, float iw) { return SetPropertyFloat(i, p, lw, iw); };
@@ -1931,4 +1932,5 @@ bool ComponentPropertyDrawer::SetPropertyShader(const std::string& pIndex, const
 		ImGui::PopStyleColor();
 	}
 	return true;
+}
 }
