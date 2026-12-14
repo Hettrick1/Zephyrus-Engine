@@ -91,12 +91,12 @@ namespace Zephyrus::Inputs
 
                     if (anyPressed)
                     {
-                        if (!b->IsDown) { b->IsDown = true; b->TriggerStarted(); }
+                        if (!b->mIsDown) { b->mIsDown = true; b->TriggerStarted(); }
                         b->TriggerTriggered();
                     }
                     else
                     {
-                        if (b->IsDown) { b->IsDown = false; b->TriggerReleased(); }
+                        if (b->mIsDown) { b->mIsDown = false; b->TriggerReleased(); }
                     }
                 }
                 break;
@@ -122,12 +122,12 @@ namespace Zephyrus::Inputs
 
                     if (total != 0.0f)
                     {
-                        if (!a->IsDown) { a->IsDown = true; a->TriggerStarted(); }
+                        if (!a->mIsDown) { a->mIsDown = true; a->TriggerStarted(); }
                         a->TriggerTriggered(total);
                     }
                     else
                     {
-                        if (a->IsDown) { a->IsDown = false; a->TriggerReleased(); }
+                        if (a->mIsDown) { a->mIsDown = false; a->TriggerReleased(); }
                     }
                 }
                 break;
@@ -136,7 +136,7 @@ namespace Zephyrus::Inputs
                 {
                     auto* a = static_cast<InputActionAxis2D*>(act);
                     Vector2D total { 0.0f, 0.0f };
-                    if (a->IsMouseAxis)
+                    if (a->mIsMouseAxis)
                     {
                         OnMouseMove();
                     }
@@ -159,12 +159,12 @@ namespace Zephyrus::Inputs
 
                     if (total.x != 0.0f || total.y != 0.0f)
                     {
-                        if (!a->IsDown) { a->IsDown = true; a->TriggerStarted(); }
+                        if (!a->mIsDown) { a->mIsDown = true; a->TriggerStarted(); }
                         a->TriggerTriggered(total);
                     }
                     else
                     {
-                        if (a->IsDown) { a->IsDown = false; a->TriggerReleased(); }
+                        if (a->mIsDown) { a->mIsDown = false; a->TriggerReleased(); }
                     }
                 }
                 break;
@@ -191,7 +191,7 @@ namespace Zephyrus::Inputs
         // Update mouse pos
         mMousePos += delta;
 
-        if (isMouseRelative)
+        if (mIsMouseRelative)
         {
             int w, h;
             glfwGetWindowSize(mWindow, &w, &h);
@@ -204,7 +204,7 @@ namespace Zephyrus::Inputs
        // Send delta to all mouse axes
        for (auto& [name, act] : mActions)
        {
-           if (act->GetType() == ActionType::Axis2D && act->IsMouseAxis)
+           if (act->GetType() == ActionType::Axis2D && act->mIsMouseAxis)
            {
                auto* axis = static_cast<InputActionAxis2D*>(act.get());
             

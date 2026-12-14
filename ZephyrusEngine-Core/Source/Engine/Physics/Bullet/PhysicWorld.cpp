@@ -54,18 +54,18 @@ namespace Zephyrus::Physics
         }
     }
 
-    void PhysicWorld::AddGhostObject(btGhostObject* ghost)
+    void PhysicWorld::AddGhostObject(btGhostObject* pGhost)
     {
         mWorld->addCollisionObject(
-            ghost,
+            pGhost,
             btBroadphaseProxy::SensorTrigger,
             btBroadphaseProxy::AllFilter
         );
     }
 
-    void PhysicWorld::RemoveGhostObject(btGhostObject* ghost)
+    void PhysicWorld::RemoveGhostObject(btGhostObject* pGhost)
     {
-        mWorld->removeCollisionObject(ghost);
+        mWorld->removeCollisionObject(pGhost);
     }
 
     void PhysicWorld::AddRigidbody(BulletRigidbodyComponent* pRigidbody)

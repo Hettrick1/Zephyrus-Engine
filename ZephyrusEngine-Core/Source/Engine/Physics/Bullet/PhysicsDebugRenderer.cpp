@@ -12,11 +12,11 @@ namespace Zephyrus::Physics
     PhysicsDebugRenderer::PhysicsDebugRenderer()
         : mDebugMode{ DBG_DrawWireframe }
     {
-        glGenVertexArrays(1, &vao);
-        glGenBuffers(1, &vbo);
+        glGenVertexArrays(1, &mVao);
+        glGenBuffers(1, &mVbo);
 
-        glBindVertexArray(vao);
-        glBindBuffer(GL_ARRAY_BUFFER, vbo);
+        glBindVertexArray(mVao);
+        glBindBuffer(GL_ARRAY_BUFFER, mVbo);
         glBufferData(GL_ARRAY_BUFFER, 0, nullptr, GL_DYNAMIC_DRAW);
 
         glEnableVertexAttribArray(0);
@@ -46,30 +46,30 @@ namespace Zephyrus::Physics
         mLines.push_back(to.z());
     }
 
-    void PhysicsDebugRenderer::DrawDebug(const Matrix4DRow& view, const Matrix4DRow& projection)
+    void PhysicsDebugRenderer::DrawDebug(const Matrix4DRow& pView, const Matrix4DRow& pProjection)
     {
         if (!mWorld) return;
         glEnable(GL_DEPTH_TEST);
         mWorld->GetWorld()->debugDrawWorld();
-        FlushDraw(view, projection);
+        FlushDraw(pView, pProjection);
         glDisable(GL_DEPTH_TEST);
     }
 
-    void PhysicsDebugRenderer::FlushDraw(const Matrix4DRow& view, const Matrix4DRow& projection)
+    void PhysicsDebugRenderer::FlushDraw(const Matrix4DRow& pView, const Matrix4DRow& pProjection)
     {
         if (mLines.empty() || !mWorld) return;
 
         glLineWidth(3);
 
-        glBindBuffer(GL_ARRAY_BUFFER, vbo);
+        glBindBuffer(GL_ARRAY_BUFFER, mVbo);
         glBufferData(GL_ARRAY_BUFFER, mLines.size() * sizeof(float), mLines.data(), GL_DYNAMIC_DRAW);
 
-        glBindVertexArray(vao);
+        glBindVertexArray(mVao);
         mDebugShaderProgram->Use();
         
         auto wt = Matrix4DRow::Identity;
         mDebugShaderProgram->setVector3f("uColor", Vector3D(0.0, 1.0, 0));
-        mDebugShaderProgram->setMatrix4Row("uViewProj", view * projection);
+        mDebugShaderProgram->setMatrix4Row("uViewProj", pView * pProjection);
         mDebugShaderProgram->setMatrix4Row("uWorldTransform", wt);
         glDrawArrays(GL_LINES, 0, static_cast<GLsizei>(mLines.size() / 3));
         glBindVertexArray(0);

@@ -16,7 +16,7 @@ namespace Zephyrus::Factory
     public:
 
         /// Constructs a component factory.
-        explicit ComponentFactory();
+        ComponentFactory();
         /// Destructs the component factory.
         ~ComponentFactory() = default;
 

@@ -20,8 +20,8 @@ namespace Zephyrus::ActorComponent
 	{
 
 		auto& mouseAxis = mOwner->GetSceneContext()->GetInputManager()->CreateAxis2D("Mouse");
-		mouseAxis.IsMouseAxis = true;
-		mouseAxis.OnTriggered = [this](Vector2D delta){ Rotate(delta); };
+		mouseAxis.mIsMouseAxis = true;
+		mouseAxis.mOnTriggered = [this](Vector2D delta){ Rotate(delta); };
 		mOwner->GetSceneContext()->GetInputManager()->SetCursorRelative(true);
 
 		auto& moveAxis = mOwner->GetSceneContext()->GetInputManager()->CreateAxis2D("Movement");
@@ -29,7 +29,7 @@ namespace Zephyrus::ActorComponent
 		moveAxis.BindKeyValue(GLFW_KEY_S, {0.0f, -1.0f});
 		moveAxis.BindKeyValue(GLFW_KEY_A, {-1.0f, 0.0f});
 		moveAxis.BindKeyValue(GLFW_KEY_D, {1.0f, 0.0f});
-		moveAxis.OnTriggered = [this](Vector2D delta){ Move(delta); };
+		moveAxis.mOnTriggered = [this](Vector2D delta){ Move(delta); };
 	}
 
 	DoomPC::~DoomPC()

@@ -76,18 +76,16 @@ namespace Zephyrus::Factory {
             reader->EndObjectArray();
         }
 
-        //AttachComponentToParent(actor);
-        
         ZP_LOAD("Prefab " + actor->GetName() + " loaded");
 
         pScene->AddActor(actor);
         return actor;
     }
 
-    std::vector<std::string> PrefabFactory::GetPrefabFiles(const std::string& folderPath)
+    std::vector<std::string> PrefabFactory::GetPrefabFiles(const std::string& pFolderPath)
     {
         std::vector<std::string> prefabs;
-        for (const auto& entry : std::filesystem::directory_iterator(folderPath))
+        for (const auto& entry : std::filesystem::directory_iterator(pFolderPath))
         {
             if (entry.is_regular_file())
             {
@@ -101,9 +99,9 @@ namespace Zephyrus::Factory {
         return prefabs;
     }
 
-    Component* PrefabFactory::CreateAndAttachComponent(Serialization::IDeserializer& reader,Actor* actor, bool doDeserialize)
+    Component* PrefabFactory::CreateAndAttachComponent(Serialization::IDeserializer& pReader,Actor* pActor, bool pDoDeserialize)
     {
-        auto typeOpt = reader.ReadString("type");
+        auto typeOpt = pReader.ReadString("type");
         if (!typeOpt)
         {
             ZP_EDITOR_ERROR("Component type is missing !");
@@ -111,50 +109,50 @@ namespace Zephyrus::Factory {
         }
         std::string type = *typeOpt;
 
-        Component* c = mComponentFactory->Create(type, actor);
+        Component* c = mComponentFactory->Create(type, pActor);
         if (!c)
         {
             ZP_EDITOR_ERROR("Component " + type + " is invalid !");
             return nullptr;
         }
 
-        if (auto id = reader.ReadString("componentId"))
+        if (auto id = pReader.ReadString("componentId"))
         {
             c->SetId(*id);
         }
 
-        if (auto name = reader.ReadString("componentName"))
+        if (auto name = pReader.ReadString("componentName"))
         {
             c->SetName(*name);
         }
 
-        if (auto parent = reader.ReadString("parentID"))
+        if (auto parent = pReader.ReadString("parentID"))
         {
             mParentMapTemp[c] = *parent;
         }
         
-        if (doDeserialize && reader.BeginObject("properties"))
+        if (pDoDeserialize && pReader.BeginObject("properties"))
         {
-            c->Deserialize(reader);
-            reader.EndObject();
+            c->Deserialize(pReader);
+            pReader.EndObject();
         }
 
-        actor->AddComponent(c);
-        ZP_CORE_LOAD("Component " + type + " loaded and attached to " + actor->GetName());
+        pActor->AddComponent(c);
+        ZP_CORE_LOAD("Component " + type + " loaded and attached to " + pActor->GetName());
 
         return c;
     }
     
-    void PrefabFactory::AddParentToAttach(Component* comp, const std::string& id)
+    void PrefabFactory::AddParentToAttach(Component* pComp, const std::string& pParentId)
     {
-        mParentMapTemp[comp] = id;
+        mParentMapTemp[pComp] = pParentId;
     }
     
-    void PrefabFactory::AttachComponentToParent(Actor* actor)
+    void PrefabFactory::AttachComponentToParent(Actor* pActor)
     {
         for (auto [comp, id] : mParentMapTemp)
         {
-            comp->SetParent(actor->GetComponentWithId(id));
+            comp->SetParent(pActor->GetComponentWithId(id));
         }
         mParentMapTemp.clear();
     }

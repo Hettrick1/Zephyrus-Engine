@@ -11,7 +11,7 @@ namespace Zephyrus::Factory
 		ISceneContext* mSceneContext{ nullptr };
 	public:
 		/// Constructs a scene factory.
-		SceneFactory(ISceneContext* pSceneContext);
+		explicit SceneFactory(ISceneContext* pSceneContext);
 		/// Destructs the scene factory.
 		~SceneFactory() override = default;
 		bool PopulateSceneFromFile(Scene* pSceneRef, const std::string& pFilePath) override;
