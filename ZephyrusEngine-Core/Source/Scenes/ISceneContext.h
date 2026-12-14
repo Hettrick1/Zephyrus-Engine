@@ -33,21 +33,39 @@ namespace Zephyrus::AI
     class NavGridManager;
 }
 
-class CameraManager;
+namespace Zephyrus
+{
+    class CameraManager;
 
-class ISceneContext {
-public:
-    virtual ~ISceneContext() = default;
-    virtual Zephyrus::Physics::PhysicWorld* GetPhysicsWorld() = 0;
-    virtual Zephyrus::Render::IRenderer* GetRenderer() = 0;
-    virtual CameraManager* GetCameraManager() = 0;
-    virtual Zephyrus::Factory::ComponentFactory* GetComponentFactory() = 0;
-    virtual Zephyrus::Factory::IPrefabFactory* GetPrefabFactory() = 0;
-    virtual Zephyrus::Factory::ISceneFactory* GetSceneFactory() = 0;
-    virtual Zephyrus::Scenes::Scene* GetActiveScene() = 0;
-    virtual Zephyrus::Factory::ISerializationFactory* GetSerializationFactory() = 0;
-    virtual Zephyrus::Inputs::InputManager* GetInputManager() = 0;
-    virtual Zephyrus::AI::NavGridManager* GetNavGridManager() = 0;
-    virtual void LoadSceneFromFileId(const std::string& pFilePath, Zephyrus::Render::IRenderer* pRenderer = nullptr, bool pCallPostStart = true) = 0;
-    virtual void SetSceneLoaded(bool pSceneLoaded) = 0;
-};
+    /// Represents the context that gives access to the systems of a scene.
+    class ISceneContext
+    {
+    public:
+        /// Destructs the scene context.
+        virtual ~ISceneContext() = default;
+        /// Returns the physics world.
+        virtual Zephyrus::Physics::PhysicWorld* GetPhysicsWorld() = 0;
+        /// Returns the renderer.
+        virtual Zephyrus::Render::IRenderer* GetRenderer() = 0;
+        /// Returns the camera manager.
+        virtual Zephyrus::CameraManager* GetCameraManager() = 0;
+        /// Returns the component factory.
+        virtual Zephyrus::Factory::ComponentFactory* GetComponentFactory() = 0;
+        /// Returns the prefab factory.
+        virtual Zephyrus::Factory::IPrefabFactory* GetPrefabFactory() = 0;
+        /// Returns the scene factory.
+        virtual Zephyrus::Factory::ISceneFactory* GetSceneFactory() = 0;
+        /// Returns the active scene.
+        virtual Zephyrus::Scenes::Scene* GetActiveScene() = 0;
+        /// Returns the serialization factory.
+        virtual Zephyrus::Factory::ISerializationFactory* GetSerializationFactory() = 0;
+        /// Returns the input manager.
+        virtual Zephyrus::Inputs::InputManager* GetInputManager() = 0;
+        /// Returns the navigation grid manager.
+        virtual Zephyrus::AI::NavGridManager* GetNavGridManager() = 0;
+        /// Loads a scene from a file ID.
+        virtual void LoadSceneFromFileId(const std::string& pFileId, Zephyrus::Render::IRenderer* pRenderer = nullptr, bool pCallPostStart = true) = 0;
+        /// Sets whether a scene is loaded.
+        virtual void SetSceneLoaded(bool pSceneLoaded) = 0;
+    };
+}

@@ -52,15 +52,15 @@ namespace Zephyrus::Assets {
 		return true;
 	}
 
-	void CubemapTextureOpenGL::Bind(unsigned int slot) const
+	void CubemapTextureOpenGL::Bind(unsigned int pSlot) const
 	{
-		glActiveTexture(GL_TEXTURE0 + slot);
+		glActiveTexture(GL_TEXTURE0 + pSlot);
 		glBindTexture(GL_TEXTURE_CUBE_MAP, mTextureId);
 	}
 
-	void CubemapTextureOpenGL::Unbind(unsigned int slot) const
+	void CubemapTextureOpenGL::Unbind(unsigned int pSlot) const
 	{
-		glActiveTexture(GL_TEXTURE0 + slot);
+		glActiveTexture(GL_TEXTURE0 + pSlot);
 		glBindTexture(GL_TEXTURE_CUBE_MAP, 0);
 	}
 

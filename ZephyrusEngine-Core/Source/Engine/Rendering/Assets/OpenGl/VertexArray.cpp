@@ -3,7 +3,7 @@
 #include "glew.h"
 namespace Zephyrus::Assets {
 	VertexArrayOpenGL::VertexArrayOpenGL(const float* pVertices, unsigned int pVerticeCount)
-		: mVerticeCount(pVerticeCount), mVertexArrayId(0), mVertexBufferId(0)
+		: mVertexCount(pVerticeCount), mVertexArrayId(0), mVertexBufferId(0)
 	{
 		// VAO
 		glGenVertexArrays(1, &mVertexArrayId);
@@ -12,7 +12,7 @@ namespace Zephyrus::Assets {
 		// VBO
 		glGenBuffers(1, &mVertexBufferId);
 		glBindBuffer(GL_ARRAY_BUFFER, mVertexBufferId);
-		glBufferData(GL_ARRAY_BUFFER, mVerticeCount * sizeof(float), pVertices, GL_STATIC_DRAW);
+		glBufferData(GL_ARRAY_BUFFER, mVertexCount * sizeof(float), pVertices, GL_STATIC_DRAW);
 
 		//Position
 		glEnableVertexAttribArray(0);

@@ -7,170 +7,176 @@
 
 using std::array;
 
-// Col major order 4*4 matrix
+/// Represents a 4x4 matrix stored in column-major order.
 class Matrix4D
 {
 public:
 	array<float, 16> mat;
 
+	/// Constructs an identity matrix.
 	Matrix4D()
 	{
 		*this = Matrix4D::Identity;
 	}
 
+	/// Constructs a matrix from 16 values.
 	Matrix4D(const array<float, 16>& that)
-    {
-        for(int n = 0; n < 16; ++n) {
+	{
+		for (int n = 0; n < 16; ++n) {
 			mat[n] = that[n];
 		}
-    }
+	}
 
+	/// Returns a pointer to the 16 values.
 	const float* GetAsFloatPtr() const
 	{
 		return reinterpret_cast<const float*>(&mat[0]);
 	}
 
+	/// Returns the value stored at the index i * 4 + j.
 	inline float& operator()(const int i, const int j)
 	{
 		return mat[i * 4 + j];
 	}
 
 	inline Matrix4D& operator=(const Matrix4D& that)
-    {
-        for(int n = 0; n < 16; ++n) {
+	{
+		for (int n = 0; n < 16; ++n) {
 			mat[n] = that.mat[n];
 		}
 		return *this;
-    }
+	}
 
+	/// Adds two matrices.
 	inline Matrix4D operator+(const Matrix4D& that) const
-    {
-        Matrix4D result;
-        int n;
-        for (n = 0; n < 16; n++)
-            result.mat[n] = mat[n] + that.mat[n];
-        return result;
-    }
+	{
+		Matrix4D result;
+		int n;
+		for (n = 0; n < 16; n++)
+			result.mat[n] = mat[n] + that.mat[n];
+		return result;
+	}
 
-    inline Matrix4D& operator+=(const Matrix4D& that)
-    {
-        return (*this = *this + that);
-    }
+	inline Matrix4D& operator+=(const Matrix4D& that)
+	{
+		return (*this = *this + that);
+	}
 
-    inline Matrix4D operator-(const Matrix4D& that) const
-    {
-        Matrix4D result;
-        int n;
-        for (n = 0; n < 16; n++)
-            result.mat[n] = mat[n] - that.mat[n];
-        return result;
-    }
+	/// Subtracts two matrices.
+	inline Matrix4D operator-(const Matrix4D& that) const
+	{
+		Matrix4D result;
+		int n;
+		for (n = 0; n < 16; n++)
+			result.mat[n] = mat[n] - that.mat[n];
+		return result;
+	}
 
-    inline Matrix4D& operator-=(const Matrix4D& that)
-    {
-        return (*this = *this - that);
-    }
+	inline Matrix4D& operator-=(const Matrix4D& that)
+	{
+		return (*this = *this - that);
+	}
 
-	// Matrix multiplication (a * b)
+	/// Multiplies two matrices.
 	friend Matrix4D operator*(Matrix4D& a, Matrix4D& b)
 	{
 		Matrix4D retVal;
 
-		retVal(0, 0) = 
-		a(0,0) * b(0,0) +
-		a(1,0) * b(0,1) +
-		a(2,0) * b(0,2) +
-		a(3,0) * b(0,3);
+		retVal(0, 0) =
+			a(0, 0) * b(0, 0) +
+			a(1, 0) * b(0, 1) +
+			a(2, 0) * b(0, 2) +
+			a(3, 0) * b(0, 3);
 
-		retVal(0, 1) = 
-		a(0,1) * b(0,0) +
-		a(1,1) * b(0,1) +
-		a(2,1) * b(0,2) +
-		a(3,1) * b(0,3);
+		retVal(0, 1) =
+			a(0, 1) * b(0, 0) +
+			a(1, 1) * b(0, 1) +
+			a(2, 1) * b(0, 2) +
+			a(3, 1) * b(0, 3);
 
-		retVal(0, 2) = 
-		a(0,2) * b(0,0) +
-		a(1,2) * b(0,1) +
-		a(2,2) * b(0,2) +
-		a(3,2) * b(0,3);
+		retVal(0, 2) =
+			a(0, 2) * b(0, 0) +
+			a(1, 2) * b(0, 1) +
+			a(2, 2) * b(0, 2) +
+			a(3, 2) * b(0, 3);
 
-		retVal(0, 3) = 
-		a(0,3) * b(0,0) +
-		a(1,3) * b(0,1) +
-		a(2,3) * b(0,2) +
-		a(3,3) * b(0,3);
+		retVal(0, 3) =
+			a(0, 3) * b(0, 0) +
+			a(1, 3) * b(0, 1) +
+			a(2, 3) * b(0, 2) +
+			a(3, 3) * b(0, 3);
 
-		retVal(1, 0) = 
-		a(0,0) * b(1,0) +
-		a(1,0) * b(1,1) +
-		a(2,0) * b(1,2) +
-		a(3,0) * b(1,3);
+		retVal(1, 0) =
+			a(0, 0) * b(1, 0) +
+			a(1, 0) * b(1, 1) +
+			a(2, 0) * b(1, 2) +
+			a(3, 0) * b(1, 3);
 
-		retVal(1, 1) = 
-		a(0,1) * b(1,0) +
-		a(1,1) * b(1,1) +
-		a(2,1) * b(1,2) +
-		a(3,1) * b(1,3);
+		retVal(1, 1) =
+			a(0, 1) * b(1, 0) +
+			a(1, 1) * b(1, 1) +
+			a(2, 1) * b(1, 2) +
+			a(3, 1) * b(1, 3);
 
-		retVal(1, 2) = 
-		a(0,2) * b(1,0) +
-		a(1,2) * b(1,1) +
-		a(2,2) * b(1,2) +
-		a(3,2) * b(1,3);
+		retVal(1, 2) =
+			a(0, 2) * b(1, 0) +
+			a(1, 2) * b(1, 1) +
+			a(2, 2) * b(1, 2) +
+			a(3, 2) * b(1, 3);
 
-		retVal(1, 3) = 
-		a(0,3) * b(1,0) +
-		a(1,3) * b(1,1) +
-		a(2,3) * b(1,2) +
-		a(3,3) * b(1,3);
+		retVal(1, 3) =
+			a(0, 3) * b(1, 0) +
+			a(1, 3) * b(1, 1) +
+			a(2, 3) * b(1, 2) +
+			a(3, 3) * b(1, 3);
 
-		retVal(2, 0) = 
-		a(0,0) * b(2,0) +
-		a(1,0) * b(2,1) +
-		a(2,0) * b(2,2) +
-		a(3,0) * b(2,3);
+		retVal(2, 0) =
+			a(0, 0) * b(2, 0) +
+			a(1, 0) * b(2, 1) +
+			a(2, 0) * b(2, 2) +
+			a(3, 0) * b(2, 3);
 
-		retVal(2, 1) = 
-		a(0,1) * b(2,0) +
-		a(1,1) * b(2,1) +
-		a(2,1) * b(2,2) +
-		a(3,1) * b(2,3);
+		retVal(2, 1) =
+			a(0, 1) * b(2, 0) +
+			a(1, 1) * b(2, 1) +
+			a(2, 1) * b(2, 2) +
+			a(3, 1) * b(2, 3);
 
-		retVal(2, 2) = 
-		a(0,2) * b(2,0) +
-		a(1,2) * b(2,1) +
-		a(2,2) * b(2,2) +
-		a(3,2) * b(2,3);
+		retVal(2, 2) =
+			a(0, 2) * b(2, 0) +
+			a(1, 2) * b(2, 1) +
+			a(2, 2) * b(2, 2) +
+			a(3, 2) * b(2, 3);
 
-		retVal(2, 3) = 
-		a(0,3) * b(2,0) +
-		a(1,3) * b(2,1) +
-		a(2,3) * b(2,2) +
-		a(3,3) * b(2,3);
+		retVal(2, 3) =
+			a(0, 3) * b(2, 0) +
+			a(1, 3) * b(2, 1) +
+			a(2, 3) * b(2, 2) +
+			a(3, 3) * b(2, 3);
 
-		retVal(3, 0) = 
-		a(0,0) * b(3,0) +
-		a(1,0) * b(3,1) +
-		a(2,0) * b(3,2) +
-		a(3,0) * b(3,3);
+		retVal(3, 0) =
+			a(0, 0) * b(3, 0) +
+			a(1, 0) * b(3, 1) +
+			a(2, 0) * b(3, 2) +
+			a(3, 0) * b(3, 3);
 
-		retVal(3, 1) = 
-		a(0,1) * b(3,0) +
-		a(1,1) * b(3,1) +
-		a(2,1) * b(3,2) +
-		a(3,1) * b(3,3);
+		retVal(3, 1) =
+			a(0, 1) * b(3, 0) +
+			a(1, 1) * b(3, 1) +
+			a(2, 1) * b(3, 2) +
+			a(3, 1) * b(3, 3);
 
-		retVal(3, 2) = 
-		a(0,2) * b(3,0) +
-		a(1,2) * b(3,1) +
-		a(2,2) * b(3,2) +
-		a(3,2) * b(3,3);
+		retVal(3, 2) =
+			a(0, 2) * b(3, 0) +
+			a(1, 2) * b(3, 1) +
+			a(2, 2) * b(3, 2) +
+			a(3, 2) * b(3, 3);
 
-		retVal(3, 3) = 
-		a(0,3) * b(3,0) +
-		a(1,3) * b(3,1) +
-		a(2,3) * b(3,2) +
-		a(3,3) * b(3,3);
+		retVal(3, 3) =
+			a(0, 3) * b(3, 0) +
+			a(1, 3) * b(3, 1) +
+			a(2, 3) * b(3, 2) +
+			a(3, 3) * b(3, 3);
 
 		return retVal;
 	}
@@ -181,30 +187,36 @@ public:
 		return *this;
 	}
 
-	// Invert the matrix - super slow
+	/// Inverts the matrix.
+	/// This operation is slow.
 	void Invert();
 
+	/// Returns the translation of the matrix.
 	Vector3D GetTranslation() const
 	{
 
 		return Vector3D(mat[12], mat[13], mat[14]);
 	}
 
+	/// Returns the normalized X axis of the matrix.
 	Vector3D GetXAxis() const
 	{
 		return Vector3D::Normalize(Vector3D(mat[0], mat[1], mat[2]));
 	}
 
+	/// Returns the normalized Y axis of the matrix.
 	Vector3D GetYAxis() const
 	{
 		return Vector3D::Normalize(Vector3D(mat[4], mat[5], mat[6]));
 	}
 
+	/// Returns the normalized Z axis of the matrix.
 	Vector3D GetZAxis() const
 	{
 		return Vector3D::Normalize(Vector3D(mat[8], mat[9], mat[10]));
 	}
 
+	/// Returns the scale of the matrix on each axis.
 	Vector3D GetScale() const
 	{
 		Vector3D retVal;
@@ -214,6 +226,7 @@ public:
 		return retVal;
 	}
 
+	/// Creates a scale matrix from three scales.
 	static Matrix4D CreateScale(float xScale, float yScale, float zScale)
 	{
 		array<float, 16> temp =
@@ -226,16 +239,20 @@ public:
 		return Matrix4D(temp);
 	}
 
+	/// Creates a scale matrix from a vector.
 	static Matrix4D CreateScale(const Vector3D& scaleVector)
 	{
 		return CreateScale(scaleVector.x, scaleVector.y, scaleVector.z);
 	}
 
+	/// Creates a uniform scale matrix.
 	static Matrix4D CreateScale(float scale)
 	{
 		return CreateScale(scale, scale, scale);
 	}
 
+	/// Creates a rotation matrix around the X axis.
+	/// @param theta The angle, in radians.
 	static Matrix4D CreateRotationX(float theta)
 	{
 		array<float, 16> temp =
@@ -248,6 +265,8 @@ public:
 		return Matrix4D(temp);
 	}
 
+	/// Creates a rotation matrix around the Y axis.
+	/// @param theta The angle, in radians.
 	static Matrix4D CreateRotationY(float theta)
 	{
 		array<float, 16> temp =
@@ -260,6 +279,8 @@ public:
 		return Matrix4D(temp);
 	}
 
+	/// Creates a rotation matrix around the Z axis.
+	/// @param theta The angle, in radians.
 	static Matrix4D CreateRotationZ(float theta)
 	{
 		array<float, 16> temp =
@@ -272,6 +293,7 @@ public:
 		return Matrix4D(temp);
 	}
 
+	/// Creates a translation matrix.
 	static Matrix4D CreateTranslation(const Vector3D& trans)
 	{
 		array<float, 16> temp =
@@ -284,6 +306,7 @@ public:
 		return Matrix4D(temp);
 	}
 
+	/// Creates a simple view projection matrix from a screen size.
 	static Matrix4D CreateSimpleViewProj(float width, float height)
 	{
 		array<float, 16> temp =
@@ -296,6 +319,7 @@ public:
 		return Matrix4D(temp);
 	}
 
+	/// Creates a rotation matrix from a quaternion.
 	static Matrix4D CreateFromQuaternion(const Quaternion& q)
 	{
 		array<float, 16> temp;
@@ -322,6 +346,7 @@ public:
 		return Matrix4D(temp);
 	}
 
+	/// Creates a view matrix that looks from an eye to a target.
 	static Matrix4D CreateLookAt(const Vector3D& eye, const Vector3D& target, const Vector3D& up)
 	{
 		Vector3D zaxis = Vector3D::Normalize(eye - target);
@@ -338,9 +363,10 @@ public:
 		};
 		Matrix4D t = Matrix4D(temp);
 		Matrix4D translation = Matrix4D::CreateTranslation(Vector3D(-eye.x, -eye.y, -eye.z));
-		return t* translation;
+		return t * translation;
 	}
 
+	/// Creates an orthographic projection matrix.
 	static Matrix4D CreateOrtho(float width, float height, float near, float far)
 	{
 		array<float, 16> temp =
@@ -353,6 +379,8 @@ public:
 		return Matrix4D(temp);
 	}
 
+	/// Creates a perspective projection matrix from a vertical field of view.
+	/// @param fovY The field of view, in radians.
 	static Matrix4D CreatePerspectiveFOV(float fovY, float width, float height, float near, float far)
 	{
 		float yScale = zpMaths::Cot(fovY / 2.0f);
@@ -367,6 +395,7 @@ public:
 		return Matrix4D(temp);
 	}
 
+	/// Creates a perspective projection matrix from the frustum planes.
 	static Matrix4D CreatePerspective(float left, float right, float bottom, float top, float near, float far)
 	{
 		array<float, 16> temp =
@@ -379,5 +408,6 @@ public:
 		return Matrix4D(temp);
 	}
 
+	/// The identity matrix.
 	static const Matrix4D Identity;
 };

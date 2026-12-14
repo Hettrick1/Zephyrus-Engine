@@ -11,58 +11,74 @@
 
 namespace Zephyrus::AI
 {
+	/// Represents the private implementation of the navigation grid manager.
 	struct NavGridManager::Impl
 	{
-		explicit NavGridManager::Impl(ISceneContext* context)
+		Impl() = delete;
+		explicit Impl(ISceneContext* context)
 			: mContext(context)
-		{
-		}
+		{}
 
 		std::vector<ActorComponent::NavGridVolumeComponent*> mVolumeComponents;
 		std::vector<ActorComponent::NavGridModifierComponent*> mModifierComponents;
+		/// The nodes of the grid, row by row.
 		std::vector<GridNode> mGrid;
-		Vector3D StoredNodeSize;
+		/// The half size of a node, with the half height of the volume as Z.
+		Vector3D mStoredNodeSize;
 
-		float mMaxSlopeDeg = 35.1f;
+		/// The maximum slope, in degrees, that an agent can climb.
+		float mMaxSlopeDeg{ 35.1f };
 
-		unsigned mNumPointsX = 0;
-		unsigned mNumPointsY = 0;
+		unsigned int mNumPointsX{ 0u };
+		unsigned int mNumPointsY{ 0u };
+		/// The world position of the corner of the grid.
 		Vector3D mGridOrigin;
 
 		std::vector<Debug::Debug2DArrow> mDebugArrows;
 		std::vector<Debug::DebugBox> mDebugNodePosition;
 		std::vector<Debug::DebugBox> mDebugAgentCollision;
 
-		bool mPreviousShowArrow = true;
-		bool mPreviousShowNodePosition = true;
-		bool mPreviousShowAgentCollision = true;
+		bool mPreviousShowArrow{ true };
+		bool mPreviousShowNodePosition{ true };
+		bool mPreviousShowAgentCollision{ true };
 
-		ISceneContext* mContext;
+		ISceneContext* mContext{ nullptr };
 
-		int mNodeEdgesDebugArrowIndex = 1;
-		int mNodePositionDebugBoxIndex = 1;
-		int mAgentSizeDebugBoxIndex = 2;
+		/// The debug renderer group of the node connections.
+		int mNodeEdgesDebugArrowIndex{ 1 };
+		/// The debug renderer group of the node positions.
+		int mNodePositionDebugBoxIndex{ 1 };
+		/// The debug renderer group of the agent collisions.
+		int mAgentSizeDebugBoxIndex{ 2 };
 
-
+		/// The nodes waiting to be processed by the pathfinding.
 		std::vector<GridNode*> mOpenList;
 
-		void _SetLineTraceVisibility(Render::DebugRenderer& debugRenderer, bool visibility);
-		void _SetNodePositionVisibility(Render::DebugRenderer& debugRenderer, bool visibility);
-		void _SetAgentCollisionVisibility(Render::DebugRenderer& debugRenderer, bool visibility);
+		/// Shows or hides the node connections.
+		void setLineTraceVisibility(Render::DebugRenderer& pDebugRenderer, bool pVisibility);
+		/// Shows or hides the node positions.
+		void setNodePositionVisibility(Render::DebugRenderer& pDebugRenderer, bool pVisibility);
+		/// Shows or hides the agent collisions.
+		void setAgentCollisionVisibility(Render::DebugRenderer& pDebugRenderer, bool pVisibility);
 
-		void _CheckForNeighbors(Render::DebugRenderer& debugRenderer, float cellSizeX, float cellSizeY, GridNode& node);
-		GridNode* _GetNearestNodeFromWorldPosition(const Vector3D& pWorldLocation);
-		std::vector<GridNode*> _GetNodesUnderLine(Vector2D iStart, Vector2D iEnd);
-		bool _IsLineOfWalkClear(GridNode* start, GridNode* end);
-		float _GetWeightFromPosition(const Vector3D& pos) const;
+		/// Finds the walkable neighbors of a node.
+		void checkForNeighbors(Render::DebugRenderer& pDebugRenderer, float pCellSizeX, float pCellSizeY, GridNode& pNode);
+		/// Returns the nearest walkable node to a world position.
+		GridNode* getNearestNodeFromWorldPosition(const Vector3D& pWorldLocation);
+		/// Returns the nodes crossed by a line.
+		std::vector<GridNode*> getNodesUnderLine(Vector2D pStart, Vector2D pEnd);
+		/// Checks whether an agent can walk in a straight line between two nodes.
+		bool isLineOfWalkClear(GridNode* pStart, GridNode* pEnd);
+		/// Returns the highest modifier weight at a position.
+		float getWeightFromPosition(const Vector3D& pPos) const;
 
-		std::vector<GridNode*> RetraceShortestPath(GridNode* End);
+		/// Returns the path that ends at a node by following the parents.
+		std::vector<GridNode*> retraceShortestPath(GridNode* pEnd);
 	};
 
-	NavGridManager::NavGridManager(ISceneContext* context)
-		: mImpl(std::make_unique<Impl>(context))
-	{
-	}
+	NavGridManager::NavGridManager(ISceneContext* pContext)
+		: mImpl(std::make_unique<Impl>(pContext))
+	{}
 
 	NavGridManager::~NavGridManager()
 	{
@@ -96,8 +112,12 @@ namespace Zephyrus::AI
 	{
 		std::erase(mImpl->mModifierComponents, pComponent);
 	}
+
 	void NavGridManager::ComputeGrid()
 	{
+		if (mImpl->mVolumeComponents.empty())
+			return;
+
 		ZP_EDITOR_INFO("Computing the grid");
 		mImpl->mDebugArrows.clear();
 		mImpl->mDebugNodePosition.clear();
@@ -109,11 +129,11 @@ namespace Zephyrus::AI
 		mImpl->mPreviousShowAgentCollision = navVolume->GetShowAgentCollision();
 		mImpl->mPreviousShowNodePosition = navVolume->GetShowNodePosition();
 
-		mImpl->StoredNodeSize = Vector3D(navVolume->GetGridSize().x / navVolume->GetNumberOfPoints().x, navVolume->GetGridSize().y / navVolume->GetNumberOfPoints().y, navVolume->GetGridSize().z);
+		mImpl->mStoredNodeSize = Vector3D(navVolume->GetGridHalfSize().x / navVolume->GetNumberOfPoints().x, navVolume->GetGridHalfSize().y / navVolume->GetNumberOfPoints().y, navVolume->GetGridHalfSize().z);
 		
 		mImpl->mNumPointsX = static_cast<int>(navVolume->GetNumberOfPoints().x);
 		mImpl->mNumPointsY = static_cast<int>(navVolume->GetNumberOfPoints().y);
-		mImpl->mGridOrigin = navVolume->GetWorldPosition() - navVolume->GetGridSize();
+		mImpl->mGridOrigin = navVolume->GetWorldPosition() - navVolume->GetGridHalfSize();
 		mImpl->mGridOrigin.z = navVolume->GetWorldPosition().z;
 
 		mImpl->mGrid.clear();
@@ -123,9 +143,9 @@ namespace Zephyrus::AI
 
 		debugRenderer->FlushDebugElements();
 
-		for (int y = 0; y < mImpl->mNumPointsY; ++y) 
+		for (unsigned int y = 0; y < mImpl->mNumPointsY; ++y) 
 		{
-			for (int x = 0; x < mImpl->mNumPointsX; ++x) 
+			for (unsigned int x = 0; x < mImpl->mNumPointsX; ++x)
 			{
 				// je fais un big line trace ca me retourne tous les hits
 				// je get la normale du hit, si elle est trop horizontale ca veut dire que mon agent pourra pas passer
@@ -139,26 +159,26 @@ namespace Zephyrus::AI
 				// (il sera bloqué sur les cotés et ca causerait un bug)
 				
 				Vector2D posXY = Vector2D(mImpl->mGridOrigin.x, mImpl->mGridOrigin.y);
-				posXY.x += (x * mImpl->StoredNodeSize.x * 2) + mImpl->StoredNodeSize.x;
-				posXY.y += (y * mImpl->StoredNodeSize.y * 2) + mImpl->StoredNodeSize.y;
+				posXY.x += (x * mImpl->mStoredNodeSize.x * 2) + mImpl->mStoredNodeSize.x;
+				posXY.y += (y * mImpl->mStoredNodeSize.y * 2) + mImpl->mStoredNodeSize.y;
 
 				HitResult hit;
-				const Vector3D startPos = Vector3D(posXY.x, posXY.y, navVolume->GetWorldPosition().z + mImpl->StoredNodeSize.z);
-				const Vector3D endPos = Vector3D(posXY.x, posXY.y, navVolume->GetWorldPosition().z - mImpl->StoredNodeSize.z);
+				const Vector3D startPos = Vector3D(posXY.x, posXY.y, navVolume->GetWorldPosition().z + mImpl->mStoredNodeSize.z);
+				const Vector3D endPos = Vector3D(posXY.x, posXY.y, navVolume->GetWorldPosition().z - mImpl->mStoredNodeSize.z);
 				auto ignoreActors = mImpl->mContext->GetActiveScene()->GetAllActorsWithTag("AI");
 				mImpl->mContext->GetPhysicsWorld()->LineTrace(startPos, endPos, hit, ignoreActors);
 
 				if (hit.Normal.z < 0.7)
 				{
 					GridNode node = GridNode();
-					node.isWalkable = false;
+					node.IsWalkable = false;
 					Vector3D nodePos = mImpl->mGridOrigin;
-					nodePos.x += (x * mImpl->StoredNodeSize.x * 2) + mImpl->StoredNodeSize.x;
-					nodePos.y += (y * mImpl->StoredNodeSize.y * 2) + mImpl->StoredNodeSize.y;
+					nodePos.x += (x * mImpl->mStoredNodeSize.x * 2) + mImpl->mStoredNodeSize.x;
+					nodePos.y += (y * mImpl->mStoredNodeSize.y * 2) + mImpl->mStoredNodeSize.y;
 					nodePos.z = hit.HitPoint.z;
-					node.nodePosition = nodePos;
-					node.gridX = x;
-					node.gridY = y;
+					node.NodePosition = nodePos;
+					node.GridX = x;
+					node.GridY = y;
 					mImpl->mGrid.emplace_back(node);
 					continue;
 				}
@@ -172,14 +192,14 @@ namespace Zephyrus::AI
 				if (mImpl->mContext->GetPhysicsWorld()->BoxOverlap(startPos2, extents2, hit2, actorsToIgnore))
 				{
 					GridNode node = GridNode();
-					node.isWalkable = false;
+					node.IsWalkable = false;
 					Vector3D nodePos = mImpl->mGridOrigin;
-					nodePos.x += (x * mImpl->StoredNodeSize.x * 2) + mImpl->StoredNodeSize.x;
-					nodePos.y += (y * mImpl->StoredNodeSize.y * 2) + mImpl->StoredNodeSize.y;
+					nodePos.x += (x * mImpl->mStoredNodeSize.x * 2) + mImpl->mStoredNodeSize.x;
+					nodePos.y += (y * mImpl->mStoredNodeSize.y * 2) + mImpl->mStoredNodeSize.y;
 					nodePos.z = hit.HitPoint.z;
-					node.nodePosition = nodePos;
-					node.gridX = x;
-					node.gridY = y;
+					node.NodePosition = nodePos;
+					node.GridX = x;
+					node.GridY = y;
 					mImpl->mGrid.emplace_back(node);
 
 					Debug::DebugBox box1 = Debug::DebugBox(startPos2, extents2, hit2, Vector3D(1.0f, 1.0f, 0.0f));
@@ -193,13 +213,13 @@ namespace Zephyrus::AI
 				}
 
 				GridNode node = GridNode();
-				node.isWalkable = true;
+				node.IsWalkable = true;
 				Vector3D nodePos = mImpl->mGridOrigin;
-				nodePos.x += (x * mImpl->StoredNodeSize.x * 2) + mImpl->StoredNodeSize.x;
-				nodePos.y += (y * mImpl->StoredNodeSize.y * 2) + mImpl->StoredNodeSize.y;
+				nodePos.x += (x * mImpl->mStoredNodeSize.x * 2) + mImpl->mStoredNodeSize.x;
+				nodePos.y += (y * mImpl->mStoredNodeSize.y * 2) + mImpl->mStoredNodeSize.y;
 				nodePos.z = hit.HitPoint.z;
 
-				const float weight = mImpl->_GetWeightFromPosition(nodePos);
+				const float weight = mImpl->getWeightFromPosition(nodePos);
 
 				Vector3D color = Vector3D(0.0f, 0.0f, 1.0f);
 
@@ -216,12 +236,12 @@ namespace Zephyrus::AI
 					color = Vector3D(1.0f, 0.0f, 0.0f);
 				}
 
-				node.nodePosition = nodePos;
-				node.gridX = x;
-				node.gridY = y;
-				node.weight = weight;
+				node.NodePosition = nodePos;
+				node.GridX = x;
+				node.GridY = y;
+				node.CostWeight = weight;
 
-				Debug::DebugBox box = Debug::DebugBox(node.nodePosition, 0.1f, hit, color);
+				Debug::DebugBox box = Debug::DebugBox(node.NodePosition, 0.1f, hit, color);
 				if (navVolume->GetShowNodePosition())
 				{
 					debugRenderer->AddDebugBox(box, mImpl->mNodePositionDebugBoxIndex);
@@ -233,47 +253,47 @@ namespace Zephyrus::AI
 
 		for (auto& node : mImpl->mGrid)
 		{
-			if (!node.isWalkable)
+			if (!node.IsWalkable)
 				continue;
-			mImpl->_CheckForNeighbors(*debugRenderer, mImpl->StoredNodeSize.x, mImpl->StoredNodeSize.y, node);
+			mImpl->checkForNeighbors(*debugRenderer, mImpl->mStoredNodeSize.x, mImpl->mStoredNodeSize.y, node);
 		}
 	}
 
 	GridNode* NavGridManager::GetNearestNodeFromWorldPosition(const Vector3D& pWorldLocation)
 	{
-		return mImpl->_GetNearestNodeFromWorldPosition(pWorldLocation);
+		return mImpl->getNearestNodeFromWorldPosition(pWorldLocation);
 	}
 
-	std::vector<GridNode*> NavGridManager::GetShortestPath(GridNode* startNode, GridNode* targetNode)
+	std::vector<GridNode*> NavGridManager::GetShortestPath(GridNode* pStartNode, GridNode* pTargetNode)
 	{
-		if (!startNode || !targetNode) 
+		if (!pStartNode || !pTargetNode) 
 			return {};
 
 		for (auto& node : mImpl->mGrid) 
 		{
-			node.g = zpMaths::INFINITY_POS;
-			node.f = zpMaths::INFINITY_POS;
-			node.parent = nullptr;
-			node.isClosed = false;
+			node.GCost = zpMaths::INFINITY_POS;
+			node.FCost = zpMaths::INFINITY_POS;
+			node.ParentNode = nullptr;
+			node.IsClosed = false;
 		}
 
 		mImpl->mOpenList.clear();
 
-		startNode->g = 0;
-		startNode->h = startNode->GetDistance(targetNode);
-		startNode->f = startNode->h;
+		pStartNode->GCost = 0;
+		pStartNode->HCost = pStartNode->GetDistance(pTargetNode);
+		pStartNode->FCost = pStartNode->HCost;
 
-		mImpl->mOpenList.push_back(startNode);
+		mImpl->mOpenList.push_back(pStartNode);
 
-		GridNode* closestNode = startNode;
-		float minH = startNode->h;
+		GridNode* closestNode = pStartNode;
+		float minH = pStartNode->HCost;
 
 		while (!mImpl->mOpenList.empty()) 
 		{
 			// search for the smallest f
 			int indexTemp = 0;
 			for (int i = 1; i < mImpl->mOpenList.size(); i++) {
-				if (mImpl->mOpenList[i]->f < mImpl->mOpenList[indexTemp]->f) 
+				if (mImpl->mOpenList[i]->FCost < mImpl->mOpenList[indexTemp]->FCost) 
 				{
 					indexTemp = i;
 				}
@@ -282,37 +302,37 @@ namespace Zephyrus::AI
 			GridNode* currentNode = mImpl->mOpenList[indexTemp];
 
 			// save the current node if it is the closest to the target point for now
-			if (currentNode->h < minH) {
-				minH = currentNode->h;
+			if (currentNode->HCost < minH) {
+				minH = currentNode->HCost;
 				closestNode = currentNode;
 			}
 
 			// if the current node is also the target we stop the search
-			if (currentNode == targetNode) 
+			if (currentNode == pTargetNode) 
 			{
-				return mImpl->RetraceShortestPath(currentNode);
+				return mImpl->retraceShortestPath(currentNode);
 			}
 
 			// the current node can no longer be in the open list
 			mImpl->mOpenList.erase(mImpl->mOpenList.begin() + indexTemp);
-			currentNode->isClosed = true;
+			currentNode->IsClosed = true;
 
 			// check the neighbors and calculate their ghf
-			for (GridNode* neighbor : currentNode->neighbors) 
+			for (GridNode* neighbor : currentNode->Neighbors) 
 			{
 				// already processed
-				if (neighbor->isClosed)
+				if (neighbor->IsClosed)
 					continue;
 
-				float tentativeG = currentNode->g + (currentNode->GetDistance(neighbor) * currentNode->weight);
+				float tentativeG = currentNode->GCost + (currentNode->GetDistance(neighbor) * neighbor->CostWeight);
 
 				// the new g is lower than the one we had
-				if (tentativeG < neighbor->g) 
+				if (tentativeG < neighbor->GCost) 
 				{
-					neighbor->parent = currentNode;
-					neighbor->g = tentativeG;
-					neighbor->h = neighbor->GetDistance(targetNode);
-					neighbor->f = neighbor->g + neighbor->h;
+					neighbor->ParentNode = currentNode;
+					neighbor->GCost = tentativeG;
+					neighbor->HCost = neighbor->GetDistance(pTargetNode);
+					neighbor->FCost = neighbor->GCost + neighbor->HCost;
 
 					// first time that we visit this node
 					if (std::find(mImpl->mOpenList.begin(), mImpl->mOpenList.end(), neighbor) == mImpl->mOpenList.end()) 
@@ -325,20 +345,20 @@ namespace Zephyrus::AI
 
 		// target node unreachable, return the path till the closest node found
 		ZP_EDITOR_WARN("Target unreachable. Pathfinding to closest possible node.");
-		return mImpl->RetraceShortestPath(closestNode);
+		return mImpl->retraceShortestPath(closestNode);
 	}
 
-	void NavGridManager::SmoothPath(std::vector<GridNode*>& inOutPath)
+	void NavGridManager::SmoothPath(std::vector<GridNode*>& pInOutPath)
 	{
-		if (inOutPath.size() < 3) return;
+		if (pInOutPath.size() < 3) return;
 
 		int current = 0;
-		while (current + 2 < inOutPath.size()) {
-			GridNode* start = inOutPath[current];
-			GridNode* lookAhead = inOutPath[current + 2];
+		while (current + 2 < pInOutPath.size()) {
+			GridNode* start = pInOutPath[current];
+			GridNode* lookAhead = pInOutPath[current + 2];
 
-			if (mImpl->_IsLineOfWalkClear(start, lookAhead)) {
-				inOutPath.erase(inOutPath.begin() + current + 1);
+			if (mImpl->isLineOfWalkClear(start, lookAhead)) {
+				pInOutPath.erase(pInOutPath.begin() + current + 1);
 			}
 			else {
 				current++;
@@ -348,70 +368,70 @@ namespace Zephyrus::AI
 	
 	void NavGridManager::UpdateDebug()
 	{
-		if (mImpl->mGrid.empty())
+		if (mImpl->mGrid.empty() || mImpl->mVolumeComponents.empty())
 			return;
 		
 		auto debugRenderer = mImpl->mContext->GetRenderer()->GetDebugRenderer();
 		auto navVolume = mImpl->mVolumeComponents[0];
 
-		mImpl->_SetLineTraceVisibility(*debugRenderer, navVolume->GetShowLines());
-		mImpl->_SetNodePositionVisibility(*debugRenderer, navVolume->GetShowNodePosition());
-		mImpl->_SetAgentCollisionVisibility(*debugRenderer, navVolume->GetShowAgentCollision());
+		mImpl->setLineTraceVisibility(*debugRenderer, navVolume->GetShowLines());
+		mImpl->setNodePositionVisibility(*debugRenderer, navVolume->GetShowNodePosition());
+		mImpl->setAgentCollisionVisibility(*debugRenderer, navVolume->GetShowAgentCollision());
 	}
 
-	void NavGridManager::Impl::_SetLineTraceVisibility(Render::DebugRenderer& debugRenderer, bool visibility)
+	void NavGridManager::Impl::setLineTraceVisibility(Render::DebugRenderer& pDebugRenderer, bool pVisibility)
 	{
-		if (!visibility && mPreviousShowArrow)
+		if (!pVisibility && mPreviousShowArrow)
 		{
-			debugRenderer.FlushDebugLines(mNodeEdgesDebugArrowIndex);
+			pDebugRenderer.FlushDebugLines(mNodeEdgesDebugArrowIndex);
 			mPreviousShowArrow = false;
 		}
-		if (visibility && !mPreviousShowArrow && !mDebugArrows.empty())
+		if (pVisibility && !mPreviousShowArrow && !mDebugArrows.empty())
 		{
 			for (const auto& arrow : mDebugArrows)
 			{
-				debugRenderer.AddDebugArrow(arrow, mNodeEdgesDebugArrowIndex);
+				pDebugRenderer.AddDebugArrow(arrow, mNodeEdgesDebugArrowIndex);
 			}
 			mPreviousShowArrow = true;
 		}
 	}
 
-	void NavGridManager::Impl::_SetNodePositionVisibility(Render::DebugRenderer& debugRenderer, bool visibility)
+	void NavGridManager::Impl::setNodePositionVisibility(Render::DebugRenderer& pDebugRenderer, bool pVisibility)
 	{
-		if (!visibility && mPreviousShowNodePosition)
+		if (!pVisibility && mPreviousShowNodePosition)
 		{
-			debugRenderer.FlushDebugBoxes(mNodeEdgesDebugArrowIndex);
+			pDebugRenderer.FlushDebugBoxes(mNodeEdgesDebugArrowIndex);
 			mPreviousShowNodePosition = false;
 		}
 
-		if (visibility && !mPreviousShowNodePosition && !mDebugNodePosition.empty())
+		if (pVisibility && !mPreviousShowNodePosition && !mDebugNodePosition.empty())
 		{
 			for (const auto& box : mDebugNodePosition)
 			{
-				debugRenderer.AddDebugBox(box, mNodeEdgesDebugArrowIndex);
+				pDebugRenderer.AddDebugBox(box, mNodeEdgesDebugArrowIndex);
 			}
 			mPreviousShowNodePosition = true;
 		}
 	}
 
-	void NavGridManager::Impl::_SetAgentCollisionVisibility(Render::DebugRenderer& debugRenderer, bool visibility)
+	void NavGridManager::Impl::setAgentCollisionVisibility(Render::DebugRenderer& pDebugRenderer, bool pVisibility)
 	{
-		if (!visibility && mPreviousShowAgentCollision)
+		if (!pVisibility && mPreviousShowAgentCollision)
 		{
-			debugRenderer.FlushDebugBoxes(mAgentSizeDebugBoxIndex);
+			pDebugRenderer.FlushDebugBoxes(mAgentSizeDebugBoxIndex);
 			mPreviousShowAgentCollision = false;
 		}
 
-		if (visibility && !mPreviousShowAgentCollision && !mDebugAgentCollision.empty())
+		if (pVisibility && !mPreviousShowAgentCollision && !mDebugAgentCollision.empty())
 		{
 			for (const auto& box : mDebugAgentCollision)
 			{
-				debugRenderer.AddDebugBox(box, mAgentSizeDebugBoxIndex);
+				pDebugRenderer.AddDebugBox(box, mAgentSizeDebugBoxIndex);
 			}
 			mPreviousShowAgentCollision = true;
 		}
 	}
-	void NavGridManager::Impl::_CheckForNeighbors(Render::DebugRenderer& debugRenderer, float cellSizeX, float cellSizeY, GridNode& node)
+	void NavGridManager::Impl::checkForNeighbors(Render::DebugRenderer& pDebugRenderer, float pCellSizeX, float pCellSizeY, GridNode& pNode)
 	{
 		const int dirs[8][2] =
 		{
@@ -420,17 +440,17 @@ namespace Zephyrus::AI
 		};
 		for (auto dir : dirs)
 		{
-			int nx = node.gridX + dir[0];
-			int ny = node.gridY + dir[1];
+			int nx = pNode.GridX + dir[0];
+			int ny = pNode.GridY + dir[1];
 
-			if (nx >= 0 && nx < mNumPointsX && ny >= 0 && ny < mNumPointsY) {
-				int neighborIndex = ny * mNumPointsX + nx;
+			if (nx >= 0 && nx < (int)mNumPointsX && ny >= 0 && ny < (int)mNumPointsY) {
+				int neighborIndex = ny * (int)mNumPointsX + nx;
 				GridNode& neighbor = mGrid[neighborIndex];
 
-				if (!neighbor.isWalkable)
+				if (!neighbor.IsWalkable)
 					continue;
 
-				Vector3D direction = node.nodePosition - neighbor.nodePosition;
+				Vector3D direction = pNode.NodePosition - neighbor.NodePosition;
 
 				Vector3D upDirection = Vector3D::unitZ;
 
@@ -446,36 +466,39 @@ namespace Zephyrus::AI
 					continue;
 
 				HitResult hit;
-				const float height = node.nodePosition.z + 0.2f;
-				const Vector3D startHit = Vector3D(node.nodePosition.x, node.nodePosition.y, height);
-				const Vector3D endHit = Vector3D(neighbor.nodePosition.x * 0.9f, neighbor.nodePosition.y * 0.9f, height);
+				const float height = pNode.NodePosition.z + 0.2f;
+				const Vector3D startHit = Vector3D(pNode.NodePosition.x, pNode.NodePosition.y, height);
+				const Vector3D endHit = Vector3D(neighbor.NodePosition.x * 0.9f, neighbor.NodePosition.y * 0.9f, height);
 
 				mContext->GetPhysicsWorld()->LineTrace(startHit, endHit, hit, mContext->GetActiveScene()->GetAllActorsWithTag("AI"));
 
 				if (hit.HasHit && zpMaths::Abs(hit.Normal.z) < 0.7)
 					continue;
 
-				node.neighbors.push_back(&neighbor);
+				pNode.Neighbors.push_back(&neighbor);
 
-				const Vector3D startPos = Vector3D(node.nodePosition.x, node.nodePosition.y, node.nodePosition.z + 0.1f);
-				const Vector3D endPos = Vector3D(neighbor.nodePosition.x, neighbor.nodePosition.y, neighbor.nodePosition.z + 0.1f);
+				const Vector3D startPos = Vector3D(pNode.NodePosition.x, pNode.NodePosition.y, pNode.NodePosition.z + 0.1f);
+				const Vector3D endPos = Vector3D(neighbor.NodePosition.x, neighbor.NodePosition.y, neighbor.NodePosition.z + 0.1f);
 				Debug::Debug2DArrow arrow = Debug::Debug2DArrow(startPos, endPos, Vector3D(1.0f, 0.7f, 0.0f));
 				if (mVolumeComponents[0]->GetShowLines())
 				{
-					debugRenderer.AddDebugArrow(arrow, mNodeEdgesDebugArrowIndex);
+					pDebugRenderer.AddDebugArrow(arrow, mNodeEdgesDebugArrowIndex);
 					mDebugArrows.push_back(arrow);
 				}
 			}
 		}
 	}
 
-	GridNode* NavGridManager::Impl::_GetNearestNodeFromWorldPosition(const Vector3D& pWorldLocation)
+	GridNode* NavGridManager::Impl::getNearestNodeFromWorldPosition(const Vector3D& pWorldLocation)
 	{
+		if (mGrid.empty())
+			return nullptr;
+
 		auto gridRelativePosition = pWorldLocation - mGridOrigin;
 		GridNode* nearestNode = nullptr;
 
-		int centerX = static_cast<int>(gridRelativePosition.x / (StoredNodeSize.x * 2));
-		int centerY = static_cast<int>(gridRelativePosition.y / (StoredNodeSize.y * 2));
+		int centerX = static_cast<int>(gridRelativePosition.x / (mStoredNodeSize.x * 2));
+		int centerY = static_cast<int>(gridRelativePosition.y / (mStoredNodeSize.y * 2));
 
 		centerX = zpMaths::Clamp(centerX, 0, static_cast<int>(mNumPointsX - 1));
 		centerY = zpMaths::Clamp(centerY, 0, static_cast<int>(mNumPointsY - 1));
@@ -484,7 +507,7 @@ namespace Zephyrus::AI
 		nearestNode = &mGrid[nodeIndex];
 
 		GridNode* startNode = &mGrid[centerY * mNumPointsX + centerX];
-		if (startNode && startNode->isWalkable) {
+		if (startNode && startNode->IsWalkable) {
 			return startNode;
 		}
 
@@ -503,7 +526,7 @@ namespace Zephyrus::AI
 						testY >= 0 && testY < (int)mNumPointsY) {
 
 						GridNode* testNode = &mGrid[testY * mNumPointsX + testX];
-						if (testNode && testNode->isWalkable) {
+						if (testNode && testNode->IsWalkable) {
 							return testNode;
 						}
 					}
@@ -515,12 +538,12 @@ namespace Zephyrus::AI
 		return nullptr;
 	}
 
-	std::vector<GridNode*> NavGridManager::Impl::_GetNodesUnderLine(Vector2D pStart, Vector2D pEnd)
+	std::vector<GridNode*> NavGridManager::Impl::getNodesUnderLine(Vector2D pStart, Vector2D pEnd)
 	{
 		std::vector<GridNode*> nodes;
 
-		float nodeSizeX = StoredNodeSize.x * 2.0f;
-		float nodeSizeY = StoredNodeSize.y * 2.0f;
+		float nodeSizeX = mStoredNodeSize.x * 2.0f;
+		float nodeSizeY = mStoredNodeSize.y * 2.0f;
 
 		int x = static_cast<int>(std::floor((pStart.x - mGridOrigin.x) / nodeSizeX));
 		int y = static_cast<int>(std::floor((pStart.y - mGridOrigin.y) / nodeSizeY));
@@ -540,7 +563,6 @@ namespace Zephyrus::AI
 
 		// this is actually a mix between supercover and bresenham algorithm.
 		// but after some tests, this algorithm works better than the real supercover one.
-		// so I'm gonna stick to this one
 
 		while (true)
 		{
@@ -550,7 +572,7 @@ namespace Zephyrus::AI
 			{
 				nodes.push_back(&mGrid[index]);
 
-				Debug::DebugBox box(mGrid[index].nodePosition, 0.15f);
+				Debug::DebugBox box(mGrid[index].NodePosition, 0.15f);
 				mContext->GetRenderer()->GetDebugRenderer()->AddDebugBox(box, 10);
 			}
 
@@ -572,9 +594,9 @@ namespace Zephyrus::AI
 		return nodes;
 	}
 
-	bool NavGridManager::Impl::_IsLineOfWalkClear(GridNode* start, GridNode* end)
+	bool NavGridManager::Impl::isLineOfWalkClear(GridNode* pStart, GridNode* pEnd)
 	{
-		auto nodesUnderLine = _GetNodesUnderLine(start->nodePosition.xy(), end->nodePosition.xy());
+		auto nodesUnderLine = getNodesUnderLine(pStart->NodePosition.xy(), pEnd->NodePosition.xy());
 
 		for (size_t i = 0; i < nodesUnderLine.size(); ++i)
 		{
@@ -582,11 +604,11 @@ namespace Zephyrus::AI
 			float diffWeight = 0.0f;
 			if (i > 0)
 			{
-				diffHeight = nodesUnderLine[i]->nodePosition.z - nodesUnderLine[i - 1]->nodePosition.z;
-				diffWeight = nodesUnderLine[i]->weight - nodesUnderLine[i - 1]->weight;
+				diffHeight = nodesUnderLine[i]->NodePosition.z - nodesUnderLine[i - 1]->NodePosition.z;
+				diffWeight = nodesUnderLine[i]->CostWeight - nodesUnderLine[i - 1]->CostWeight;
 			}
 
-			if (!nodesUnderLine[i] || !nodesUnderLine[i]->isWalkable || zpMaths::Abs(diffHeight) > 0.3f || zpMaths::Abs(diffWeight) != 0.0f)
+			if (!nodesUnderLine[i] || !nodesUnderLine[i]->IsWalkable || zpMaths::Abs(diffHeight) > 0.3f || zpMaths::Abs(diffWeight) != 0.0f)
 			{
 				return false;
 			}
@@ -594,12 +616,12 @@ namespace Zephyrus::AI
 		return true;
 	}
 
-	float NavGridManager::Impl::_GetWeightFromPosition(const Vector3D& pos) const
+	float NavGridManager::Impl::getWeightFromPosition(const Vector3D& pPos) const
 	{
 		float weight = 1.0f;
 		for (auto modifier : mModifierComponents)
 		{
-			if (modifier->IsPointInsideVolume(pos))
+			if (modifier->IsPointInsideVolume(pPos))
 			{
 				const float tempWeight = modifier->GetWeight();
 				if (weight < tempWeight)
@@ -611,14 +633,14 @@ namespace Zephyrus::AI
 		return weight;
 	}
 
-	std::vector<GridNode*> NavGridManager::Impl::RetraceShortestPath(GridNode* End)
+	std::vector<GridNode*> NavGridManager::Impl::retraceShortestPath(GridNode* pEnd)
 	{
 		std::vector<GridNode*> pathNode;
-		GridNode* temp = End;
+		GridNode* temp = pEnd;
 		while (temp != nullptr)
 		{
 			pathNode.push_back(temp);
-			temp = temp->parent;
+			temp = temp->ParentNode;
 		}
 		std::reverse(pathNode.begin(), pathNode.end());
 		return pathNode;

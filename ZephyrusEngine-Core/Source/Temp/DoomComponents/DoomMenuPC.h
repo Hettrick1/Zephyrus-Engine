@@ -1,13 +1,8 @@
 #pragma once
 
-#include "IActionListener.h"
 #include "Component/Component.h"
 #include "HudText.h"
 #include "HudImage.h"
-
-using Zephyrus::Inputs::IActionListener;
-using Zephyrus::Inputs::InputAction;
-using Zephyrus::Inputs::ActionType;
 
 namespace Zephyrus::Inputs
 {
@@ -22,7 +17,9 @@ using Zephyrus::Inputs::Axis2DAction;
 
 namespace Zephyrus::ActorComponent
 {
-	class DoomMenuPC : public IActionListener, public Component
+	/// Represents a DoomMenuPC
+	/// TODO : Remove this component, it's obsolete
+	class DoomMenuPC : public Component
 	{
 	private:
 		Zephyrus::UI::HudImage* mDoomMenu = nullptr;
@@ -42,10 +39,6 @@ namespace Zephyrus::ActorComponent
 
 		static Component* Create(Actor* pOwner) { return new DoomMenuPC(pOwner); }
 
-	public:
-		void OnActionStarted(InputAction* action) override;
-		void OnActionTriggered(InputAction* action) override;
-		void OnActionEnded(InputAction* action) override;
 	public:
 		void Update() override;
 	};

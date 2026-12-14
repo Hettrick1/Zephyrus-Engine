@@ -1,11 +1,6 @@
 #pragma once
 
 #include "Component.h"
-#include "IActionListener.h"
-
-using Zephyrus::Inputs::IActionListener;
-using Zephyrus::Inputs::InputAction;
-using Zephyrus::Inputs::ActionType;
 
 namespace Zephyrus::Inputs
 {

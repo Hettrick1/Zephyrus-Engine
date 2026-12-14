@@ -1,4 +1,6 @@
+#pragma once
 
+/// Defines the texture formats of a framebuffer attachment.
 enum class FramebufferTextureFormat
 {
     None = 0,

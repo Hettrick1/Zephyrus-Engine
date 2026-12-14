@@ -5,28 +5,26 @@
 
 namespace Zephyrus::Render
 {
+    /// Represents the data shared by the shaders for a frame.
     struct FrameData
     {
-        FrameData():
-        cameraPos(Vector3D(0.0f, 0.0f, 0.0f)),
-        time(0.0f),
-        screenWidth(1920.0f),
-        screenHeight(1920.0f),
-        fogStart(50.0f),
-        fogEnd(200.0f),
-        fogColor(Vector3D(0.0f, 0.0f, 0.0f))
-        {
-            
-        }
-        
-        Vector3D cameraPos;
+        /// Constructs the frame data with default values.
+        FrameData() :
+            CameraPos(Vector3D(0.0f, 0.0f, 0.0f)),
+            Time(0.0f),
+            ScreenWidth(1920.0f),
+            ScreenHeight(1920.0f),
+            FogStart(50.0f),
+            FogEnd(200.0f),
+            FogColor(Vector3D(0.0f, 0.0f, 0.0f))
+        {}
 
-        float time;        
-        float screenWidth;
-        float screenHeight;
-        float fogStart;    
-        float fogEnd;      
-
-        Vector3D fogColor; 
+        Vector3D CameraPos;
+        float Time;
+        float ScreenWidth;
+        float ScreenHeight;
+        float FogStart;
+        float FogEnd;
+        Vector3D FogColor;
     };
 }

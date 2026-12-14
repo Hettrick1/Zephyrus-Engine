@@ -2,17 +2,20 @@
 #include "Event.h"
 #include <string>
 
-class ISceneContext;
-
-class SpawnPrefabEvent : public Event
+namespace Zephyrus
 {
-private:
-	ISceneContext* mContext{ nullptr };
-	std::string mPrefabToSpawn;
-public:
-	SpawnPrefabEvent(ISceneContext* pContext, const std::string& pPrefabToSpawn);
-	~SpawnPrefabEvent() override;
+	class ISceneContext;
 
-	void Execute() override;
-	void Undo() override;
-};
+	class SpawnPrefabEvent : public Event
+	{
+	private:
+		ISceneContext* mContext{ nullptr };
+		std::string mPrefabToSpawn;
+	public:
+		SpawnPrefabEvent(ISceneContext* pContext, const std::string& pPrefabToSpawn);
+		~SpawnPrefabEvent() override;
+
+		void Execute() override;
+		void Undo() override;
+	};
+}

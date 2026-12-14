@@ -15,9 +15,10 @@ using Zephyrus::Assets::AssetsManager;
 using Zephyrus::Render::IShader;
 using Zephyrus::Render::ShaderType;
 
-namespace Zephyrus::Scenes {
+namespace Zephyrus::Scenes 
+{
 	SplashScreen::SplashScreen(ISceneContext* pContext, const std::string& pNextScene)
-		: Scene(pContext, "SplashScreen"), mZephyrusText(nullptr), mStudioText(nullptr), mVersionText(nullptr), mTime(0), mNextScene(pNextScene)
+		: Scene(pContext, "SplashScreen"), mNextScene(pNextScene)
 	{
 	}
 
@@ -46,19 +47,19 @@ namespace Zephyrus::Scenes {
 		mInputManager->SetCursorVisible(false);
 	}
 
-	void SplashScreen::Update(float pDetltaTime)
+	void SplashScreen::Update(float pDeltaTime)
 	{
-		Scene::Update(pDetltaTime);
+		Scene::Update(pDeltaTime);
 		mTime += Timer::deltaTime;
 		if (mTime > 0.2f && mTime < 0.7)
 		{
 			float alpha1 = (mTime - 0.2f) * 2;
-			mZephyrusText->SetColor(Vector4D(mZephyrusText->GetColor().xyz, alpha1));
+			mZephyrusText->SetColor(Vector4D(mZephyrusText->GetColor().xyz(), alpha1));
 		}
 		if (mTime > 2.1f && mTime < 2.6)
 		{
 			float alpha2 = (mTime - 2.1f) * 2;
-			mStudioText->SetColor(Vector4D(mStudioText->GetColor().xyz, alpha2));
+			mStudioText->SetColor(Vector4D(mStudioText->GetColor().xyz(), alpha2));
 		}
 		if (mTime > 3.0f)
 		{

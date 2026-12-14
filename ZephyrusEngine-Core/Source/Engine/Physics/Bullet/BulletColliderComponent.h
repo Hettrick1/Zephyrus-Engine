@@ -14,18 +14,24 @@ namespace Zephyrus::Physics
 
 using Zephyrus::Physics::HitResult;
 
-namespace Zephyrus::ActorComponent {
+namespace Zephyrus::ActorComponent 
+{
+    /// Represents the base class of the colliders.
     class BulletColliderComponent : public Component
     {
     protected:
-        btCollisionShape* mShape = nullptr;
-        btGhostObject* mGhost = nullptr;
+        btCollisionShape* mShape{ nullptr };
+        btGhostObject* mGhost{ nullptr };
+        /// The overlaps found during the previous update.
         std::unordered_map<const btCollisionObject*, HitResult> mPreviousOverlaps;
         std::vector<Zephyrus::Physics::ICollisionListener*> mListeners;
-        bool mIsQuery = false;
-        bool mIgnoreSelf = true;
+        /// Whether the collider only detects overlaps.
+        bool mIsQuery{ false };
+        bool mIgnoreSelf{ true };
     public:
+        /// Constructs a collider.
         BulletColliderComponent(Actor* pOwner, const std::string& pName = "");
+        /// Destructs the collider.
         virtual ~BulletColliderComponent();
 
         virtual void Deserialize(Serialization::IDeserializer& pReader) override;
@@ -38,31 +44,39 @@ namespace Zephyrus::ActorComponent {
 
         void SetActive(bool pActive) override;
 
+        /// Returns the collision shape.
         btCollisionShape* GetShape() const { return mShape; }
 
+        /// Creates the collider without a rigid body.
         void CreateColliderWithoutBody();
+        /// Clears the ghost object.
         void ClearGhostObject();
 
+        /// Sets whether the collider is a query.
         virtual void SetIsQuery(bool pIsQuery);
+        /// Checks whether the collider is a query.
         inline bool GetIsQuery() const { return mIsQuery; }
 
+        /// Updates the overlaps of the trigger.
         void UpdateTrigger();
+        /// Updates the world transform of the collider.
         void UpdateWorldTransform();
 
+        /// Rebuilds the collider.
         void RebuildCollider();
 
     public:
-        // Adds a collision event listener.
+        /// Adds a collision listener.
         void AddListener(Zephyrus::Physics::ICollisionListener* pListener);
-        // Removes a collision event listener.
+        /// Removes a collision listener.
         void RemoveListener(Zephyrus::Physics::ICollisionListener* pListener);
 
     public:
-        // Notifies listeners that a collision has started.
+        /// Notifies the listeners that a collision has started.
         void NotifyListenersStarted(HitResult* pInfos);
-        // Notifies listeners that a collision is ongoing.
+        /// Notifies the listeners that a collision is ongoing.
         void NotifyListenersStay(HitResult* pInfos);
-        // Notifies listeners that a collision has ended.
+        /// Notifies the listeners that a collision has ended.
         void NotifyListenersEnded(HitResult* pInfos);
     };
 }

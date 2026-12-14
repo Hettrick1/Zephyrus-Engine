@@ -6,152 +6,166 @@
 
 namespace Zephyrus
 {
+    /// Represents the optional settings of a property.
     struct PropertyMetadata
     {
-        uint16_t flags = 0;
-        
-        float minFValue = 0.0f;
-        float maxFValue = 0.0f;
+        uint16_t PropertyFlags{ 0 };
 
-        int minIValue = 0;
-        int maxIValue = 0;
+        float MinFValue{ 0.0f };
+        float MaxFValue{ 0.0f };
 
-        bool hasFRange  = false;
-        bool hasIRange  = false;
-        bool hasStep   = false;
-        
-        bool condition = false;
+        int MinIValue{ 0 };
+        int MaxIValue{ 0 };
 
-        std::string tooltip;
-        std::string displayName;
-        std::string category;
+        bool HasFRange{ false };
+        bool HasIRange{ false };
 
-        std::string trueValue;
-        std::string falseValue;
+        /// The result of the display condition.
+        bool Condition{ false };
 
-        std::function<void()> buttonCallback;
-        std::string callbackName;
+        std::string Tooltip;
+        std::string DisplayName;
+        std::string Category;
+
+        /// The drop-down label for true.
+        std::string TrueValue;
+        /// The drop-down label for false.
+        std::string FalseValue;
+
+        std::function<void()> ButtonCallback;
+        std::string CallbackName;
     };
 
+    /// Merges two metadata, with priority to the values set in the second one.
     inline PropertyMetadata operator|(PropertyMetadata a, const PropertyMetadata& b) {
 
-        a.flags |= b.flags;
-        
-        if (b.hasFRange)
+        a.PropertyFlags |= b.PropertyFlags;
+
+        if (b.HasFRange)
         {
-            a.minFValue = b.minFValue;
-            a.maxFValue = b.maxFValue;
-            a.hasFRange  = true;
-        }
-        
-        if (b.hasIRange)
-        {
-            a.minIValue = b.minIValue;
-            a.maxIValue = b.maxIValue;
-            a.hasIRange = true;
+            a.MinFValue = b.MinFValue;
+            a.MaxFValue = b.MaxFValue;
+            a.HasFRange = true;
         }
 
-        if (b.hasStep)
-            a.hasStep = true;
-        
-        if (b.condition)
-            a.condition = true;
+        if (b.HasIRange)
+        {
+            a.MinIValue = b.MinIValue;
+            a.MaxIValue = b.MaxIValue;
+            a.HasIRange = true;
+        }
 
-        if (!b.tooltip.empty())
-            a.tooltip = b.tooltip;
-        
-        if (!b.displayName.empty())
-            a.displayName = b.displayName;
+        if (b.Condition)
+            a.Condition = true;
 
-        if (!b.category.empty())
-            a.category = b.category;
+        if (!b.Tooltip.empty())
+            a.Tooltip = b.Tooltip;
 
-        if (!b.trueValue.empty())
-            a.trueValue = b.trueValue;
+        if (!b.DisplayName.empty())
+            a.DisplayName = b.DisplayName;
 
-        if (!b.falseValue.empty())
-            a.falseValue = b.falseValue;
+        if (!b.Category.empty())
+            a.Category = b.Category;
+
+        if (!b.TrueValue.empty())
+            a.TrueValue = b.TrueValue;
+
+        if (!b.FalseValue.empty())
+            a.FalseValue = b.FalseValue;
+
+        if (b.ButtonCallback)
+            a.ButtonCallback = b.ButtonCallback;
+
+        if (!b.CallbackName.empty())
+            a.CallbackName = b.CallbackName;
 
         return a;
     }
-    
-    // Meta data templates
+
+    /// Creates metadata for a float range.
     inline PropertyMetadata Range(float min, float max)
     {
         PropertyMetadata m;
-        m.flags |= PropertyFlags::Range;
-        m.minFValue = min;
-        m.maxFValue = max;
-        m.hasFRange = true;
+        m.PropertyFlags |= PropertyFlags::Range;
+        m.MinFValue = min;
+        m.MaxFValue = max;
+        m.HasFRange = true;
         return m;
     }
-    
+
+    /// Creates metadata for an integer range.
     inline PropertyMetadata Range(int min, int max)
     {
         PropertyMetadata m;
-        m.flags |= PropertyFlags::Range;
-        m.minIValue = min;
-        m.maxIValue = max;
-        m.hasIRange = true;
+        m.PropertyFlags |= PropertyFlags::Range;
+        m.MinIValue = min;
+        m.MaxIValue = max;
+        m.HasIRange = true;
         return m;
     }
 
+    /// Creates metadata for a drop-down with two labels.
     inline PropertyMetadata DropDown(const std::string& trueLabel, const std::string& falseLabel)
     {
         PropertyMetadata m;
-        m.flags |= PropertyFlags::DropDown;
-        m.trueValue = trueLabel;
-        m.falseValue = falseLabel;
+        m.PropertyFlags |= PropertyFlags::DropDown;
+        m.TrueValue = trueLabel;
+        m.FalseValue = falseLabel;
         return m;
     }
-    
+
+    /// Creates metadata that disables editing in the editor.
     inline PropertyMetadata ReadOnly()
     {
         PropertyMetadata m;
-        m.flags |= PropertyFlags::Disable_In_Editor;
+        m.PropertyFlags |= PropertyFlags::Disable_In_Editor;
         return m;
     }
-    
+
+    /// Creates metadata for a tooltip.
     inline PropertyMetadata Tooltip(const std::string& text)
     {
         PropertyMetadata m;
-        m.flags |= PropertyFlags::Tooltip;
-        m.tooltip = text;
+        m.PropertyFlags |= PropertyFlags::Tooltip;
+        m.Tooltip = text;
         return m;
     }
-    
+
+    /// Creates metadata for a display name.
     inline PropertyMetadata DisplayName(const std::string& name)
     {
         PropertyMetadata m;
-        m.flags |= PropertyFlags::DisplayName;
-        m.displayName = name;
+        m.PropertyFlags |= PropertyFlags::DisplayName;
+        m.DisplayName = name;
         return m;
     }
-    
+
+    /// Creates metadata for a category.
     inline PropertyMetadata Category(const std::string& cat)
     {
         PropertyMetadata m;
-        m.flags |= PropertyFlags::Category;
-        m.category = cat;
+        m.PropertyFlags |= PropertyFlags::Category;
+        m.Category = cat;
         return m;
     }
 
-    inline PropertyMetadata Condition(const bool condition, PropertyFlags::Flags showBehavior = PropertyFlags::Disable_In_Editor)
+    /// Creates metadata for a conditional display behavior.
+    inline PropertyMetadata Condition(const bool condition, PropertyFlags::EditorPropertyFlags showBehavior = PropertyFlags::Disable_In_Editor)
     {
         PropertyMetadata m;
-        m.flags |= PropertyFlags::Condition;
-        m.flags |= showBehavior;
-        m.condition = condition;
+        m.PropertyFlags |= PropertyFlags::Condition;
+        m.PropertyFlags |= showBehavior;
+        m.Condition = condition;
         return m;
     }
 
+    /// Creates metadata for a callback.
     inline PropertyMetadata Callback(std::function<void()> callback, const std::string CallbackName = "")
     {
         PropertyMetadata m;
-        m.flags |= PropertyFlags::Callback;
-        m.buttonCallback = callback;
-        m.callbackName = CallbackName;
+        m.PropertyFlags |= PropertyFlags::Callback;
+        m.ButtonCallback = callback;
+        m.CallbackName = CallbackName;
         return m;
     }
-
 }

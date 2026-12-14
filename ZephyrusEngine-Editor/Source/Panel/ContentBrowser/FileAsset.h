@@ -24,7 +24,7 @@ struct FileAsset
     std::string mMetaPath;
     std::string mFileName;
     std::string mExtension;
-    FileType mType;
+    FileType mType = FileType::None;
 
     bool Rename(const std::string& newName)
     {

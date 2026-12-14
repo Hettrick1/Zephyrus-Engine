@@ -106,10 +106,11 @@ namespace Zephyrus::Scenes {
 		ActiveScene->PostStart();
 	}
 
-	void SceneManager::Update(float pDetltaTime)
-	{
-		SetSceneLoaded(true); // TODO : move this in the loadscene when we have the new input system, this will solve a random crash
-		ActiveScene->Update(pDetltaTime);
+	void SceneManager::Update(float pDeltaTime)
+	{ 
+		// TODO : Load a scene on the next frame not during the same frame as the load scene function. This would avoid random crash.
+		SetSceneLoaded(true);
+		ActiveScene->Update(pDeltaTime);
 	}
 
 	void SceneManager::DebugUpdate()
@@ -139,7 +140,7 @@ namespace Zephyrus::Scenes {
 
 	void SceneManager::UpdateInput()
 	{
-		ActiveScene->Inputs();
+		ActiveScene->UpdateInputs();
 	}
 
 	bool SceneManager::SceneLoaded()

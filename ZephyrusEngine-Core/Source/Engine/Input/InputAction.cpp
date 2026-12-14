@@ -1,6 +1,5 @@
 #include "pch.h"
 #include "InputAction.h"
-#include "IActionListener.h"
 #include "Actor.h"
 
 namespace Zephyrus::Inputs {

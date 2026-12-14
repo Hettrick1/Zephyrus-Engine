@@ -8,12 +8,13 @@
 
 class ISceneContext;
 
-// Manages input bindings and dispatches input events to registered listeners.
-namespace Zephyrus::Inputs {
+namespace Zephyrus::Inputs 
+{
+    /// Represents the manager of the input bindings and events.
     class InputManager
     {
     private:
-        GLFWwindow* mWindow;
+        GLFWwindow* mWindow{ nullptr };
 
         std::unordered_map<std::string, std::unique_ptr<InputAction>> mActions;
 
@@ -21,53 +22,69 @@ namespace Zephyrus::Inputs {
         Vector2D mMouseDelta;
         Vector2D mLastCenter;
 
-        bool isMouseRelative{false};
+        bool mIsMouseRelative{ false };
 
         bool mMouseWasActive{ false };
     public:
-        InputManager(GLFWwindow* window);
+        InputManager() = delete;
+        /// Constructs an input manager.
+        InputManager(GLFWwindow* pWindow);
+        /// Destructs the input manager.
         ~InputManager();
 
-        void NewFrame(); // resets axis values
-        void UpdateKeysAndButtons(); // poll keyboard and mouse for trigger events
-        void UpdateGamepad();   // poll gamepad
+        /// Resets the axis values.
+        void NewFrame();
+        /// Polls the keyboard and mouse for trigger events.
+        void UpdateKeysAndButtons();
+        /// Polls the gamepad.
+        void UpdateGamepad();
 
-        void SetCursorVisible(bool visible) const
+        /// Shows or hides the cursor.
+        void SetCursorVisible(bool pIsVible) const
         {
-            if (visible)
+            if (pIsVible)
                 glfwSetInputMode(mWindow, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
             else
                 glfwSetInputMode(mWindow, GLFW_CURSOR, GLFW_CURSOR_HIDDEN);
         }
 
-        void SetCursorRelative(bool relative)
+        /// Enables or disables the relative cursor mode.
+        void SetCursorRelative(bool pIsRelative)
         {
-            if (relative)
+            if (pIsRelative)
             {
                 glfwSetInputMode(mWindow, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
                 double x, y;
                 glfwGetCursorPos(mWindow, &x, &y);
                 mMousePos.x = static_cast<float>(x);
                 mMousePos.y = static_cast<float>(y);
-                isMouseRelative = true;
+                mIsMouseRelative = true;
             }
             else
             {
                 glfwSetInputMode(mWindow, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
-                isMouseRelative = false;
+                mIsMouseRelative = false;
             }
         }
-        
-        InputActionBool& CreateBool(const std::string& name);
-        InputActionAxis1D& CreateAxis1D(const std::string& name);
-        InputActionAxis2D& CreateAxis2D(const std::string& name);
 
-        InputAction* GetAction(const std::string& name);
+        /// Creates a boolean action.
+        InputActionBool& CreateBool(const std::string& pName);
+        /// Creates a 1D axis action.
+        InputActionAxis1D& CreateAxis1D(const std::string& pName);
+        /// Creates a 2D axis action.
+        InputActionAxis2D& CreateAxis2D(const std::string& pName);
 
+        /// Returns the action that matches a name.
+        InputAction* GetAction(const std::string& pName);
+
+        /// Handles the mouse movement.
         void OnMouseMove();
-        void OnScroll(double xoffset, double yoffset);
+        /// Handles the mouse scroll.
+        void OnScroll(double pXOffset, double pYOffset);
 
+        /// Gives the input priority to this manager.
         void SetPriority();
+        /// Checks whether this manager has the input priority.
         bool HasPriority() const
         {
             if (glfwGetWindowUserPointer(mWindow) == this)
@@ -76,6 +93,5 @@ namespace Zephyrus::Inputs {
             }
             return false;
         }
-};
-
+    };
 }

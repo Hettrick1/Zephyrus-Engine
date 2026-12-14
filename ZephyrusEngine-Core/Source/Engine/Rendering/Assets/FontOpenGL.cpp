@@ -6,13 +6,14 @@
 #include FT_FREETYPE_H
 #include "Log.h"
 
-namespace Zephyrus::Assets {
+namespace Zephyrus::Assets 
+{
 	FontOpenGL::~FontOpenGL()
 	{
 		Unload();
 	}
 
-	bool FontOpenGL::Load(const std::string& fontPath, const std::string& id, unsigned int pixelHeight)
+	bool FontOpenGL::Load(const std::string& pFontPath, const std::string& pFileId, unsigned int pPixelHeight)
 	{
         FT_Library ft;
         if (FT_Init_FreeType(&ft))
@@ -21,7 +22,7 @@ namespace Zephyrus::Assets {
             return false;
         }
 
-        std::string font_name = fontPath;
+        std::string font_name = pFontPath;
         if (font_name.empty())
         {
             ZP_CORE_ERROR("FREETYPE: Failed to load font_name");
@@ -36,7 +37,7 @@ namespace Zephyrus::Assets {
         }
         else {
             // set size to load glyphs as
-            FT_Set_Pixel_Sizes(face, 0, pixelHeight);
+            FT_Set_Pixel_Sizes(face, 0, pPixelHeight);
 
             glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 
@@ -80,7 +81,7 @@ namespace Zephyrus::Assets {
         FT_Done_Face(face);
         FT_Done_FreeType(ft);
 
-	    mFontId = id;
+	    mFontFileId = pFileId;
 	    
         return true;
 	}
@@ -99,12 +100,12 @@ namespace Zephyrus::Assets {
         return mCharactersInfos;
     }
 
-	void FontOpenGL::BindCharacterTexture(char c, unsigned int slot) const
+	void FontOpenGL::BindCharacterTexture(char pChar, unsigned int pTextureSlot) const
 	{
-        auto it = mCharacters.find(c);
+        auto it = mCharacters.find(pChar);
         if (it != mCharacters.end())
         {
-            glActiveTexture(GL_TEXTURE0 + slot);
+            glActiveTexture(GL_TEXTURE0 + pTextureSlot);
             glBindTexture(GL_TEXTURE_2D, it->second.TextureID);
         }
 	}

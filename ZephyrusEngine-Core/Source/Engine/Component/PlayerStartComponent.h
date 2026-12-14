@@ -5,16 +5,15 @@
 
 namespace Zephyrus::ActorComponent
 {
-	/**
-	 * @brief CameraComponent handles the camera logic for an Actor, providing world transform and update functionalities.
-	 * It works with the Camera Manager.
-	 */
+	/// Represents the start point of the player.
 	class PlayerStartComponent : public Component
 	{
 	private:
 		std::string mPlayerPrefabId;
 	public:
+		/// Constructs a player start component.
 		PlayerStartComponent(Actor* pOwner, int updateOder = 0);
+		/// Destructs the player start component.
 		~PlayerStartComponent() override;
 
 		void Deserialize(Serialization::IDeserializer& pReader) override;
@@ -24,9 +23,12 @@ namespace Zephyrus::ActorComponent
 
 		std::vector<PropertyDescriptor> GetProperties() override;
 
+		/// Creates a player start component.
 		static Component* Create(Actor* pOwner) { return new PlayerStartComponent(pOwner); }
 
+		/// Sets the prefab name of the player.
 		inline void SetPlayerPrefabName(const std::string& pPlayerPrefabId) { mPlayerPrefabId = pPlayerPrefabId; }
+		/// Returns the prefab name of the player.
 		inline std::string GetPlayerPrefabName() const
 		{
 			return mPlayerPrefabId;

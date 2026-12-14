@@ -9,10 +9,6 @@
 #include <string>
 #include <string_view>
 
-/**
- * @brief Manages loading, storing, and retrieving textures, meshes, and fonts for the engine.
- * Provides static methods to access and clear loaded assets.
- */
 
 class ISceneContext;
 
@@ -21,7 +17,8 @@ namespace Zephyrus::Material
 	class IMaterial;
 }
 
-namespace Zephyrus::Assets {
+namespace Zephyrus::Assets 
+{
 
 	class IMesh;
 	struct MeshData;
@@ -29,6 +26,7 @@ namespace Zephyrus::Assets {
 	class IFont;
 	class ICubeMapTexture;
 
+	/// Defines the types of an asset.
 	enum class AssetType
 	{
 		Mesh,
@@ -37,20 +35,10 @@ namespace Zephyrus::Assets {
 		Shader
 	};
 
+	/// Represents the singleton that loads, stores, and retrieves the assets.
 	class AssetsManager
 	{
 	private:
-		AssetsManager() = default;
-
-		// Loads a texture from file (internal use)
-		ITexture2D* LoadTextureFromFile(const std::string& pId);
-		MeshData LoadMeshData(const std::string& pId);
-		IFont* LoadFontFromFile(const std::string& pId);
-		Render::IShader* LoadShaderFromFile(const std::string& pId, Render::ShaderType pType);
-		Render::IShaderProgram* LoadProgramWithShaders(const std::vector<Render::IShader*>& pShaders) const;
-		ICubeMapTexture* LoadCubemapFromFile(const std::vector<std::string>& pCubeIds) const;
-		Material::IMaterial* LoadMaterialFromFile(const std::string& pMaterialFileId);
-
 		std::map<std::string, ITexture2D*> mTextures = {};
 		std::map<std::string, IMesh*> mMeshes = {};
 		std::map<std::string, IFont*> mFonts = {};
@@ -58,53 +46,80 @@ namespace Zephyrus::Assets {
 		std::map<std::string, Render::IShaderProgram*> mShaderPrograms = {};
 		std::map<std::string, ICubeMapTexture*> mCubemaps = {};
 		std::map<std::string, Material::IMaterial*> mMaterials = {};
-		ISceneContext* mContext = {nullptr};
+		ISceneContext* mContext = { nullptr };
 
 		AssetDataBase mFileDataBase;
+	private:
+		/// Constructs the assets manager.
+		AssetsManager() = default;
+
+		/// Loads a texture from a file.
+		ITexture2D* loadTextureFromFile(const std::string& pFileId);
+		/// Loads the data of a mesh from a file.
+		MeshData loadMeshData(const std::string& pFileId);
+		/// Loads a font from a file.
+		IFont* loadFontFromFile(const std::string& pFileId);
+		/// Loads a shader from a file.
+		Render::IShader* loadShaderFromFile(const std::string& pFileId, Render::ShaderType pShaderType);
+		/// Creates a shader program from a list of shaders.
+		Render::IShaderProgram* loadProgramWithShaders(const std::vector<Render::IShader*>& pShaders) const;
+		/// Loads a cube map from a list of face IDs.
+		ICubeMapTexture* loadCubemapFromFile(const std::vector<std::string>& pCubeFileIds) const;
+		/// Loads a material from a file.
+		Material::IMaterial* loadMaterialFromFile(const std::string& pMaterialFileId);
 
 	public:
 		AssetsManager(AssetsManager const&) = delete;
 		void operator=(AssetsManager const&) = delete;
 
+		/// Returns the instance of the assets manager.
 		static AssetsManager& GetInstance();
 
 		// TODO : Remove this, with ids we won't need them anymore
 		const std::string IMPORT_PATH = "../Content/";
 		const std::string MESH_PATH = "../Content/Meshes/";
 		const std::string FONT_PATH = "../Content/Fonts/";
-		const std::string SHADER_PATH= "../Content/Shaders/";
+		const std::string SHADER_PATH = "../Content/Shaders/";
 
-		// Set the context and init asset database
+		/// Sets the context and initializes the asset database.
 		void Initialize(ISceneContext* pContext);
 
-		// Loads a texture from file and stores it with the given name
-		ITexture2D* LoadTexture(const std::string& pId, bool pForceReload = false);
-		ITexture2D* GetTexture(const std::string& pId);
+		/// Loads a texture and stores it by its ID.
+		ITexture2D* LoadTexture(const std::string& pFileId, bool pForceReload = false);
+		/// Returns the loaded texture that matches an ID.
+		ITexture2D* GetTexture(const std::string& pFileId);
 
-		ICubeMapTexture* LoadCubemap(const std::vector<std::string>& pCubeIds, const std::string& pName, bool pForceReload = false);
+		/// Loads a cube map and stores it by its name.
+		ICubeMapTexture* LoadCubemap(const std::vector<std::string>& pCubeFileIds, const std::string& pName, bool pForceReload = false);
+		/// Returns the loaded cube map that matches a name.
 		ICubeMapTexture* GetCubemap(const std::string& pName);
 
-		// Loads a mesh from file and stores it with the given name
-		IMesh* LoadMesh(const std::string& pId, bool pForceReload = false);
-		IMesh* GetMesh(const std::string& pId);
+		/// Loads a mesh and stores it by its ID.
+		IMesh* LoadMesh(const std::string& pFileId, bool pForceReload = false);
+		/// Returns the loaded mesh that matches an ID.
+		IMesh* GetMesh(const std::string& pFileId);
 
-		// Loads a font from file and stores it with the given name
-		IFont* LoadFont(const std::string& pId, bool pForceReload = false);
-		IFont* GetFont(const std::string& pId);
+		/// Loads a font and stores it by its ID.
+		IFont* LoadFont(const std::string& pFileId, bool pForceReload = false);
+		/// Returns the loaded font that matches an ID.
+		IFont* GetFont(const std::string& pFileId);
 
-		Render::IShader* LoadShader(const std::string& pId, Render::ShaderType pType, bool pForceReload = false);
-		Render::IShader* GetShader(const std::string& pId);
-
+		/// Loads a shader and stores it by its ID.
+		Render::IShader* LoadShader(const std::string& pFileId, Render::ShaderType pType, bool pForceReload = false);
+		/// Returns the loaded shader that matches an ID.
+		Render::IShader* GetShader(const std::string& pFileId);
+		/// Creates a shader program from a list of shaders and stores it by its name.
 		Render::IShaderProgram* LoadShaderProgram(const std::vector<Render::IShader*>& pShaders, const std::string& pName, bool pForceReload = false);
 
-		Material::IMaterial* LoadMaterial(const std::string& pId, bool pForceReleoad = false);
-		Material::IMaterial* GetMaterial(const std::string& pId);
+		/// Loads a material and stores it by its ID.
+		Material::IMaterial* LoadMaterial(const std::string& pFileId, bool pForceReload = false);
+		/// Returns the loaded material that matches an ID.
+		Material::IMaterial* GetMaterial(const std::string& pFileId);
 
-		//std::string GetFullPath(const std::string& pPath, AssetType pType);
+		/// Returns the asset database.
+		AssetDataBase& GetFileDatabase() { return mFileDataBase; }
 
-		AssetDataBase& GetFileDatabase() {return mFileDataBase;}
-
-		// Clears all loaded assets
+		/// Clears all the loaded assets.
 		void CleanUp();
 	};
 }

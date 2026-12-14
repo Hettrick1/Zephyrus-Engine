@@ -12,11 +12,11 @@ using Zephyrus::Assets::AssetsManager;
 
 namespace Zephyrus::ActorComponent
 {
-	const float damages = 20;
-	const float weaponRange = 60;
-	const float weaponSpreadAngle = 0.8;
-	const float shootCooldown = 1;
-	const float detectionRange = 800;
+	const float damages = 20.0f;
+	const float weaponRange = 60.0f;
+	const float weaponSpreadAngle = 0.8f;
+	const float shootCooldown = 1.0f;
+	const float detectionRange = 800.0f;
 
 	DoomEnemyComponent::DoomEnemyComponent(Actor* pOwner, int updateOder)
 		: Component(pOwner, "DoomEnemyComponent"), mEnemyFb(nullptr), mHealth(100), mShootCouldown(shootCooldown)
@@ -108,8 +108,7 @@ namespace Zephyrus::ActorComponent
 
 		auto playerRef = mOwner->GetScene().GetPlayerRef();
 
-		// bilboard
-		//Vector3D camPos = SceneManager::ActiveScene->GetCameraManager()->GetActiveCamera()->GetWorldTransform().GetTranslation();
+		// billboard
 		Vector3D camPos = mOwner->GetSceneContext()->GetCameraManager()->GetActiveCamera()->GetWorldTransform().GetTranslation();
 		Vector3D direction = camPos - mOwner->GetTransformComponent().GetPosition();
 
@@ -163,7 +162,7 @@ namespace Zephyrus::ActorComponent
 				mOwner->GetScene().GetRenderer()->GetDebugRenderer()->AddDebugLine(line);
 				if (hit.HitActor != nullptr && hit.HitActor->HasTag("Player"))
 				{
-					playerRef->GetComponentOfType<DoomPlayerComponent>()->TakeDamages(damages);
+					playerRef->GetComponentOfType<DoomPlayerComponent>()->TakeDamages(static_cast<int>(damages));
 				}
 			}
 		}

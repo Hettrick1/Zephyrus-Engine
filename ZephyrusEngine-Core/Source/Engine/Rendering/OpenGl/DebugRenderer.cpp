@@ -8,63 +8,85 @@
 
 using Zephyrus::Assets::AssetsManager;
 
-namespace Zephyrus::Render {
-
+namespace Zephyrus::Render
+{
+	/// Represents the private implementation of the debug renderer.
 	struct DebugRenderer::Impl 
 	{
+		Impl() = default;
+
 		Render::IShader* mDebugVertex{ nullptr };
+		/// The vertex shader that uses the color of the vertices.
 		Render::IShader* mDebugVertexColorVertex{ nullptr };
 		Render::IShader* mDebugFragment{ nullptr };
+		/// The shader program that uses a single uniform color.
 		Render::IShaderProgram* mDebugShaderProgram{ nullptr };
+		/// The shader program that uses the color of the vertices.
 		Render::IShaderProgram* mDebugVertexColorShaderProgram{ nullptr };
 		Matrix4DRow mView = Matrix4DRow::Identity;
 		Matrix4DRow mProj = Matrix4DRow::Identity;
+		/// The vertices of the lines, indexed by group.
 		std::unordered_map<unsigned, std::vector<float>> mLinesVertices;
+		/// The vertices of the boxes, indexed by group.
 		std::unordered_map<unsigned, std::vector<float>> mBoxesVertices;
+		/// The vertices of the arrow lines, indexed by group.
 		std::unordered_map<unsigned, std::vector<float>> mArrowLinesVertices;
+		/// The vertices of the arrowheads, indexed by group.
 		std::unordered_map<unsigned, std::vector<float>> mArrowTrianglesVertices;
 
 		std::vector<Matrix4DRow> mBoxesWithMatrices; // deprecated
 
-		std::vector<Zephyrus::Debug::PersistantDebugBox> mPersistantBoxes;
+		/// The boxes drawn until they are removed.
+		std::vector<Zephyrus::Debug::PersistentDebugBox> mPersistantBoxes;
 
-		unsigned mNbOfLineVertices = 0;
-		unsigned mNbOfBoxVertices = 0;
+		unsigned int mNbOfLineVertices{ 0u };
+		unsigned int mNbOfBoxVertices{ 0u };
 
-		unsigned mNbOfArrowLineVertices = 0;
-		unsigned mNbOfArrowTriangleVertices = 0;
+		unsigned int mNbOfArrowLineVertices{ 0u };
+		unsigned int mNbOfArrowTriangleVertices{ 0u };
 
-		unsigned mDebugBoxForMatricesVao = 0, mDebugBoxForMatricesVbo = 0, mDebugBoxVao = 0, mDebugBoxVbo = 0, mDebugLineVao = 0, mDebugLineVbo = 0;
-		unsigned mDebugArrowLineVao = 0, mDebugArrowLineVbo = 0, mDebugArrowTriangleVao = 0, mDebugArrowTriangleVbo = 0;
+		unsigned int mDebugBoxForMatricesVao{ 0u }, mDebugBoxForMatricesVbo{ 0u }, mDebugBoxVao{ 0u }, mDebugBoxVbo{ 0u }, mDebugLineVao{ 0u }, mDebugLineVbo{ 0u };
+		unsigned int mDebugArrowLineVao{ 0u }, mDebugArrowLineVbo{ 0u }, mDebugArrowTriangleVao{ 0u }, mDebugArrowTriangleVbo{ 0u };
 
-		bool mDrawDebug = true, mDrawLines = true, mDrawBoxes = true, mDrawSelected = false, mDrawPersistantDebug = true;
+		bool mDrawDebug{ true }, mDrawLines{ true }, mDrawBoxes{ true }, mDrawSelected{ false }, mDrawPersistantDebug{ true };
 
-		bool mNeedRecomputeBoxesBuffer = true;
-		bool mNeedRecomputeLinesBuffer = true;
-		bool mNeedRecomputeArrowBuffer = true;
+		bool mNeedRecomputeBoxesBuffer{ true };
+		bool mNeedRecomputeLinesBuffer{ true };
+		bool mNeedRecomputeArrowBuffer{ true };
 
-		void Initialize(const Window& pWindow);
-		void DeleteBuffers();
-		void Unload();
+		/// Creates the shaders and the buffers.
+		void initialize(const Window& pWindow);
+		/// Deletes the buffers.
+		void deleteBuffers();
+		/// Clears the debug elements.
+		void unload();
 
-		void FlushDebugElements();
-		void FlushDebugLines(int index = -1);
-		void FlushDebugBoxes(int index = -1);
-		void FlushDebugArrows(int index = -1);
+		/// Flushes all the debug elements.
+		void flushDebugElements();
+		/// Flushes the debug lines.
+		void flushDebugLines(int pIndex = -1);
+		/// Flushes the debug boxes.
+		void flushDebugBoxes(int pIndex = -1);
+		/// Flushes the debug arrows.
+		void flushDebugArrows(int pIndex = -1);
 
-		void SetUniforms(const Matrix4DRow& pWorldTransform, const Vector3D& color);
+		/// Sets the uniforms of the debug shader program.
+		void setUniforms(const Matrix4DRow& pWorldTransform, const Vector3D& pColor = Vector3D(1.0f, 0.7f, 0.0f));
 
-		/// Draws a debug box using the given min/max points and world transform.
-		void DrawDebugBoxesWithMatrices();
-		void DrawDebugBoxes();
-		void DrawDebugLines();
+		/// Draws the debug boxes made from world transforms.
+		void drawDebugBoxesWithMatrices();
+		/// Draws the debug boxes.
+		void drawDebugBoxes();
+		/// Draws the debug lines.
+		void drawDebugLines();
+		/// Draws the debug arrows.
+		void drawDebugArrow();
 
-		void DrawDebugArrow();
-
-		void DrawDebug();
+		/// Draws all the debug elements.
+		void drawDebug();
 	};
 
-	void DebugRenderer::Impl::Initialize(const Window& pWindow)
+	void DebugRenderer::Impl::initialize(const Window& pWindow)
 	{
 		glLineWidth(4);
 		mDebugVertex = AssetsManager::GetInstance().LoadShader(SH_DEBUG_VERT, ShaderType::VERTEX);
@@ -162,7 +184,7 @@ namespace Zephyrus::Render {
 		glBindVertexArray(0);
 	}
 
-	void DebugRenderer::Impl::DeleteBuffers()
+	void DebugRenderer::Impl::deleteBuffers()
 	{
 		glDeleteBuffers(1, &mDebugBoxForMatricesVbo);
 		glDeleteVertexArrays(1, &mDebugBoxForMatricesVao);
@@ -176,7 +198,7 @@ namespace Zephyrus::Render {
 		glDeleteVertexArrays(1, &mDebugArrowTriangleVao);
 	}
 
-	void DebugRenderer::Impl::Unload()
+	void DebugRenderer::Impl::unload()
 	{
 		mLinesVertices.clear();
 		mBoxesVertices.clear();
@@ -184,20 +206,22 @@ namespace Zephyrus::Render {
 		mPersistantBoxes.clear();
 	}
 
-	void DebugRenderer::Impl::FlushDebugElements()
+	void DebugRenderer::Impl::flushDebugElements()
 	{
 		mBoxesVertices.clear();
 		mBoxesWithMatrices.clear();
 		mLinesVertices.clear();
+		mArrowLinesVertices.clear();
+		mArrowTrianglesVertices.clear();
 		mNeedRecomputeBoxesBuffer = true;
 		mNeedRecomputeLinesBuffer = true;
 	}
 
-	void DebugRenderer::Impl::FlushDebugLines(int index)
+	void DebugRenderer::Impl::flushDebugLines(int pIndex)
 	{
-		if (index < 0)
+		if (pIndex < 0)
 		{
-			for (auto vector : mLinesVertices)
+			for (auto& vector : mLinesVertices)
 			{
 				vector.second.clear();
 			}
@@ -205,20 +229,20 @@ namespace Zephyrus::Render {
 			mNeedRecomputeLinesBuffer = true;
 			return;
 		}
-		if (!mLinesVertices.contains(index))
+		if (!mLinesVertices.contains(pIndex))
 		{
 			ZP_CORE_WARN("Trying to flush non existing debug lines.");
 			return;
 		}
-		mLinesVertices[index].clear();
+		mLinesVertices[pIndex].clear();
 		mNeedRecomputeLinesBuffer = true;
 	}
 
-	void DebugRenderer::Impl::FlushDebugBoxes(int index)
+	void DebugRenderer::Impl::flushDebugBoxes(int pIndex)
 	{
-		if (index < 0)
+		if (pIndex < 0)
 		{
-			for (auto vector : mBoxesVertices)
+			for (auto& vector : mBoxesVertices)
 			{
 				vector.second.clear();
 			}
@@ -227,24 +251,24 @@ namespace Zephyrus::Render {
 			mNeedRecomputeBoxesBuffer = true;
 			return;
 		}
-		if (!mBoxesVertices.contains(index))
+		if (!mBoxesVertices.contains(pIndex))
 		{
 			ZP_CORE_WARN("Trying to flush non existing debug boxes.");
 			return;
 		}
-		mBoxesVertices[index].clear();
+		mBoxesVertices[pIndex].clear();
 		mNeedRecomputeBoxesBuffer = true;
 	}
 
-	void DebugRenderer::Impl::FlushDebugArrows(int index)
+	void DebugRenderer::Impl::flushDebugArrows(int pIndex)
 	{
-		if (index < 0)
+		if (pIndex < 0)
 		{
-			for (auto vector : mArrowLinesVertices)
+			for (auto& vector : mArrowLinesVertices)
 			{
 				vector.second.clear();
 			}
-			for (auto vector : mArrowTrianglesVertices)
+			for (auto& vector : mArrowTrianglesVertices)
 			{
 				vector.second.clear();
 			}
@@ -254,39 +278,39 @@ namespace Zephyrus::Render {
 			mNeedRecomputeArrowBuffer = true;
 			return;
 		}
-		if (!mArrowLinesVertices.contains(index) || !mArrowTrianglesVertices.contains(index))
+		if (!mArrowLinesVertices.contains(pIndex) || !mArrowTrianglesVertices.contains(pIndex))
 		{
 			ZP_CORE_WARN("Trying to flush non existing debug arrows.");
 			return;
 		}
-		mArrowLinesVertices[index].clear();
-		mArrowTrianglesVertices[index].clear();
+		mArrowLinesVertices[pIndex].clear();
+		mArrowTrianglesVertices[pIndex].clear();
 		mNeedRecomputeArrowBuffer = true;
 	}
 
-	void DebugRenderer::Impl::SetUniforms(const Matrix4DRow& worldTransform, const Vector3D& color)
+	void DebugRenderer::Impl::setUniforms(const Matrix4DRow& pWorldTransform, const Vector3D& pColor)
 	{
-		mDebugShaderProgram->setMatrix4Row("uViewProj", mView * mProj);
-		mDebugShaderProgram->setMatrix4Row("uWorldTransform", worldTransform);
-		mDebugShaderProgram->setVector3f("uColor", Vector3D(1.0f, 0.7f, 0.0f));
+		mDebugShaderProgram->SetMatrix4Row("uViewProj", mView * mProj);
+		mDebugShaderProgram->SetMatrix4Row("uWorldTransform", pWorldTransform);
+		mDebugShaderProgram->SetVector3f("uColor", pColor);
 	}
 
-	void DebugRenderer::Impl::DrawDebugBoxes()
+	void DebugRenderer::Impl::drawDebugBoxes()
 	{
 		if (mNeedRecomputeBoxesBuffer)
 		{
 			glBindVertexArray(mDebugBoxVao);
 			glBindBuffer(GL_ARRAY_BUFFER, mDebugBoxVbo);
 
-			std::vector<float> vertices;
-			for (auto vector : mBoxesVertices)
+			std::vector<float> Vertices;
+			for (auto& vector : mBoxesVertices)
 			{
-				vertices.insert(vertices.end(), vector.second.begin(), vector.second.end());
+				Vertices.insert(Vertices.end(), vector.second.begin(), vector.second.end());
 			}
 
-			mNbOfBoxVertices = static_cast<unsigned>(vertices.size() / 6);
+			mNbOfBoxVertices = static_cast<unsigned>(Vertices.size() / 6);
 
-			glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(float), vertices.data(), GL_DYNAMIC_DRAW);
+			glBufferData(GL_ARRAY_BUFFER, Vertices.size() * sizeof(float), Vertices.data(), GL_DYNAMIC_DRAW);
 
 			glEnableVertexAttribArray(0);
 			glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat), (void*)0);
@@ -301,28 +325,28 @@ namespace Zephyrus::Render {
 		mDebugVertexColorShaderProgram->Use();
 
 		auto wt = Matrix4DRow::Identity;
-		mDebugVertexColorShaderProgram->setMatrix4Row("uViewProj", mView * mProj);
-		mDebugVertexColorShaderProgram->setMatrix4Row("uWorldTransform", wt);
+		mDebugVertexColorShaderProgram->SetMatrix4Row("uViewProj", mView * mProj);
+		mDebugVertexColorShaderProgram->SetMatrix4Row("uWorldTransform", wt);
 		glDrawArrays(GL_LINES, 0, mNbOfBoxVertices);
 		glBindVertexArray(0);
 	}
 
-	void DebugRenderer::Impl::DrawDebugLines()
+	void DebugRenderer::Impl::drawDebugLines()
 	{
 		if (mNeedRecomputeLinesBuffer)
 		{
 			glBindVertexArray(mDebugLineVao);
 			glBindBuffer(GL_ARRAY_BUFFER, mDebugLineVbo);
 
-			std::vector<float> vertices;
-			for (auto vector : mLinesVertices)
+			std::vector<float> Vertices;
+			for (auto& vector : mLinesVertices)
 			{
-				vertices.insert(vertices.end(), vector.second.begin(), vector.second.end());
+				Vertices.insert(Vertices.end(), vector.second.begin(), vector.second.end());
 			}
 
-			mNbOfLineVertices = static_cast<unsigned>(vertices.size() / 6);
+			mNbOfLineVertices = static_cast<unsigned>(Vertices.size() / 6);
 
-			glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(float), vertices.data(), GL_DYNAMIC_DRAW);
+			glBufferData(GL_ARRAY_BUFFER, Vertices.size() * sizeof(float), Vertices.data(), GL_DYNAMIC_DRAW);
 
 			glEnableVertexAttribArray(0);
 			glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat), (void*)0);
@@ -337,13 +361,13 @@ namespace Zephyrus::Render {
 		mDebugVertexColorShaderProgram->Use();
 
 		auto wt = Matrix4DRow::Identity;
-		mDebugVertexColorShaderProgram->setMatrix4Row("uViewProj", mView * mProj);
-		mDebugVertexColorShaderProgram->setMatrix4Row("uWorldTransform", wt);
+		mDebugVertexColorShaderProgram->SetMatrix4Row("uViewProj", mView * mProj);
+		mDebugVertexColorShaderProgram->SetMatrix4Row("uWorldTransform", wt);
 		glDrawArrays(GL_LINES, 0, static_cast<GLsizei>(mNbOfLineVertices));
 		glBindVertexArray(0);
 	}
 
-	void DebugRenderer::Impl::DrawDebugArrow()
+	void DebugRenderer::Impl::drawDebugArrow()
 	{
 		if (mNeedRecomputeArrowBuffer)
 		{
@@ -351,7 +375,7 @@ namespace Zephyrus::Render {
 			glBindBuffer(GL_ARRAY_BUFFER, mDebugArrowLineVbo);
 
 			std::vector<float> LineVertices;
-			for (auto vector : mArrowLinesVertices)
+			for (auto& vector : mArrowLinesVertices)
 			{
 				LineVertices.insert(LineVertices.end(), vector.second.begin(), vector.second.end());
 			}
@@ -372,7 +396,7 @@ namespace Zephyrus::Render {
 			glBindBuffer(GL_ARRAY_BUFFER, mDebugArrowTriangleVbo);
 
 			std::vector<float> TriangleVertices;
-			for (auto vector : mArrowTrianglesVertices)
+			for (auto& vector : mArrowTrianglesVertices)
 			{
 				TriangleVertices.insert(TriangleVertices.end(), vector.second.begin(), vector.second.end());
 			}
@@ -394,63 +418,60 @@ namespace Zephyrus::Render {
 		mDebugVertexColorShaderProgram->Use();
 
 		auto wt = Matrix4DRow::Identity;
-		mDebugVertexColorShaderProgram->setMatrix4Row("uViewProj", mView * mProj);
-		mDebugVertexColorShaderProgram->setMatrix4Row("uWorldTransform", wt);
+		mDebugVertexColorShaderProgram->SetMatrix4Row("uViewProj", mView * mProj);
+		mDebugVertexColorShaderProgram->SetMatrix4Row("uWorldTransform", wt);
 		glDrawArrays(GL_LINES, 0, static_cast<GLsizei>(mNbOfArrowLineVertices));
 		glBindVertexArray(0);
 
 		glBindVertexArray(mDebugArrowTriangleVao);
 		mDebugVertexColorShaderProgram->Use();
 
-		mDebugVertexColorShaderProgram->setMatrix4Row("uViewProj", mView * mProj);
-		mDebugVertexColorShaderProgram->setMatrix4Row("uWorldTransform", wt);
+		mDebugVertexColorShaderProgram->SetMatrix4Row("uViewProj", mView * mProj);
+		mDebugVertexColorShaderProgram->SetMatrix4Row("uWorldTransform", wt);
 		glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(mNbOfArrowTriangleVertices));
 		glBindVertexArray(0);
 	}
 
-	void DebugRenderer::Impl::DrawDebug()
+	void DebugRenderer::Impl::drawDebug()
 	{
 		glEnable(GL_DEPTH_TEST);
 		glLineWidth(2);
 		if (mDrawDebug) {
 			if (mDrawLines && !mLinesVertices.empty())
 			{
-				DrawDebugLines();
+				drawDebugLines();
 			}
 			if (mDrawBoxes)
 			{
-				DrawDebugBoxes();
+				drawDebugBoxes();
 				
-				DrawDebugBoxesWithMatrices();
+				drawDebugBoxesWithMatrices();
 			}
 		}
-		if (mDrawPersistantDebug)
+		if (mDrawPersistantDebug && !mPersistantBoxes.empty())
 		{
-			if (mPersistantBoxes.empty())
-				return;
-
 			glBindVertexArray(mDebugBoxForMatricesVao);
 			mDebugShaderProgram->Use();
 			for (const auto& box : mPersistantBoxes)
 			{
 				Matrix4DRow wt = box.WorldTransform;
 
-				glLineWidth(box.LineWidth);
+				glLineWidth((GLfloat)box.LineWidth);
 
-				mDebugShaderProgram->setMatrix4Row("uWorldTransform", wt);
-				mDebugShaderProgram->setMatrix4Row("uViewProj", mView * mProj);
-				mDebugShaderProgram->setVector3f("uColor", box.Color);
+				mDebugShaderProgram->SetMatrix4Row("uWorldTransform", wt);
+				mDebugShaderProgram->SetMatrix4Row("uViewProj", mView * mProj);
+				mDebugShaderProgram->SetVector3f("uColor", box.Color);
 
 				glDrawArrays(GL_LINES, 0, 24);
 			}
 		}
 
-		DrawDebugArrow();
+		drawDebugArrow();
 
 		glDisable(GL_DEPTH_TEST);
 	}
 
-	void DebugRenderer::Impl::DrawDebugBoxesWithMatrices()
+	void DebugRenderer::Impl::drawDebugBoxesWithMatrices()
 	{
 		if (mBoxesWithMatrices.empty())
 			return;
@@ -465,15 +486,13 @@ namespace Zephyrus::Render {
 			wt *= Matrix4DRow::CreateFromQuaternion(box.GetRotation());
 			wt *= Matrix4DRow::CreateTranslation(box.GetTranslation());
 
-			mDebugShaderProgram->setMatrix4Row("uWorldTransform", wt);
-			mDebugShaderProgram->setMatrix4Row("uViewProj", mView * mProj);
-			mDebugShaderProgram->setVector3f("uColor", Vector3D(0, 1, 0));
+			mDebugShaderProgram->SetMatrix4Row("uWorldTransform", wt);
+			mDebugShaderProgram->SetMatrix4Row("uViewProj", mView * mProj);
+			mDebugShaderProgram->SetVector3f("uColor", Vector3D(0, 1, 0));
 
 			glDrawArrays(GL_LINES, 0, 24);
 		}
 	}
-
-	//--------------------DEBUG RENDERER-------------------------
 
 	DebugRenderer::DebugRenderer()
 		: mImpl(std::make_unique<Impl>())
@@ -482,23 +501,23 @@ namespace Zephyrus::Render {
 
 	DebugRenderer::~DebugRenderer()
 	{
-		mImpl->DeleteBuffers();
-		mImpl->Unload();
+		mImpl->deleteBuffers();
+		mImpl->unload();
 	}
 
 	void DebugRenderer::Initialize(const Window& pWindow)
 	{
-		mImpl->Initialize(pWindow);
+		mImpl->initialize(pWindow);
 	}
 
 	void DebugRenderer::Unload()
 	{
-		mImpl->Unload();
+		mImpl->unload();
 	}
 
 	void DebugRenderer::Draw(IRenderer& pRenderer)
 	{
-		mImpl->DrawDebug();
+		mImpl->drawDebug();
 	}
 
 	void DebugRenderer::AddDebugLine(const Zephyrus::Debug::DebugLine& pLine, int index)
@@ -566,12 +585,12 @@ namespace Zephyrus::Render {
 		mImpl->mNeedRecomputeArrowBuffer = true;
 	}
 
-	void DebugRenderer::AddPersistantDebugBox(const Zephyrus::Debug::PersistantDebugBox& pBox)
+	void DebugRenderer::AddPersistantDebugBox(const Zephyrus::Debug::PersistentDebugBox& pBox)
 	{
 		mImpl->mPersistantBoxes.push_back(pBox);
 	}
 
-	void DebugRenderer::RemovePersistantDebugBox(const Zephyrus::Debug::PersistantDebugBox& pBox)
+	void DebugRenderer::RemovePersistantDebugBox(const Zephyrus::Debug::PersistentDebugBox& pBox)
 	{
 		std::erase(mImpl->mPersistantBoxes, pBox);
 	}
@@ -589,7 +608,7 @@ namespace Zephyrus::Render {
 		wt *= Matrix4DRow::CreateFromQuaternion(pWorldTransform.GetRotation());
 		wt *= Matrix4DRow::CreateTranslation(pWorldTransform.GetTranslation());
 
-		mImpl->SetUniforms(wt, Vector3D(1.0f, 0.7f, 0.0f));
+		mImpl->setUniforms(wt, Vector3D(1.0f, 0.7f, 0.0f));
 
 		glDrawArrays(GL_LINES, 0, 24);
 		glLineWidth(4);
@@ -607,22 +626,22 @@ namespace Zephyrus::Render {
 
 	void DebugRenderer::FlushDebugElements()
 	{
-		mImpl->FlushDebugElements();
+		mImpl->flushDebugElements();
 	}
 
-	void DebugRenderer::FlushDebugLines(int index)
+	void DebugRenderer::FlushDebugLines(int pIndex)
 	{
-		mImpl->FlushDebugLines(index);
+		mImpl->flushDebugLines(pIndex);
 	}
 
-	void DebugRenderer::FlushDebugBoxes(int index)
+	void DebugRenderer::FlushDebugBoxes(int pIndex)
 	{
-		mImpl->FlushDebugBoxes(index);
+		mImpl->flushDebugBoxes(pIndex);
 	}
 
-	void DebugRenderer::FlushDebugArrows(int index)
+	void DebugRenderer::FlushDebugArrows(int pIndex)
 	{
-		mImpl->FlushDebugArrows(index);
+		mImpl->flushDebugArrows(pIndex);
 	}
 
 	void DebugRenderer::SetDrawDebug(bool pDraw)

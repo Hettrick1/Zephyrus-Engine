@@ -4,25 +4,29 @@
 #include "Vector3D.h"
 #include "Quaternion.h"
 
-// Row major order 4*4 matrix
+/// Represents a 4x4 matrix stored in row-major order.
 class Matrix4DRow
 {
 public:
 	float mat[4][4];
 
+	/// Constructs an identity matrix.
 	Matrix4DRow()
 	{
 		*this = Matrix4DRow::Identity;
 	}
 
+	/// Constructs a matrix from 16 values.
 	explicit Matrix4DRow(float inMat[4][4])
 	{
 		memcpy(mat, inMat, 16 * sizeof(float));
 
 	}
 
+	/// The tolerance used to compare two matrices.
 	float EPSILON = 1e-6f;
 
+	/// Checks whether two matrices are equal, within EPSILON.
 	bool operator==(const Matrix4DRow& other) const
 	{
 		for (int i = 0; i < 4; ++i)
@@ -40,26 +44,27 @@ public:
 
 	friend auto operator<=>(const Matrix4DRow& a, const Matrix4DRow& b) = default;
 
-	// difference
+	/// Checks whether two matrices are different.
 	bool operator!=(const Matrix4DRow& other) const
 	{
 		return !(*this == other);
 	}
 
-	// Cast to a const float pointer
+	/// Returns a pointer to the 16 values.
 	const float* GetAsConstFloatPtr() const
 	{
 		auto retu = reinterpret_cast<const float*>(&mat[0][0]);
 		return retu;
 	}
 
+	/// Returns a pointer to the 16 values.
 	float* GetAsFloatPtr()
 	{
 		float* retu = &mat[0][0];
 		return retu;
 	}
 
-	// Matrix multiplication (a * b)
+	/// Multiplies two matrices.
 	friend Matrix4DRow operator*(const Matrix4DRow& a, const Matrix4DRow& b)
 	{
 		Matrix4DRow retVal;
@@ -172,47 +177,55 @@ public:
 		return *this;
 	}
 
-	// Invert the matrix - super slow
+	/// Inverts the matrix.
+	/// This operation is slow.
 	void Invert();
 
+	/// Returns the translation of the matrix.
 	Vector3D GetTranslation() const
 	{
 		return Vector3D(mat[3][0], mat[3][1], mat[3][2]);
 	}
 
+	/// Transforms a vector, without the translation.
 	Vector3D TransformVector(const Vector3D& vec) const
 	{
 		return Vector3D(
-			mat[0][0] * vec.x + mat[0][1] * vec.y + mat[0][2] * vec.z,
-			mat[1][0] * vec.x + mat[1][1] * vec.y + mat[1][2] * vec.z,
-			mat[2][0] * vec.x + mat[2][1] * vec.y + mat[2][2] * vec.z
+			mat[0][0] * vec.x + mat[1][0] * vec.y + mat[2][0] * vec.z,
+			mat[0][1] * vec.x + mat[1][1] * vec.y + mat[2][1] * vec.z,
+			mat[0][2] * vec.x + mat[1][2] * vec.y + mat[2][2] * vec.z
 		);
 	}
 
+	/// Transforms a point, with the translation.
 	Vector3D TransformPoint(const Vector3D& point) const
 	{
 		Vector3D result;
-		result.x = mat[0][0] * point.x + mat[0][1] * point.y + mat[0][2] * point.z + mat[0][3];
-		result.y = mat[1][0] * point.x + mat[1][1] * point.y + mat[1][2] * point.z + mat[1][3];
-		result.z = mat[2][0] * point.x + mat[2][1] * point.y + mat[2][2] * point.z + mat[2][3];
+		result.x = mat[0][0] * point.x +mat[1][0] * point.y + mat[2][0] * point.z + mat[3][0];
+		result.y = mat[0][1] * point.x +mat[1][1] * point.y + mat[2][1] * point.z + mat[3][1];
+		result.z = mat[0][2] * point.x +mat[1][2] * point.y + mat[2][2] * point.z + mat[3][2];
 		return result;
 	}
 
+	/// Returns the normalized X axis of the matrix.
 	Vector3D GetXAxis() const
 	{
 		return Vector3D::Normalize(Vector3D(mat[0][0], mat[0][1], mat[0][2]));
 	}
 
+	/// Returns the normalized Y axis of the matrix.
 	Vector3D GetYAxis() const
 	{
 		return Vector3D::Normalize(Vector3D(mat[1][0], mat[1][1], mat[1][2]));
 	}
 
+	/// Returns the normalized Z axis of the matrix.
 	Vector3D GetZAxis() const
 	{
 		return Vector3D::Normalize(Vector3D(mat[2][0], mat[2][1], mat[2][2]));
 	}
 
+	/// Returns the scale of the matrix on each axis.
 	Vector3D GetScale() const
 	{
 		Vector3D retVal;
@@ -222,7 +235,8 @@ public:
 		return retVal;
 	}
 
-	static Matrix4DRow DeleteTranslation(const Matrix4DRow& matrix) 
+	/// Returns a copy of a matrix without its translation.
+	static Matrix4DRow DeleteTranslation(const Matrix4DRow& matrix)
 	{
 		float temp[4][4] =
 		{
@@ -234,6 +248,7 @@ public:
 		return Matrix4DRow(temp);
 	}
 
+	/// Creates a scale matrix from three scales.
 	static Matrix4DRow CreateScale(float xScale, float yScale, float zScale)
 	{
 		float temp[4][4] =
@@ -246,16 +261,20 @@ public:
 		return Matrix4DRow(temp);
 	}
 
+	/// Creates a scale matrix from a vector.
 	static Matrix4DRow CreateScale(const Vector3D& scaleVector)
 	{
 		return CreateScale(scaleVector.x, scaleVector.y, scaleVector.z);
 	}
 
+	/// Creates a uniform scale matrix.
 	static Matrix4DRow CreateScale(float scale)
 	{
 		return CreateScale(scale, scale, scale);
 	}
 
+	/// Creates a rotation matrix around the X axis.
+	/// @param theta The angle, in radians.
 	static Matrix4DRow CreateRotationX(float theta)
 	{
 		float temp[4][4] =
@@ -268,6 +287,8 @@ public:
 		return Matrix4DRow(temp);
 	}
 
+	/// Creates a rotation matrix around the Y axis.
+	/// @param theta The angle, in radians.
 	static Matrix4DRow CreateRotationY(float theta)
 	{
 		float temp[4][4] =
@@ -280,6 +301,8 @@ public:
 		return Matrix4DRow(temp);
 	}
 
+	/// Creates a rotation matrix around the Z axis.
+	/// @param theta The angle, in radians.
 	static Matrix4DRow CreateRotationZ(float theta)
 	{
 		float temp[4][4] =
@@ -292,6 +315,7 @@ public:
 		return Matrix4DRow(temp);
 	}
 
+	/// Creates a translation matrix.
 	static Matrix4DRow CreateTranslation(const Vector3D& trans)
 	{
 		float temp[4][4] =
@@ -304,6 +328,7 @@ public:
 		return Matrix4DRow(temp);
 	}
 
+	/// Creates a simple view projection matrix from a screen size.
 	static Matrix4DRow CreateSimpleViewProj(float width, float height)
 	{
 		float temp[4][4] =
@@ -316,6 +341,7 @@ public:
 		return Matrix4DRow(temp);
 	}
 
+	/// Creates a rotation matrix from a quaternion.
 	static Matrix4DRow CreateFromQuaternion(const Quaternion& q)
 	{
 		float mat[4][4];
@@ -343,6 +369,7 @@ public:
 		return Matrix4DRow(mat);
 	}
 
+	/// Creates a view matrix that looks from an eye to a target.
 	static Matrix4DRow CreateLookAt(const Vector3D& eye, const Vector3D& target, const Vector3D& up)
 	{
 		Vector3D zaxis = Vector3D::Normalize(target - eye);
@@ -363,6 +390,7 @@ public:
 		return Matrix4DRow(temp);
 	}
 
+	/// Creates an orthographic projection matrix.
 	static Matrix4DRow CreateOrtho(float width, float height, float near, float far)
 	{
 		float temp[4][4] =
@@ -375,6 +403,8 @@ public:
 		return Matrix4DRow(temp);
 	}
 
+	/// Creates a perspective projection matrix from a vertical field of view.
+	/// @param fovY The field of view, in degrees.
 	static Matrix4DRow CreatePerspectiveFOV(float fovY, float width, float height, float near, float far)
 	{
 		float aspect = width / height;
@@ -391,6 +421,8 @@ public:
 		return Matrix4DRow(temp);
 	}
 
+	/// Creates a perspective projection matrix from a horizontal field of view.
+	/// @param fovX The field of view, in degrees.
 	static Matrix4DRow CreatePerspectiveFovX(float fovX, float width, float height, float near, float far)
 	{
 		float aspect = width / height;
@@ -413,6 +445,7 @@ public:
 		return Matrix4DRow(temp);
 	}
 
+	/// Creates a perspective projection matrix from the frustum planes.
 	static Matrix4DRow CreatePerspective(float left, float right, float bottom, float top, float near, float far)
 	{
 		float temp[4][4] =
@@ -425,6 +458,7 @@ public:
 		return Matrix4DRow(temp);
 	}
 
+	/// Returns the rotation of the matrix as a quaternion.
 	Quaternion GetRotation() const
 	{
 		Vector3D xAxis(mat[0][0], mat[0][1], mat[0][2]);
@@ -474,6 +508,7 @@ public:
 		return q;
 	}
 
+	/// Returns the transpose of a matrix.
 	static Matrix4DRow Transposed(const Matrix4DRow& matrix)
 	{
 		float temp[4][4];
@@ -487,5 +522,6 @@ public:
 		return Matrix4DRow(temp);
 	}
 
+	/// The identity matrix.
 	static const Matrix4DRow Identity;
 };

@@ -4,26 +4,28 @@
 
 namespace Zephyrus::ActorFlags
 {
+    /// Defines the bit flags of an actor.
     enum Flags : uint8_t
     {
-        None            = 0,
-        No_Edit         = 1 << 0,
+        None = 0,
+        /// The actor cannot be edited.
+        No_Edit = 1 << 0,
     };
 
-    // Check if a flag is set
-    constexpr bool Has(uint8_t mask, Flags flag)
+    /// Checks whether a flag is set in a mask.
+    constexpr bool HasFlag(uint8_t mask, Flags flag)
     {
         return (mask & flag) != 0;
     }
 
-    // Add a flag
-    constexpr void Add(uint8_t& mask, Flags flag)
+    /// Adds a flag to a mask.
+    constexpr void AddFlag(uint8_t& mask, Flags flag)
     {
         mask |= flag;
     }
 
-    // Remove a flag
-    constexpr void Remove(uint8_t& mask, Flags flag)
+    /// Removes a flag from a mask.
+    constexpr void RemoveFlag(uint8_t& mask, Flags flag)
     {
         mask &= ~flag;
     }

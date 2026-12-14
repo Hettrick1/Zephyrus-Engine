@@ -1,13 +1,8 @@
 #pragma once
 
 #include "Component.h"
-#include "IActionListener.h"
 #include "HudImage.h"
 #include "../../Engine/AI/NavGridManager.h"
-
-using Zephyrus::Inputs::IActionListener;
-using Zephyrus::Inputs::InputAction;
-using Zephyrus::Inputs::ActionType;
 
 namespace Zephyrus::Inputs
 {

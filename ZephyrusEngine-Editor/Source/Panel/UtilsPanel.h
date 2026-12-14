@@ -1,29 +1,33 @@
 #pragma once
 #include "Panel.h"
 
-enum class LaunchGameMode
+namespace Zephyrus
 {
-	Standalone,
-	Editor
-};
 
-class UtilsPanel : public Panel
-{
-private:
-	float mPaneSizeY = 0;
-	LaunchGameMode mSelectedOption = LaunchGameMode::Standalone;
-	ImTextureID mMyIcon = 0;
-public:
-	UtilsPanel(ISceneContext* pSceneContext, const std::string& pName, float pPanelSizeY);
-	~UtilsPanel();
-	void Draw() override;
+	enum class LaunchGameMode
+	{
+		Standalone,
+		Editor
+	};
 
-	void BeginDrawPanelWindow();
-	void EndDrawPanelWindow();
-	void DrawPlayButon(const ImVec2& pWindowSize, const ImVec2& pButtonSize);
-	void DrawDropDownButton(const ImVec2& pWindowSize);
-	void DrawDropMenuOptions();
-	void DrawSaveButton(const ImVec2& pWindowSize, const ImVec2& pButtonSize);
+	class UtilsPanel : public Panel
+	{
+	private:
+		float mPaneSizeY = 0;
+		LaunchGameMode mSelectedOption = LaunchGameMode::Standalone;
+		ImTextureID mMyIcon = 0;
+	public:
+		UtilsPanel(ISceneContext* pSceneContext, const std::string& pName, float pPanelSizeY);
+		~UtilsPanel();
+		void Draw() override;
 
-	void LaunchGame();
-};
+		void BeginDrawPanelWindow();
+		void EndDrawPanelWindow();
+		void DrawPlayButon(const ImVec2& pWindowSize, const ImVec2& pButtonSize);
+		void DrawDropDownButton(const ImVec2& pWindowSize);
+		void DrawDropMenuOptions();
+		void DrawSaveButton(const ImVec2& pWindowSize, const ImVec2& pButtonSize);
+
+		void LaunchGame();
+	};
+}

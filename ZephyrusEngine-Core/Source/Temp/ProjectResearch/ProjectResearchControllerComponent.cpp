@@ -45,19 +45,19 @@ namespace Zephyrus::ActorComponent {
 		{
 			mInputManager->SetCursorRelative(true);
 			auto& camera = mInputManager->CreateAxis2D("Camera");
-			camera.IsMouseAxis = true;
-			camera.OnTriggered = [this](Vector2D delta) { Rotate(delta); };
+			camera.mIsMouseAxis = true;
+			camera.mOnTriggered = [this](Vector2D delta) { Rotate(delta); };
 
 			auto& RightClick = mInputManager->CreateBool("RightClick");
 			RightClick.BindMouseButton(GLFW_MOUSE_BUTTON_2);
-			RightClick.OnStarted = [this]()
+			RightClick.mOnStarted = [this]()
 				{
 					SelectPath();
 				};
 
 			auto& LeftClick = mInputManager->CreateBool("LeftClick");
 			LeftClick.BindMouseButton(GLFW_MOUSE_BUTTON_1);
-			LeftClick.OnStarted = [this]()
+			LeftClick.mOnStarted = [this]()
 				{
 					SelectNodeAndSendToAI();
 				};
@@ -67,19 +67,19 @@ namespace Zephyrus::ActorComponent {
 			move.BindKeyValue(GLFW_KEY_S, Vector2D(-1.0f, 0.0f));
 			move.BindKeyValue(GLFW_KEY_A, Vector2D(0.0f, -1.0f));
 			move.BindKeyValue(GLFW_KEY_D, Vector2D(0.0f, 1.0f));
-			move.OnTriggered = [this](Vector2D delta) { Move(delta); };
+			move.mOnTriggered = [this](Vector2D delta) { Move(delta); };
 
 			auto& upDown = mInputManager->CreateAxis1D("UpDown");
-			upDown.OnTriggered = [this](float delta) { UpDown(delta); };
+			upDown.mOnTriggered = [this](float delta) { UpDown(delta); };
 			upDown.BindKeyValue(GLFW_KEY_SPACE, 1.0f);
 			upDown.BindKeyValue(GLFW_KEY_LEFT_SHIFT, -1.0f);
 
 			std::string MainMenuPngID = "e89d92d8-11f6-47a6-a6d8-48c8486cd80d";
 			Assets::ITexture2D* damageIndicator = Zephyrus::Assets::AssetsManager::GetInstance().LoadTexture(MainMenuPngID);
-			mCrossHair = new Zephyrus::UI::HudImage(mOwner->GetSceneContext(), damageIndicator, Vector2D(0, 0), 0.03);
+			mCrossHair = new Zephyrus::UI::HudImage(mOwner->GetSceneContext(), damageIndicator, Vector2D(0, 0), 0.03f);
 			mCrossHair->SetTint(Vector4D(1.0, 1.0, 1.0, 1.0));
 
-			mFpsText = new UI::HudText(mOwner->GetSceneContext(), "AAAAAAAAA", Vector2D(-1900.0f, 1000.0f), 0.5f, Vector4D(1, 0, 1, 1));
+			mFpsText = new UI::HudText(mOwner->GetSceneContext(), "AAAAAAAAA", Vector2D(-1900.0f, 1000.0f), 0.5f, Vector4D(1.0f, 0.0f, 1.0f, 1.0f));
 			mFpsText->SetDrawOrder(101.0f);
 		}
 	}
@@ -146,12 +146,12 @@ namespace Zephyrus::ActorComponent {
 		{
 			if (mStartingNode && mEndNode)
 			{
-				Matrix4DRow box1 = Matrix4DRow::CreateTranslation(mStartingNode->nodePosition);
+				Matrix4DRow box1 = Matrix4DRow::CreateTranslation(mStartingNode->NodePosition);
 				box1 *= Matrix4DRow::CreateScale(1.0);
 				Vector3D color1 = Vector3D(1.0, 0.0, 1.0);
 				mOwner->GetSceneContext()->GetRenderer()->GetDebugRenderer()->RemovePersistantDebugBox({ box1, color1, 3 });
 
-				Matrix4DRow box2 = Matrix4DRow::CreateTranslation(mEndNode->nodePosition);
+				Matrix4DRow box2 = Matrix4DRow::CreateTranslation(mEndNode->NodePosition);
 				box2 *= Matrix4DRow::CreateScale(1.0);
 				Vector3D color2 = Vector3D(0.0, 0.5, 1.0);
 				mOwner->GetSceneContext()->GetRenderer()->GetDebugRenderer()->RemovePersistantDebugBox({ box2, color2, 3 });
@@ -178,15 +178,15 @@ namespace Zephyrus::ActorComponent {
 				auto path = mOwner->GetSceneContext()->GetNavGridManager()->GetShortestPath(mStartingNode, mEndNode);
 				for (auto node : path)
 				{
-					if (node->parent) // starting from the second node
+					if (node->ParentNode) // starting from the second node
 					{
-						auto line = Debug::Debug2DArrow(node->parent->nodePosition.AddZ(0.2f), node->nodePosition.AddZ(0.2f));
+						auto line = Debug::Debug2DArrow(node->ParentNode->NodePosition.AddZ(0.2f), node->NodePosition.AddZ(0.2f));
 						mOwner->GetSceneContext()->GetRenderer()->GetDebugRenderer()->AddDebugArrow(line, 2);
 					}
 				}
 			}
 
-			Matrix4DRow box = Matrix4DRow::CreateTranslation(node->nodePosition);
+			Matrix4DRow box = Matrix4DRow::CreateTranslation(node->NodePosition);
 			box *= Matrix4DRow::CreateScale(1.0);
 
 			Vector3D color = SettingStartingNode ? Vector3D(1.0, 0.0, 1.0) : Vector3D(0.0, 0.5, 1.0);
@@ -221,9 +221,9 @@ namespace Zephyrus::ActorComponent {
 					auto path = mOwner->GetSceneContext()->GetNavGridManager()->GetShortestPath(startNode, endNode);
 					for (auto node : path)
 					{
-						if (node->parent) // starting from the second node
+						if (node->ParentNode) // starting from the second node
 						{
-							auto line = Debug::Debug2DArrow(node->parent->nodePosition.AddZ(0.2f), node->nodePosition.AddZ(0.2f));
+							auto line = Debug::Debug2DArrow(node->ParentNode->NodePosition.AddZ(0.2f), node->NodePosition.AddZ(0.2f));
 							mOwner->GetSceneContext()->GetRenderer()->GetDebugRenderer()->AddDebugArrow(line, 2);
 						}
 					}
@@ -231,7 +231,7 @@ namespace Zephyrus::ActorComponent {
 			}
 
 			auto node = mOwner->GetSceneContext()->GetNavGridManager()->GetNearestNodeFromWorldPosition(hit.HitPoint);
-			Debug::DebugBox box = Debug::DebugBox(node->nodePosition, Vector3D(0.25), hit, Vector3D(0.0, 0.5, 1.0));
+			Debug::DebugBox box = Debug::DebugBox(node->NodePosition, Vector3D(0.25), hit, Vector3D(0.0, 0.5, 1.0));
 			mOwner->GetSceneContext()->GetRenderer()->GetDebugRenderer()->AddDebugBox(box, 5);
 		}
 	}

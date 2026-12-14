@@ -32,31 +32,31 @@ namespace Zephyrus::Material
 		
 		mListeners.clear();
 	}
-	void Material::SetVertexShader(Render::IShader* s)
+	void Material::SetVertexShader(Render::IShader* pShader)
 	{
-		if (!s) return;
-		mVertShader = s;
+		if (!pShader) return;
+		mVertShader = pShader;
 		RebuildShaderProgram();
 	}
-	void Material::SetFragmentShader(Render::IShader* s)
+	void Material::SetFragmentShader(Render::IShader* pShader)
 	{
-		if (!s) return;
-		mFragShader = s;
+		if (!pShader) return;
+		mFragShader = pShader;
 		RebuildShaderProgram();
 	}
-	void Material::SetTessControlShader(Render::IShader* s)
+	void Material::SetTessControlShader(Render::IShader* pShader)
 	{
-		mTescShader = s;
+		mTescShader = pShader;
 		RebuildShaderProgram();
 	}
-	void Material::SetTessEvalShader(Render::IShader* s)
+	void Material::SetTessEvalShader(Render::IShader* pShader)
 	{
-		mTeseShader = s;
+		mTeseShader = pShader;
 		RebuildShaderProgram();
 	}
-	void Material::SetGeometryShader(Render::IShader* s)
+	void Material::SetGeometryShader(Render::IShader* pShader)
 	{
-		mGeomShader = s;
+		mGeomShader = pShader;
 		RebuildShaderProgram();
 	}
 	void Material::RebuildShaderProgram()
@@ -83,74 +83,74 @@ namespace Zephyrus::Material
 		std::string programName;
 		for (auto s : shaders)
 		{
-			programName += s->GetShaderID();
+			programName += s->GetShaderFileId();
 		}
 
 		mShaderProgram = Assets::AssetsManager::GetInstance().LoadShaderProgram(shaders, programName);
 
 	}
-	void Material::SetTexture(const std::string& uniformName, Assets::ITextureBase* texture)
+	void Material::SetTexture(const std::string& pUniformName, Assets::ITextureBase* pTexture)
 	{
-		if (!texture) return;
+		if (!pTexture) return;
 		
 		auto it = std::find_if(mTextures.begin(), mTextures.end(), 
-		[&uniformName](const std::pair<std::string, Assets::ITextureBase*>& pair)
+		[&pUniformName](const std::pair<std::string, Assets::ITextureBase*>& pair)
 		{
-			return pair.first == uniformName;
+			return pair.first == pUniformName;
 		});
 		
 		if (it != mTextures.end())
 		{
-			it->second = texture;
+			it->second = pTexture;
 		}
 		else
 		{
-			mTextures.emplace_back(uniformName, texture);
+			mTextures.emplace_back(pUniformName, pTexture);
 		}
 	}
 	
-	void Material::SetProperty(const std::string& uniformName, float value)
+	void Material::SetProperty(const std::string& pUniformName, float pValue)
 	{
-		UpdateOrAddProperty(mfloatProperties, uniformName, value);
+		UpdateOrAddProperty(mfloatProperties, pUniformName, pValue);
 	}
-	void Material::SetProperty(const std::string& uniformName, int value)
+	void Material::SetProperty(const std::string& pUniformName, int pValue)
 	{
-		UpdateOrAddProperty(mIntProperties, uniformName, value);
+		UpdateOrAddProperty(mIntProperties, pUniformName, pValue);
 	}
-	void Material::SetProperty(const std::string& uniformName, const Vector2D& value)
+	void Material::SetProperty(const std::string& pUniformName, const Vector2D& pValue)
 	{
-		UpdateOrAddProperty(mVec2Properties, uniformName, value);
+		UpdateOrAddProperty(mVec2Properties, pUniformName, pValue);
 	}
-	void Material::SetProperty(const std::string& uniformName, const Vector3D& value)
+	void Material::SetProperty(const std::string& pUniformName, const Vector3D& pValue)
 	{
-		UpdateOrAddProperty(mVec3Properties, uniformName, value);
+		UpdateOrAddProperty(mVec3Properties, pUniformName, pValue);
 	}
-	void Material::SetProperty(const std::string& uniformName, const Vector4D& value)
+	void Material::SetProperty(const std::string& pUniformName, const Vector4D& pValue)
 	{
-		UpdateOrAddProperty(mVec4Properties, uniformName, value);
+		UpdateOrAddProperty(mVec4Properties, pUniformName, pValue);
 	}
-	void Material::SetProperty(const std::string& uniformName, const Matrix4DRow& value)
+	void Material::SetProperty(const std::string& pUniformName, const Matrix4DRow& pValue)
 	{
-		UpdateOrAddProperty(mMat4Properties, uniformName, value);
+		UpdateOrAddProperty(mMat4Properties, pUniformName, pValue);
 	}
-	void Material::RemoveProperty(const std::string& uniformName)
+	void Material::RemoveProperty(const std::string& pUniformName)
 	{
-		std::erase_if(mTextures, [&uniformName](const auto& pair)
-		{ return pair.first == uniformName; });
-		std::erase_if(mIntProperties, [&uniformName](const auto& pair)
-		{ return pair.first == uniformName; });
-		std::erase_if(mfloatProperties, [&uniformName](const auto& pair)
-		{ return pair.first == uniformName; });
-		std::erase_if(mVec2Properties, [&uniformName](const auto& pair)
-		{ return pair.first == uniformName; });
-		std::erase_if(mVec3Properties, [&uniformName](const auto& pair)
-		{ return pair.first == uniformName; });
-		std::erase_if(mVec4Properties, [&uniformName](const auto& pair)
-		{ return pair.first == uniformName; });
-		std::erase_if(mMat4Properties, [&uniformName](const auto& pair)
-		{ return pair.first == uniformName; });
+		std::erase_if(mTextures, [&pUniformName](const auto& pair)
+		{ return pair.first == pUniformName; });
+		std::erase_if(mIntProperties, [&pUniformName](const auto& pair)
+		{ return pair.first == pUniformName; });
+		std::erase_if(mfloatProperties, [&pUniformName](const auto& pair)
+		{ return pair.first == pUniformName; });
+		std::erase_if(mVec2Properties, [&pUniformName](const auto& pair)
+		{ return pair.first == pUniformName; });
+		std::erase_if(mVec3Properties, [&pUniformName](const auto& pair)
+		{ return pair.first == pUniformName; });
+		std::erase_if(mVec4Properties, [&pUniformName](const auto& pair)
+		{ return pair.first == pUniformName; });
+		std::erase_if(mMat4Properties, [&pUniformName](const auto& pair)
+		{ return pair.first == pUniformName; });
 	}
-	void Material::Use(const Matrix4DRow* world, const Matrix4DRow* viewproj)
+	void Material::Use(const Matrix4DRow* pTransform, const Matrix4DRow* pViewProj)
 	{
 		if (!mShaderProgram)
 			return;
@@ -159,27 +159,27 @@ namespace Zephyrus::Material
 		
 		for (auto& [name, value] : mfloatProperties)
 		{
-			mShaderProgram->setFloat(name.c_str(), value);
+			mShaderProgram->SetFloat(name.c_str(), value);
 		}
 		for (auto& [name, value] : mIntProperties)
 		{
-			mShaderProgram->setInteger(name.c_str(), value);
+			mShaderProgram->SetInteger(name.c_str(), value);
 		}
 		for (auto& [name, value] : mVec2Properties)
 		{
-			mShaderProgram->setVector2f(name.c_str(), value);
+			mShaderProgram->SetVector2f(name.c_str(), value);
 		}
 		for (auto& [name, value] : mVec3Properties)
 		{
-			mShaderProgram->setVector3f(name.c_str(), value);
+			mShaderProgram->SetVector3f(name.c_str(), value);
 		}
 		for (auto& [name, value] : mVec4Properties)
 		{
-			mShaderProgram->setVector4f(name.c_str(), value);
+			mShaderProgram->SetVector4f(name.c_str(), value);
 		}
 		for (auto& [name, value] : mMat4Properties)
 		{
-			mShaderProgram->setMatrix4Row(name.c_str(), value);
+			mShaderProgram->SetMatrix4Row(name.c_str(), value);
 		}
 
 		int slot = 0;
@@ -191,194 +191,194 @@ namespace Zephyrus::Material
 				++slot;
 			}
 		}
-		if (world)
+		if (pTransform)
 		{
-			mShaderProgram->setMatrix4Row("uWorldTransform", *world);
+			mShaderProgram->SetMatrix4Row("uWorldTransform", *pTransform);
 		}
-		if (viewproj)
+		if (pViewProj)
 		{
-			mShaderProgram->setMatrix4Row("uViewProj", *viewproj);
+			mShaderProgram->SetMatrix4Row("uViewProj", *pViewProj);
 		}
-		mShaderProgram->setFloat("uLod", 0);
+		mShaderProgram->SetFloat("uLod", 0);
 	}
 
-	void Material::Serialize(Serialization::ISerializer& writer) const
+	void Material::Serialize(Serialization::ISerializer& pWriter) const
 	{
-		writer.BeginObject("shaders");
+		pWriter.BeginObject("shaders");
 		if (mVertShader)
 		{
-			writer.WriteString("vertex", mVertShader->GetShaderID());
+			pWriter.WriteString("vertex", mVertShader->GetShaderFileId());
 		}
 		if (mFragShader)
 		{
-			writer.WriteString("fragment", mFragShader->GetShaderID());
+			pWriter.WriteString("fragment", mFragShader->GetShaderFileId());
 		}
 		if (mTescShader)
 		{
-			writer.WriteString("control", mTescShader->GetShaderID());
+			pWriter.WriteString("control", mTescShader->GetShaderFileId());
 		}
 		if (mTeseShader)
 		{
-			writer.WriteString("eval", mTeseShader->GetShaderID());
+			pWriter.WriteString("eval", mTeseShader->GetShaderFileId());
 		}
 		if (mGeomShader)
 		{
-			writer.WriteString("geometry", mGeomShader->GetShaderID());
+			pWriter.WriteString("geometry", mGeomShader->GetShaderFileId());
 		}
-		writer.EndObject();
+		pWriter.EndObject();
 
 		if (!mTextures.empty())
 		{
-			writer.BeginArray("textures");
+			pWriter.BeginArray("textures");
 
 			for (auto& [name, tex] : mTextures)
 			{
-				writer.BeginObject();
+				pWriter.BeginObject();
 
-				writer.WriteString("name", name);
+				pWriter.WriteString("name", name);
 
 				if (auto tex2D = dynamic_cast<Assets::ITexture2D*>(tex))
 				{
-					writer.WriteString("type", "Texture2D");
-					writer.WriteString("path", tex2D->GetTextureFileId());
+					pWriter.WriteString("type", "Texture2D");
+					pWriter.WriteString("path", tex2D->GetTextureFileId());
 				}
 				else if (auto cubemap = dynamic_cast<Assets::ICubeMapTexture*>(tex))
 				{
-					writer.WriteString("type", "Cubemap");
-					writer.BeginArray("paths");
+					pWriter.WriteString("type", "Cubemap");
+					pWriter.BeginArray("paths");
 					for (auto& facePath : cubemap->GetFaceFileIds())
-						writer.PushString(facePath);
-					writer.EndArray();
+						pWriter.PushString(facePath);
+					pWriter.EndArray();
 				}
 				else
 				{
-					writer.WriteString("type", "Unknown");
+					pWriter.WriteString("type", "Unknown");
 				}
 
-				writer.EndObject();
+				pWriter.EndObject();
 			}
 
-			writer.EndArray();
+			pWriter.EndArray();
 		}
 
 		// --- Float properties ---
 		if (!mfloatProperties.empty())
 		{
-			writer.BeginArray("floatProperties");
+			pWriter.BeginArray("floatProperties");
 			for (auto& [name, value] : mfloatProperties)
 			{
-				writer.BeginObject();
-				writer.WriteString("name", name);
-				writer.WriteFloat("value", value);
-				writer.EndObject();
+				pWriter.BeginObject();
+				pWriter.WriteString("name", name);
+				pWriter.WriteFloat("value", value);
+				pWriter.EndObject();
 			}
-			writer.EndArray();
+			pWriter.EndArray();
 		}
 
 		// --- Int properties ---
 		if (!mIntProperties.empty())
 		{
-			writer.BeginArray("intProperties");
+			pWriter.BeginArray("intProperties");
 			for (auto& [name, value] : mIntProperties)
 			{
-				writer.BeginObject();
-				writer.WriteString("name", name);
-				writer.WriteInt("value", value);
-				writer.EndObject();
+				pWriter.BeginObject();
+				pWriter.WriteString("name", name);
+				pWriter.WriteInt("value", value);
+				pWriter.EndObject();
 			}
-			writer.EndArray();
+			pWriter.EndArray();
 		}
 
 		// --- Vec2 properties ---
 		if (!mVec2Properties.empty())
 		{
-			writer.BeginArray("vec2Properties");
+			pWriter.BeginArray("vec2Properties");
 			for (auto& [name, value] : mVec2Properties)
 			{
-				writer.BeginObject();
-				writer.WriteString("name", name);
-				writer.WriteVector2D("value", value);
-				writer.EndObject();
+				pWriter.BeginObject();
+				pWriter.WriteString("name", name);
+				pWriter.WriteVector2D("value", value);
+				pWriter.EndObject();
 			}
-			writer.EndArray();
+			pWriter.EndArray();
 		}
 
 		// --- Vec3 properties ---
 		if (!mVec3Properties.empty())
 		{
-			writer.BeginArray("vec3Properties");
+			pWriter.BeginArray("vec3Properties");
 			for (auto& [name, value] : mVec3Properties)
 			{
-				writer.BeginObject();
-				writer.WriteString("name", name);
-				writer.WriteVector3D("value", value);
-				writer.EndObject();
+				pWriter.BeginObject();
+				pWriter.WriteString("name", name);
+				pWriter.WriteVector3D("value", value);
+				pWriter.EndObject();
 			}
-			writer.EndArray();
+			pWriter.EndArray();
 		}
 
 		// --- Vec4 properties ---
 		if (!mVec4Properties.empty())
 		{
-			writer.BeginArray("vec4Properties");
+			pWriter.BeginArray("vec4Properties");
 			for (auto& [name, value] : mVec4Properties)
 			{
-				writer.BeginObject();
-				writer.WriteString("name", name);
-				writer.WriteVector4D("value", value);
-				writer.EndObject();
+				pWriter.BeginObject();
+				pWriter.WriteString("name", name);
+				pWriter.WriteVector4D("value", value);
+				pWriter.EndObject();
 			}
-			writer.EndArray();
+			pWriter.EndArray();
 		}
 
 		// --- Mat4 properties ---
 		if (!mMat4Properties.empty())
 		{
-			writer.BeginArray("mat4Properties");
+			pWriter.BeginArray("mat4Properties");
 			for (auto& [name, value] : mMat4Properties)
 			{
-				writer.BeginObject();
-				writer.WriteString("name", name);
-				writer.WriteMatrice4DRow("value", value);
-				writer.EndObject();
+				pWriter.BeginObject();
+				pWriter.WriteString("name", name);
+				pWriter.WriteMatrice4DRow("value", value);
+				pWriter.EndObject();
 			}
-			writer.EndArray();
+			pWriter.EndArray();
 		}
 	}
-	void Material::Deserialize(Serialization::IDeserializer& reader)
+	void Material::Deserialize(Serialization::IDeserializer& pReader)
 	{
-		if (reader.BeginObject("shaders"))
+		if (pReader.BeginObject("shaders"))
 		{
-			if (auto vertex = reader.ReadString("vertex"))
+			if (auto vertex = pReader.ReadString("vertex"))
 			{
 				mVertShader = Assets::AssetsManager::GetInstance().LoadShader(*vertex, Render::ShaderType::VERTEX);
 			}
-			if (auto fragment = reader.ReadString("fragment"))
+			if (auto fragment = pReader.ReadString("fragment"))
 			{
 				mFragShader = Assets::AssetsManager::GetInstance().LoadShader(*fragment, Render::ShaderType::FRAGMENT);
 			}
-			if (auto control = reader.ReadString("control"))
+			if (auto control = pReader.ReadString("control"))
 			{
 				mTescShader = Assets::AssetsManager::GetInstance().LoadShader(*control, Render::ShaderType::TESSELLATION_CONTROL);
 			}
-			if (auto eval = reader.ReadString("eval"))
+			if (auto eval = pReader.ReadString("eval"))
 			{
 				mTeseShader = Assets::AssetsManager::GetInstance().LoadShader(*eval, Render::ShaderType::TESSELLATION_EVALUATION);
 			}
-			if (auto geometry = reader.ReadString("geometry"))
+			if (auto geometry = pReader.ReadString("geometry"))
 			{
 				mGeomShader = Assets::AssetsManager::GetInstance().LoadShader(*geometry, Render::ShaderType::GEOMETRY);
 			}
-			reader.EndObject();
+			pReader.EndObject();
 		}
 
 		// --- Textures ---
-		if (reader.BeginObjectArray("textures"))
+		if (pReader.BeginObjectArray("textures"))
 		{
-			while (reader.NextObjectElement())
+			while (pReader.NextObjectElement())
 			{
-				auto nameOpt = reader.ReadString("name");
-				auto typeOpt = reader.ReadString("type");
+				auto nameOpt = pReader.ReadString("name");
+				auto typeOpt = pReader.ReadString("type");
 				if (!nameOpt.has_value() || !typeOpt.has_value())
 					continue;
 
@@ -387,7 +387,7 @@ namespace Zephyrus::Material
 
 				if (type == "Texture2D")
 				{
-					auto pathOpt = reader.ReadString("path");
+					auto pathOpt = pReader.ReadString("path");
 					if (pathOpt.has_value())
 					{
 						if (auto tex = Assets::AssetsManager::GetInstance().LoadTexture(*pathOpt))
@@ -396,7 +396,7 @@ namespace Zephyrus::Material
 				}
 				else if (type == "Cubemap")
 				{
-					auto facesOpt = reader.ReadArrayString("paths");
+					auto facesOpt = pReader.ReadArrayString("paths");
 					if (facesOpt.has_value() && facesOpt->size() == 6)
 					{
 						std::string cubeKey;
@@ -414,97 +414,97 @@ namespace Zephyrus::Material
 				}
 			}
 
-			reader.EndObjectArray();
+			pReader.EndObjectArray();
 		}
 
 		// --- Float properties ---
-		if (reader.BeginObjectArray("floatProperties"))
+		if (pReader.BeginObjectArray("floatProperties"))
 		{
-			while (reader.NextObjectElement())
+			while (pReader.NextObjectElement())
 			{
-				auto nameOpt = reader.ReadString("name");
-				auto valueOpt = reader.ReadFloat("value");
+				auto nameOpt = pReader.ReadString("name");
+				auto valueOpt = pReader.ReadFloat("value");
 				if (nameOpt && valueOpt)
 				{
 					SetProperty(*nameOpt, *valueOpt);
 				}
 			}
-			reader.EndObjectArray();
+			pReader.EndObjectArray();
 		}
 
 		// --- Int properties ---
-		if (reader.BeginObjectArray("intProperties"))
+		if (pReader.BeginObjectArray("intProperties"))
 		{
-			while (reader.NextObjectElement())
+			while (pReader.NextObjectElement())
 			{
-				auto nameOpt = reader.ReadString("name");
-				auto valueOpt = reader.ReadInt("value");
+				auto nameOpt = pReader.ReadString("name");
+				auto valueOpt = pReader.ReadInt("value");
 				if (nameOpt && valueOpt)
 				{
 					SetProperty(*nameOpt, *valueOpt);
 				}
 			}
-			reader.EndObjectArray();
+			pReader.EndObjectArray();
 		}
 
 		// --- Vec2 properties ---
-		if (reader.BeginObjectArray("vec2Properties"))
+		if (pReader.BeginObjectArray("vec2Properties"))
 		{
-			while (reader.NextObjectElement())
+			while (pReader.NextObjectElement())
 			{
-				auto nameOpt = reader.ReadString("name");
-				auto valueOpt = reader.ReadVector2D("value");
+				auto nameOpt = pReader.ReadString("name");
+				auto valueOpt = pReader.ReadVector2D("value");
 				if (nameOpt && valueOpt)
 				{
 					SetProperty(*nameOpt, *valueOpt);
 				}
 			}
-			reader.EndObjectArray();
+			pReader.EndObjectArray();
 		}
 
 		// --- Vec3 properties ---
-		if (reader.BeginObjectArray("vec3Properties"))
+		if (pReader.BeginObjectArray("vec3Properties"))
 		{
-			while (reader.NextObjectElement())
+			while (pReader.NextObjectElement())
 			{
-				auto nameOpt = reader.ReadString("name");
-				auto valueOpt = reader.ReadVector3D("value");
+				auto nameOpt = pReader.ReadString("name");
+				auto valueOpt = pReader.ReadVector3D("value");
 				if (nameOpt && valueOpt)
 				{
 					SetProperty(*nameOpt, *valueOpt);
 				}
 			}
-			reader.EndObjectArray();
+			pReader.EndObjectArray();
 		}
 
 		// --- Vec4 properties ---
-		if (reader.BeginObjectArray("vec4Properties"))
+		if (pReader.BeginObjectArray("vec4Properties"))
 		{
-			while (reader.NextObjectElement())
+			while (pReader.NextObjectElement())
 			{
-				auto nameOpt = reader.ReadString("name");
-				auto valueOpt = reader.ReadVector4D("value");
+				auto nameOpt = pReader.ReadString("name");
+				auto valueOpt = pReader.ReadVector4D("value");
 				if (nameOpt && valueOpt)
 				{
 					SetProperty(*nameOpt, *valueOpt);
 				}
 			}
-			reader.EndObjectArray();
+			pReader.EndObjectArray();
 		}
 
 		// --- Vec4 properties ---
-		if (reader.BeginObjectArray("mat4Properties"))
+		if (pReader.BeginObjectArray("mat4Properties"))
 		{
-			while (reader.NextObjectElement())
+			while (pReader.NextObjectElement())
 			{
-				auto nameOpt = reader.ReadString("name");
-				auto valueOpt = reader.ReadMatrix4DRow("value");
+				auto nameOpt = pReader.ReadString("name");
+				auto valueOpt = pReader.ReadMatrix4DRow("value");
 				if (nameOpt && valueOpt)
 				{
 					SetProperty(*nameOpt, *valueOpt);
 				}
 			}
-			reader.EndObjectArray();
+			pReader.EndObjectArray();
 		}
 		RebuildShaderProgram();
 	}
@@ -533,9 +533,9 @@ namespace Zephyrus::Material
 		return Assets::AssetsManager::GetInstance().GetFileDatabase().GetPathFromID(mMaterialFileId);
 	}
 
-	void Material::SetMaterialFileId(const std::string& fileId)
+	void Material::SetMaterialFileId(const std::string& pFileId)
 	{
-		mMaterialFileId = fileId;
+		mMaterialFileId = pFileId;
 	}
 
 	void Material::Save() const
@@ -550,13 +550,13 @@ namespace Zephyrus::Material
 		}
 	}
 
-	void Material::AddMaterialListener(IBaseMaterialListener* listener)
+	void Material::AddMaterialListener(IBaseMaterialListener* pListener)
 	{
-		mListeners.push_back(listener);
+		mListeners.push_back(pListener);
 	}
 
-	void Material::RemoveMaterialListener(IBaseMaterialListener* listener)
+	void Material::RemoveMaterialListener(IBaseMaterialListener* pListener)
 	{
-		std::erase(mListeners, listener);
+		std::erase(mListeners, pListener);
 	}
 }

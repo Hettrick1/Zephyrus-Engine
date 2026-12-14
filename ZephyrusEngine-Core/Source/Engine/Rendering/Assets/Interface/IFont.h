@@ -4,8 +4,9 @@
 #include <string>
 #include <map>
 
-namespace Zephyrus::Assets {
-
+namespace Zephyrus::Assets 
+{
+    /// Represents the metrics of a font character.
     struct CharacterInfo
     {
         Vector2D Size = Vector2D::Zero;
@@ -13,17 +14,22 @@ namespace Zephyrus::Assets {
         unsigned int Advance = 0;
     };
 
+    /// Represents a font.
     class IFont
     {
     public:
+        /// Destructs the font.
         virtual ~IFont() = default;
 
-        virtual bool Load(const std::string& fontPath, const std::string& id, unsigned int pixelHeight) = 0;
+        /// Loads the font at a pixel height.
+        virtual bool Load(const std::string& pFontPath, const std::string& pFileId, unsigned int pPixelHeight) = 0;
+        /// Unloads the font.
         virtual void Unload() = 0;
 
+        /// Returns the metrics of the characters.
         virtual const std::map<char, CharacterInfo>& GetCharacters() const = 0;
 
-        virtual void BindCharacterTexture(char c, unsigned int slot = 0) const {}
+        /// Binds the texture of a character to a slot.
+        virtual void BindCharacterTexture(char pChar, unsigned int pTextureSlot = 0) const {}
     };
-
 }

@@ -28,44 +28,47 @@ namespace Zephyrus::Inputs
 
 using Zephyrus::Inputs::InputManager;
 
-class EditorApplication
+namespace Zephyrus
 {
-private:
-	std::string mProjectName;
-	Window* mEditorWindow{ nullptr };
-	Zephyrus::Scenes::SceneManager* mSceneManager{ nullptr };
-	Zephyrus::Render::IRenderer* mRenderer{ nullptr };
-	std::string mEditorConfigFile;
-	std::string mStartMapId;
-	InputManager* mEditorInputManager;
-	bool mIsRunning{true};
+	class EditorApplication
+	{
+	private:
+		std::string mProjectName;
+		Window* mEditorWindow{ nullptr };
+		Zephyrus::Scenes::SceneManager* mSceneManager{ nullptr };
+		Zephyrus::Render::IRenderer* mRenderer{ nullptr };
+		std::string mEditorConfigFile;
+		std::string mStartMapId;
+		InputManager* mEditorInputManager;
+		bool mIsRunning{ true };
 
-	Zephyrus::ActorComponent::EditorControllerActor* mEditorController{ nullptr };
+		Zephyrus::ActorComponent::EditorControllerActor* mEditorController{ nullptr };
 
-	std::unique_ptr<ImGuiEditorLayer> mImGuiEditorLayer{ nullptr };
+		std::unique_ptr<ImGuiEditorLayer> mImGuiEditorLayer{ nullptr };
 
-public:
-	EditorApplication(const std::string& pTitle, const std::string& pEditorConfigFile);
-	~EditorApplication();
+	public:
+		EditorApplication(const std::string& pTitle, const std::string& pEditorConfigFile);
+		~EditorApplication();
 
-	// Initializes the game systems and window
-	void Initialize();
-	void InitializeEditorConfig();
+		// Initializes the game systems and window
+		void Initialize();
+		void InitializeEditorConfig();
 
-	// Main game loop
-	void Loop();
+		// Main game loop
+		void Loop();
 
-	void Update();
-	void Render();
-	void Input();
+		void Update();
+		void Render();
+		void Input();
 
-	void ResetEditorController();
+		void ResetEditorController();
 
-	// Closes and cleans up the game
-	void Close();
+		// Closes and cleans up the game
+		void Close();
 
-public:
-	inline Zephyrus::Scenes::SceneManager* GetSceneManager() const { return mSceneManager; }
-	inline Zephyrus::ActorComponent::EditorControllerActor* GetEditorController() const { return mEditorController; }
-};
+	public:
+		inline Zephyrus::Scenes::SceneManager* GetSceneManager() const { return mSceneManager; }
+		inline Zephyrus::ActorComponent::EditorControllerActor* GetEditorController() const { return mEditorController; }
+	};
+}
 

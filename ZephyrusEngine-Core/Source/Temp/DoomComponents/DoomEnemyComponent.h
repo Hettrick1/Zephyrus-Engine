@@ -5,6 +5,8 @@
 
 namespace Zephyrus::ActorComponent
 {
+	/// Represents a DoomEnemyComponent
+	/// TODO : Remove this component, it's obsolete
 	class DoomEnemyComponent : public Component
 	{
 	private:

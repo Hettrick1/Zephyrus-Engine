@@ -15,16 +15,16 @@
 
 namespace Serialization::Json
 {
+	/// Represents a deserializer that reads a JSON file.
 	class JsonReader : public IDeserializer
 	{
 	private:
 		rapidjson::Document mDocument;
 		const rapidjson::Value* mCurrentValue{ nullptr };
 		const rapidjson::Value* mSavedCurrentValue{ nullptr };
-		rapidjson::Value::ConstMemberIterator mObjectIterator;
-		std::string mCurrentKey{ "" };
 		std::stack<const rapidjson::Value*> mContextStack;
 
+		/// Represents the state of an array being read.
 		struct ArrayContext
 		{
 			const rapidjson::Value* arr = nullptr;
@@ -33,16 +33,15 @@ namespace Serialization::Json
 		};
 		std::stack<ArrayContext> mArrayStack;
 
+		/// Returns a member of a JSON value.
 		const rapidjson::Value* GetMember(const rapidjson::Value* parent, const char* key);
 
 	public:
 		int stackCount = 0;
-		
+
 		bool LoadDocument(const std::string& pFilepath) override;
 		bool BeginObject(const char* pKey = nullptr) override;
 		void EndObject() override;
-
-		std::string GetCurrentKey() override;
 
 		std::optional<std::string> ReadString(const char* pKey = nullptr) override;
 		std::optional<float> ReadFloat(const char* pKey = nullptr) override;
@@ -54,10 +53,11 @@ namespace Serialization::Json
 		std::optional<Matrix4DRow> ReadMatrix4DRow(const char* pKey = nullptr) override;
 
 		template<typename T>
+		/// Reads an array of values of a given type.
 		std::optional<std::vector<T>> ReadArray(const char* pKey = nullptr)
 		{
 			const auto* arr = pKey ? GetMember(mCurrentValue, pKey) : mCurrentValue;
-			if (!arr || !arr->IsArray()) 
+			if (!arr || !arr->IsArray())
 			{
 				return std::nullopt;
 			}
@@ -104,6 +104,7 @@ namespace Serialization::Json
 		int GetStackCount() const override { return stackCount; }
 	};
 
+	/// Represents a serializer that writes a JSON file.
 	class JsonWriter : public ISerializer
 	{
 	private:
@@ -112,6 +113,7 @@ namespace Serialization::Json
 		rapidjson::Value* mCurrentValue;
 		std::stack<rapidjson::Value*> mParentStack;
 	public:
+		/// Constructs a JSON writer.
 		JsonWriter();
 		void BeginObject(const char* pKey = nullptr) override;
 		void EndObject() override;
@@ -130,9 +132,11 @@ namespace Serialization::Json
 		void PushInt(int pValue) override;
 		void PushBool(bool pValue) override;
 		bool SaveDocument(const std::string& pFilepath) override;
+		/// Returns the JSON document.
 		const rapidjson::Document& GetDoc()
 		{
 			return mDocument;
 		}
 	};
+
 }

@@ -4,10 +4,9 @@
 
 #include <vector>
 
-/**
- * @brief Container for HUD elements. Allows grouping and drawing multiple HUD elements together.
- */
-namespace Zephyrus::UI {
+namespace Zephyrus::UI 
+{
+    /// Represents a HUD element that groups other HUD elements.
     class HudContainer
         : public HudElement
     {
@@ -15,9 +14,13 @@ namespace Zephyrus::UI {
     private:
         std::vector<HudElement*> mElements;
     public:
+        HudContainer() = delete;
+        /// Constructs a HUD container.
         HudContainer(ISceneContext* pContext);
-        // Adds a HUD element to the container
+        /// Adds a HUD element to the container.
         void AddElement(HudElement* pElement);
+        /// Removes a HUD element to the container.
+        void RemoveElement(HudElement* pElement);
 
         void Draw(Zephyrus::Render::IRenderer& pRenderer) override;
     };

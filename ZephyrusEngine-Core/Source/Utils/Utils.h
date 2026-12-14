@@ -2,12 +2,16 @@
 
 #include <string_view>
 #include <string>
+#include <cmath>
+#include <cstdint>
 
+/// The version of the engine.
 inline constexpr std::string_view ENGINE_VERSION = "1.0.0";
 
+/// Converts a file size to a readable string, with units of 1024 (B, KiB, MiB, GiB).
 inline std::string StringifyFileSize(uint64_t size)
 {
-    static constexpr char FILE_SIZE_UNITS[4][4]
+    static constexpr std::string_view FILE_SIZE_UNITS[]
     {
         "B", "KiB", "MiB", "GiB"
     };
@@ -23,8 +27,7 @@ inline std::string StringifyFileSize(uint64_t size)
     result.push_back(' ');
     if (counter < 4)
     {
-        auto first = FILE_SIZE_UNITS[counter];
-        result.insert(result.end(), first, first + sizeof(FILE_SIZE_UNITS[counter]));
+        result += FILE_SIZE_UNITS[counter];
     }
 
     return result;

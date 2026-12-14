@@ -5,31 +5,39 @@
 
 namespace Zephyrus::Assets
 {
+	/// Represents an OpenGL 2D texture.
 	class TextureOpenGL : public ITexture2D
 	{
 	private:
 		unsigned int mTextureID{ 0 };
 		int mWidth{ 0 };
 		int mHeight{ 0 };
-		std::string mTextureId;
-		TextureType mType{TextureType::Texture2D};
+		std::string mTextureFileId;
+		TextureType mType{ TextureType::Texture2D };
+
 	public:
+		/// Constructs a texture.
 		TextureOpenGL() = default;
+		/// Destructs the texture.
 		~TextureOpenGL() override;
-		
-		bool Load(const std::string& pFilePath, const std::string& id) override;
+
+		TextureOpenGL(const TextureOpenGL&) = delete;
+		void operator=(TextureOpenGL const&) = delete;
+
+		bool Load(const std::string& pFilePath, const std::string& pFileId) override;
 
 		int GetWidth() const override { return mWidth; }
 		int GetHeight() const override { return mHeight; }
 
-		void Bind(unsigned int slot = 0) const override;
+		void Bind(unsigned int pSlot = 0) const override;
 
-		void Unbind(unsigned int slot = 0) const override;
+		void Unbind(unsigned int pSlot = 0) const override;
 
 		uint64_t GetHandle() const override { return mTextureID; }
 
-		std::string GetTextureFileId() const override { return mTextureId; }
+		std::string GetTextureFileId() const override { return mTextureFileId; }
 		TextureType GetType() const override { return mType; }
-		void SetType(TextureType newType) override { mType = newType;}
+		void SetType(TextureType pNewType) override { mType = pNewType; }
 	};
+
 }

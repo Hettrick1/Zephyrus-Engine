@@ -11,6 +11,7 @@ using Zephyrus::Physics::HitResult;
 
 namespace Zephyrus::ActorComponent
 {
+	/// Represents a Doom PickUpType
 	enum class PickUpType
 	{
 		Health,
@@ -18,6 +19,8 @@ namespace Zephyrus::ActorComponent
 		Amo
 	};
 
+	/// Represents a PickUpComponent
+	/// TODO : Remove this component, it's obsolete
 	class PickUpComponent : public Component, public Zephyrus::Physics::ICollisionListener
 	{
 	private:

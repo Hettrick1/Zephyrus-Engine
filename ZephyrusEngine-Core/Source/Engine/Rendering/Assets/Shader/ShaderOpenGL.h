@@ -2,23 +2,23 @@
 
 #include "../Interface/IShader.h"
 
-namespace Zephyrus::Render {
-	/**
-	 * @class Shader
-	 * @brief Classe representant un shader OpenGL.
-	 *
-	 * Permet de charger le code source d'un shader, de stocker son identifiant et son type.
-	 */
+namespace Zephyrus::Render 
+{
+	/// Represents an OpenGL shader.
 	class ShaderOpenGL : public IShader
 	{
 	protected:
 		std::string mCode;
-		unsigned int mId{ 0 };
+		unsigned int mId{ 0u };
 		ShaderType mType{ ShaderType::VERTEX };
-		std::string mShaderId;
+		std::string mShaderFileId;
+
 	public:
+		/// Constructs a shader.
 		ShaderOpenGL() = default;
+		/// Constructs a shader from its ID, code, and type.
 		ShaderOpenGL(int pId, const std::string& pCode, ShaderType pShaderType);
+		/// Destructs the shader.
 		~ShaderOpenGL() override;
 
 		void Load(const std::string& pFileName, const std::string& id, ShaderType pShaderType) override;
@@ -26,10 +26,10 @@ namespace Zephyrus::Render {
 		void Unload() override;
 
 		inline int GetID() const override { return mId; }
-		inline std::string GetShaderID() const override { return mShaderId; }
+		inline std::string GetShaderFileId() const override { return mShaderFileId; }
 
 		std::string& GetCode() override;
 
-		inline ShaderType GetType() const override { return mType; }
+		inline ShaderType GetShaderType() const override { return mType; }
 	};
 }

@@ -15,12 +15,9 @@ using Zephyrus::Assets::AssetsManager;
 
 namespace Zephyrus::ActorComponent
 {
-	int SkySphereComponent::index = 0;
-
 	SkySphereComponent::SkySphereComponent(Actor* pOwner)
 		: RenderComponent(pOwner, "SkySphereComponent", MAT_SKY_SHPERE), mMesh(nullptr), mIsSphere(false)
 	{
-		
 	}
 
 	void SkySphereComponent::OnStart()
@@ -83,7 +80,7 @@ namespace Zephyrus::ActorComponent
 		Component::EndSerialize(pWriter);
 	}
 
-	void SkySphereComponent::SetTexturePaths(std::vector<std::string>& pTexturesPaths)
+	void SkySphereComponent::SetTexturePaths(const std::vector<std::string>& pTexturesPaths)
 	{
 		mTexturesPaths = pTexturesPaths;
 	}

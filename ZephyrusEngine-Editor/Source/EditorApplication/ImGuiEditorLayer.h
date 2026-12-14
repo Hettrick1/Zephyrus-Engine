@@ -15,45 +15,48 @@ namespace Zephyrus::ActorComponent
 	class Actor;
 }
 
-class EditorApplication;
-
-class ImGuiEditorLayer
+namespace Zephyrus
 {
-private:
-	std::unordered_map<std::string, std::unique_ptr<Panel>> mAllPanels;
-	std::shared_ptr<Zephyrus::Editor::Window::WindowManager> mWindowManager {nullptr};
-	ImGuiContext* mEditorContext{ nullptr };
-	Matrix4DRow cameraView;
-	Matrix4DRow cameraProjection;
-public:
-	ImGuiEditorLayer() = default;
-	~ImGuiEditorLayer() = default;
+	class EditorApplication;
 
-	void UpdatePanels(EditorApplication* editor);
-	
-	void InitializeImGui(GLFWwindow* glfw3Window);
-	void InitializePanels(EditorApplication* editor);
+	class ImGuiEditorLayer
+	{
+	private:
+		std::unordered_map<std::string, std::unique_ptr<Panel>> mAllPanels;
+		std::shared_ptr<Zephyrus::Editor::Window::WindowManager> mWindowManager{ nullptr };
+		ImGuiContext* mEditorContext{ nullptr };
+		Matrix4DRow cameraView;
+		Matrix4DRow cameraProjection;
+	public:
+		ImGuiEditorLayer() = default;
+		~ImGuiEditorLayer() = default;
 
-	void RenderImgui();
+		void UpdatePanels(EditorApplication* editor);
 
-	void DrawDockSpace();
-	void DrawPanels();
+		void InitializeImGui(GLFWwindow* glfw3Window);
+		void InitializePanels(EditorApplication* editor);
 
-	void SetEditorStyle();
+		void RenderImgui();
 
-	void CloseImGui();
+		void DrawDockSpace();
+		void DrawPanels();
 
-public:
-	Panel* GetPanelWithName(std::string pPanelName);
+		void SetEditorStyle();
 
-public:
-	const std::string consolePanelName = "Console";
-	const std::string inspectorPanelName = "Inspector";
-	const std::string scenePanelName = "Scene";
-	const std::string sceneHierarchyName = "Scene Hierarchy";
-	const std::string contentBrowserName = "Content Browser";
-	const std::string menuPanelName = "MenuPanel";
-	const std::string utilsPanelName = "UtilsPanel";
-	const std::string prefabPanelName = "Prefabs";
-	const float topBarHeight = 45.0f;
-};
+		void CloseImGui();
+
+	public:
+		Panel* GetPanelWithName(std::string pPanelName);
+
+	public:
+		const std::string consolePanelName = "Console";
+		const std::string inspectorPanelName = "Inspector";
+		const std::string scenePanelName = "Scene";
+		const std::string sceneHierarchyName = "Scene Hierarchy";
+		const std::string contentBrowserName = "Content Browser";
+		const std::string menuPanelName = "MenuPanel";
+		const std::string utilsPanelName = "UtilsPanel";
+		const std::string prefabPanelName = "Prefabs";
+		const float topBarHeight = 45.0f;
+	};
+}

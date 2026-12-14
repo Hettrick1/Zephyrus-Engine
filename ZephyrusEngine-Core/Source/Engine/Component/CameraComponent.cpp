@@ -9,7 +9,7 @@ using Zephyrus::Scenes::SceneManager;
 namespace Zephyrus::ActorComponent
 {
     CameraComponent::CameraComponent(Actor* pOwner, int pWidth, int pHeight, CameraUsage pUsage)
-        : Component(pOwner, "CameraComponent"), usage(pUsage), mWidth(static_cast<float>(pWidth)), mHeight(static_cast<float>(pHeight))
+        : Component(pOwner, "CameraComponent"), mUsage(pUsage), mWidth(static_cast<float>(pWidth)), mHeight(static_cast<float>(pHeight))
     {
         mRenderTarget = new Zephyrus::Render::RenderTargetOpenGL(pWidth, pHeight);
         mProjMatrix = Matrix4DRow::CreatePerspectiveFOV(mFov, mWidth, mHeight, mNearClip, mFarClip);

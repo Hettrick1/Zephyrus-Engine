@@ -14,7 +14,8 @@
 
 using Zephyrus::Assets::AssetsManager;
 
-namespace Zephyrus::Render {
+namespace Zephyrus::Render 
+{
     TextRenderer& TextRenderer::Instance()
     {
         static TextRenderer instance;
@@ -29,13 +30,13 @@ namespace Zephyrus::Render {
         mShaderProgram = AssetsManager::GetInstance().LoadShaderProgram({ mVertexShader, mFragmentShader }, "textRendererSP");
         mProjection = Matrix4DRow::CreateOrtho(static_cast<float>(pWindow.GetDimensions().x), static_cast<float>(pWindow.GetDimensions().y), 0.000001f, 100000);
         mShaderProgram->Use();
-        mShaderProgram->setMatrix4Row("projection", mProjection);
+        mShaderProgram->SetMatrix4Row("projection", mProjection);
 
         // configure VAO/VBO for texture quads
-        glGenVertexArrays(1, &VAO);
-        glGenBuffers(1, &VBO);
-        glBindVertexArray(VAO);
-        glBindBuffer(GL_ARRAY_BUFFER, VBO);
+        glGenVertexArrays(1, &mTextVAO);
+        glGenBuffers(1, &mTextVBO);
+        glBindVertexArray(mTextVAO);
+        glBindBuffer(GL_ARRAY_BUFFER, mTextVBO);
         glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 6 * 4, NULL, GL_DYNAMIC_DRAW);
         glEnableVertexAttribArray(0);
         glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 4 * sizeof(float), 0);
@@ -66,13 +67,13 @@ namespace Zephyrus::Render {
         }
 	
         shaderProgram->Use();
-        shaderProgram->setMatrix4Row("projection", mProjection);
-        shaderProgram->setVector4f("textColor", pColor);
-        shaderProgram->setFloat("time", static_cast<float>(glfwGetTime() * 1000)); // miliseconds
-        shaderProgram->setFloat("screenWidth", mWindow->GetDimensions().x);
-        shaderProgram->setFloat("screenHeight", mWindow->GetDimensions().y);
+        shaderProgram->SetMatrix4Row("projection", mProjection);
+        shaderProgram->SetVector4f("textColor", pColor);
+        shaderProgram->SetFloat("time", static_cast<float>(glfwGetTime() * 1000)); // miliseconds
+        shaderProgram->SetFloat("screenWidth", mWindow->GetDimensions().x);
+        shaderProgram->SetFloat("screenHeight", mWindow->GetDimensions().y);
         glActiveTexture(GL_TEXTURE0);
-        glBindVertexArray(VAO);
+        glBindVertexArray(mTextVAO);
 
         // iterate through all characters
         for (auto c : pText)
@@ -88,7 +89,7 @@ namespace Zephyrus::Render {
                 float w = ch.Size.x * pScale;
                 float h = ch.Size.y * pScale;
 
-                float vertices[6][4] = {
+                float Vertices[6][4] = {
                     { xpos,     ypos + h,   0.0f, 0.0f },
                     { xpos,     ypos,       0.0f, 1.0f },
                     { xpos + w, ypos,       1.0f, 1.0f },
@@ -99,8 +100,8 @@ namespace Zephyrus::Render {
                 };
                 pFont->BindCharacterTexture(c);
                 
-                glBindBuffer(GL_ARRAY_BUFFER, VBO);
-                glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
+                glBindBuffer(GL_ARRAY_BUFFER, mTextVBO);
+                glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(Vertices), Vertices);
 
                 glBindBuffer(GL_ARRAY_BUFFER, 0);
                 glDrawArrays(GL_TRIANGLES, 0, 6);

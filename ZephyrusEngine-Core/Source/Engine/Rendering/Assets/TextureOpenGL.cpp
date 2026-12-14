@@ -8,9 +8,9 @@ Zephyrus::Assets::TextureOpenGL::~TextureOpenGL()
 	glDeleteTextures(1, &mTextureID);
 }
 
-bool Zephyrus::Assets::TextureOpenGL::Load(const std::string& pFilePath, const std::string& id)
+bool Zephyrus::Assets::TextureOpenGL::Load(const std::string& pFilePath, const std::string& pFileId)
 {
-	mTextureId = id;
+	mTextureFileId = pFileId;
 
 	int width, height, channels;
 
@@ -58,14 +58,14 @@ bool Zephyrus::Assets::TextureOpenGL::Load(const std::string& pFilePath, const s
 	return true;
 }
 
-void Zephyrus::Assets::TextureOpenGL::Bind(unsigned int slot) const
+void Zephyrus::Assets::TextureOpenGL::Bind(unsigned int pSlot) const
 {
-	glActiveTexture(GL_TEXTURE0 + slot);
+	glActiveTexture(GL_TEXTURE0 + pSlot);
 	glBindTexture(GL_TEXTURE_2D, mTextureID);
 }
 
-void Zephyrus::Assets::TextureOpenGL::Unbind(unsigned int slot) const
+void Zephyrus::Assets::TextureOpenGL::Unbind(unsigned int pSlot) const
 {
-	glActiveTexture(GL_TEXTURE0 + slot);
+	glActiveTexture(GL_TEXTURE0 + pSlot);
 	glBindTexture(GL_TEXTURE_2D, 0);
 }

@@ -6,13 +6,59 @@
 
 namespace Zephyrus::Material
 {
-	void MaterialInstance::SetMaterial(IMaterial* newMaterial)
+	MaterialInstance::~MaterialInstance()
+	{
+		if (mBaseMaterial)
+		{
+			mBaseMaterial->RemoveMaterialListener(this);
+			mBaseMaterial = nullptr;
+		}
+	}
+
+	MaterialInstance::MaterialInstance(const MaterialInstance& pOther)
+		: mBaseMaterial(pOther.mBaseMaterial)
+		, mFloatOverrides(pOther.mFloatOverrides)
+		, mIntOverrides(pOther.mIntOverrides)
+		, mVector2DOverrides(pOther.mVector2DOverrides)
+		, mVector3DOverrides(pOther.mVector3DOverrides)
+		, mVector4DOverrides(pOther.mVector4DOverrides)
+		, mMatrix4DOverrides(pOther.mMatrix4DOverrides)
+		, mTextureOverrides(pOther.mTextureOverrides)
+	{
+		if (mBaseMaterial)
+			mBaseMaterial->AddMaterialListener(this);
+	}
+
+	MaterialInstance& MaterialInstance::operator=(const MaterialInstance& pOther)
+	{
+		if (this == &pOther)
+			return *this;
+
+		if (mBaseMaterial)
+			mBaseMaterial->RemoveMaterialListener(this);
+
+		mBaseMaterial = pOther.mBaseMaterial;
+		mFloatOverrides = pOther.mFloatOverrides;
+		mIntOverrides = pOther.mIntOverrides;
+		mVector2DOverrides = pOther.mVector2DOverrides;
+		mVector3DOverrides = pOther.mVector3DOverrides;
+		mVector4DOverrides = pOther.mVector4DOverrides;
+		mMatrix4DOverrides = pOther.mMatrix4DOverrides;
+		mTextureOverrides = pOther.mTextureOverrides;
+
+		if (mBaseMaterial)
+			mBaseMaterial->AddMaterialListener(this);
+
+		return *this;
+	}
+
+	void MaterialInstance::SetMaterial(IMaterial* pNewMaterial)
 	{
 		if (mBaseMaterial)
 		{
 			mBaseMaterial->RemoveMaterialListener(this);
 		}
-		mBaseMaterial = newMaterial;
+		mBaseMaterial = pNewMaterial;
 		mBaseMaterial->AddMaterialListener(this);
 		ClearOverrides();
 
@@ -57,16 +103,18 @@ namespace Zephyrus::Material
 		for (auto& [name, texture] : mBaseMaterial->GetTextureProperties())
 			mTextureOverrides[name] = texture;
 	}
-	void MaterialInstance::ClearOverride(const std::string& name)
+
+	void MaterialInstance::ClearOverride(const std::string& pUniformName)
 	{
-		mFloatOverrides.erase(name);
-		mIntOverrides.erase(name);
-		mVector2DOverrides.erase(name);
-		mVector3DOverrides.erase(name);
-		mVector4DOverrides.erase(name);
-		mMatrix4DOverrides.erase(name);
-		mTextureOverrides.erase(name);
+		mFloatOverrides.erase(pUniformName);
+		mIntOverrides.erase(pUniformName);
+		mVector2DOverrides.erase(pUniformName);
+		mVector3DOverrides.erase(pUniformName);
+		mVector4DOverrides.erase(pUniformName);
+		mMatrix4DOverrides.erase(pUniformName);
+		mTextureOverrides.erase(pUniformName);
 	}
+
 	void MaterialInstance::ClearOverrides()
 	{
 		mFloatOverrides.clear();
@@ -77,64 +125,72 @@ namespace Zephyrus::Material
 		mMatrix4DOverrides.clear();
 		mTextureOverrides.clear();
 	}
-	void MaterialInstance::SetFloat(const std::string& name, float value)
+
+	void MaterialInstance::SetTexture(const std::string& pUniformName, Assets::ITextureBase* pTexture)
 	{
-		mFloatOverrides[name] = value;
+		mTextureOverrides[pUniformName] = pTexture;
 	}
-	void MaterialInstance::SetInt(const std::string& name, int value)
+
+	void MaterialInstance::SetFloat(const std::string& pUniformName, float pValue)
 	{
-		mIntOverrides[name] = value;
+		mFloatOverrides[pUniformName] = pValue;
 	}
-	void MaterialInstance::SetVector2D(const std::string& name, const Vector2D& value)
+
+	void MaterialInstance::SetInt(const std::string& pUniformName, int pValue)
 	{
-		mVector2DOverrides[name] = value;
+		mIntOverrides[pUniformName] = pValue;
 	}
-	void MaterialInstance::SetVector3D(const std::string& name, const Vector3D& value)
+
+	void MaterialInstance::SetVector2D(const std::string& pUniformName, const Vector2D& pValue)
 	{
-		mVector3DOverrides[name] = value;
+		mVector2DOverrides[pUniformName] = pValue;
 	}
-	void MaterialInstance::SetVector4D(const std::string& name, const Vector4D& value)
+
+	void MaterialInstance::SetVector3D(const std::string& pUniformName, const Vector3D& pValue)
 	{
-		mVector4DOverrides[name] = value;
+		mVector3DOverrides[pUniformName] = pValue;
 	}
-	void MaterialInstance::SetMatrix4DRow(const std::string& name, const Matrix4DRow& value)
+
+	void MaterialInstance::SetVector4D(const std::string& pUniformName, const Vector4D& pValue)
 	{
-		mMatrix4DOverrides[name] = value;
+		mVector4DOverrides[pUniformName] = pValue;
 	}
-	void MaterialInstance::SetTexture(const std::string& name, Assets::ITextureBase* texture)
+
+	void MaterialInstance::SetMatrix4DRow(const std::string& pUniformName, const Matrix4DRow& pValue)
 	{
-		mTextureOverrides[name] = texture;
+		mMatrix4DOverrides[pUniformName] = pValue;
 	}
-	void MaterialInstance::Use(const Matrix4DRow* world, const Matrix4DRow* viewproj)
+
+	void MaterialInstance::Use(const Matrix4DRow* pTransform, const Matrix4DRow* pViewProj)
 	{
 		if (!mBaseMaterial) return;
-		mBaseMaterial->Use(world, viewproj);
+		mBaseMaterial->Use(pTransform, pViewProj);
 
 		auto shaderProgram = mBaseMaterial->GetShaderProgram();
 
 		for (auto& [name, value] : mFloatOverrides)
 		{
-			shaderProgram->setFloat(name.c_str(), value);
+			shaderProgram->SetFloat(name.c_str(), value);
 		}
 		for (auto& [name, value] : mIntOverrides)
 		{
-			shaderProgram->setInteger(name.c_str(), value);
+			shaderProgram->SetInteger(name.c_str(), value);
 		}
 		for (auto& [name, value] : mVector2DOverrides)
 		{
-			shaderProgram->setVector2f(name.c_str(), value);
+			shaderProgram->SetVector2f(name.c_str(), value);
 		}
 		for (auto& [name, value] : mVector3DOverrides)
 		{
-			shaderProgram->setVector3f(name.c_str(), value);
+			shaderProgram->SetVector3f(name.c_str(), value);
 		}
 		for (auto& [name, value] : mVector4DOverrides)
 		{
-			shaderProgram->setVector4f(name.c_str(), value);
+			shaderProgram->SetVector4f(name.c_str(), value);
 		}
 		for (auto& [name, value] : mMatrix4DOverrides)
 		{
-			shaderProgram->setMatrix4Row(name.c_str(), value);
+			shaderProgram->SetMatrix4Row(name.c_str(), value);
 		}
 
 		int slot = 0;
@@ -144,140 +200,142 @@ namespace Zephyrus::Material
 			++slot;
 		}
 	}
-	void MaterialInstance::Serialize(Serialization::ISerializer& writer) const
-	{
-		writer.BeginObject("materialInstance");
 
-		writer.WriteString("baseMaterial", mBaseMaterial ? mBaseMaterial->GetMaterialFileId() : "");
+	void MaterialInstance::Serialize(Serialization::ISerializer& pWriter) const
+	{
+		pWriter.BeginObject("materialInstance");
+
+		pWriter.WriteString("baseMaterial", mBaseMaterial ? mBaseMaterial->GetMaterialFileId() : "");
 
 		if (!mTextureOverrides.empty())
 		{
-			writer.BeginArray("textures");
+			pWriter.BeginArray("textures");
 
 			for (auto& [name, tex] : mTextureOverrides)
 			{
-				writer.BeginObject();
+				pWriter.BeginObject();
 
-				writer.WriteString("name", name);
+				pWriter.WriteString("name", name);
 
 				if (auto tex2D = dynamic_cast<Assets::ITexture2D*>(tex))
 				{
-					writer.WriteString("type", "Texture2D");
-					writer.WriteString("path", tex2D->GetTextureFileId());
+					pWriter.WriteString("type", "Texture2D");
+					pWriter.WriteString("path", tex2D->GetTextureFileId());
 				}
 				else if (auto cubemap = dynamic_cast<Assets::ICubeMapTexture*>(tex))
 				{
-					writer.WriteString("type", "Cubemap");
-					writer.BeginArray("paths");
+					pWriter.WriteString("type", "Cubemap");
+					pWriter.BeginArray("paths");
 					for (auto& facePath : cubemap->GetFaceFileIds())
-						writer.PushString(facePath);
-					writer.EndArray();
+						pWriter.PushString(facePath);
+					pWriter.EndArray();
 				}
 				else
 				{
-					writer.WriteString("type", "Unknown");
+					pWriter.WriteString("type", "Unknown");
 				}
 
-				writer.EndObject();
+				pWriter.EndObject();
 			}
 
-			writer.EndArray();
+			pWriter.EndArray();
 		}
 
 		// --- Float properties ---
 		if (!mFloatOverrides.empty())
 		{
-			writer.BeginArray("floatProperties");
+			pWriter.BeginArray("floatProperties");
 			for (auto& [name, value] : mFloatOverrides)
 			{
-				writer.BeginObject();
-				writer.WriteString("name", name);
-				writer.WriteFloat("value", value);
-				writer.EndObject();
+				pWriter.BeginObject();
+				pWriter.WriteString("name", name);
+				pWriter.WriteFloat("value", value);
+				pWriter.EndObject();
 			}
-			writer.EndArray();
+			pWriter.EndArray();
 		}
 
 		// --- Int properties ---
 		if (!mIntOverrides.empty())
 		{
-			writer.BeginArray("intProperties");
+			pWriter.BeginArray("intProperties");
 			for (auto& [name, value] : mIntOverrides)
 			{
-				writer.BeginObject();
-				writer.WriteString("name", name);
-				writer.WriteInt("value", value);
-				writer.EndObject();
+				pWriter.BeginObject();
+				pWriter.WriteString("name", name);
+				pWriter.WriteInt("value", value);
+				pWriter.EndObject();
 			}
-			writer.EndArray();
+			pWriter.EndArray();
 		}
 
 		// --- Vec2 properties ---
 		if (!mVector2DOverrides.empty())
 		{
-			writer.BeginArray("vec2Properties");
+			pWriter.BeginArray("vec2Properties");
 			for (auto& [name, value] : mVector2DOverrides)
 			{
-				writer.BeginObject();
-				writer.WriteString("name", name);
-				writer.WriteVector2D("value", value);
-				writer.EndObject();
+				pWriter.BeginObject();
+				pWriter.WriteString("name", name);
+				pWriter.WriteVector2D("value", value);
+				pWriter.EndObject();
 			}
-			writer.EndArray();
+			pWriter.EndArray();
 		}
 
 		// --- Vec3 properties ---
 		if (!mVector3DOverrides.empty())
 		{
-			writer.BeginArray("vec3Properties");
+			pWriter.BeginArray("vec3Properties");
 			for (auto& [name, value] : mVector3DOverrides)
 			{
-				writer.BeginObject();
-				writer.WriteString("name", name);
-				writer.WriteVector3D("value", value);
-				writer.EndObject();
+				pWriter.BeginObject();
+				pWriter.WriteString("name", name);
+				pWriter.WriteVector3D("value", value);
+				pWriter.EndObject();
 			}
-			writer.EndArray();
+			pWriter.EndArray();
 		}
 
 		// --- Vec4 properties ---
 		if (!mVector4DOverrides.empty())
 		{
-			writer.BeginArray("vec4Properties");
+			pWriter.BeginArray("vec4Properties");
 			for (auto& [name, value] : mVector4DOverrides)
 			{
-				writer.BeginObject();
-				writer.WriteString("name", name);
-				writer.WriteVector4D("value", value);
-				writer.EndObject();
+				pWriter.BeginObject();
+				pWriter.WriteString("name", name);
+				pWriter.WriteVector4D("value", value);
+				pWriter.EndObject();
 			}
-			writer.EndArray();
+			pWriter.EndArray();
 		}
 
 		// --- Mat4 properties ---
 		if (!mMatrix4DOverrides.empty())
 		{
-			writer.BeginArray("mat4Properties");
+			pWriter.BeginArray("mat4Properties");
 			for (auto& [name, value] : mMatrix4DOverrides)
 			{
-				writer.BeginObject();
-				writer.WriteString("name", name);
-				writer.WriteMatrice4DRow("value", value);
-				writer.EndObject();
+				pWriter.BeginObject();
+				pWriter.WriteString("name", name);
+				pWriter.WriteMatrice4DRow("value", value);
+				pWriter.EndObject();
 			}
-			writer.EndArray();
+			pWriter.EndArray();
 		}
-		writer.EndObject();
+		pWriter.EndObject();
 	}
-	void MaterialInstance::Deserialize(Serialization::IDeserializer& reader)
+
+	void MaterialInstance::Deserialize(Serialization::IDeserializer& pReader)
 	{
 		// --- Textures ---
-		if (reader.BeginObjectArray("textures"))
+		if (pReader.BeginObjectArray("textures"))
 		{
-			while (reader.NextObjectElement())
+			while (pReader.NextObjectElement())
 			{
-				auto nameOpt = reader.ReadString("name");
-				auto typeOpt = reader.ReadString("type");
+				auto nameOpt = pReader.ReadString("name");
+				auto typeOpt = pReader.ReadString("type");
 				if (!nameOpt.has_value() || !typeOpt.has_value())
 					continue;
 
@@ -286,7 +344,7 @@ namespace Zephyrus::Material
 
 				if (type == "Texture2D")
 				{
-					auto pathOpt = reader.ReadString("path");
+					auto pathOpt = pReader.ReadString("path");
 					if (pathOpt.has_value())
 					{
 						if (auto tex = Assets::AssetsManager::GetInstance().LoadTexture(*pathOpt))
@@ -297,7 +355,7 @@ namespace Zephyrus::Material
 				}
 				else if (type == "Cubemap")
 				{
-					auto facesOpt = reader.ReadArrayString("paths");
+					auto facesOpt = pReader.ReadArrayString("paths");
 					if (facesOpt.has_value() && facesOpt->size() == 6)
 					{
 						std::string cubeKey;
@@ -315,85 +373,85 @@ namespace Zephyrus::Material
 				}
 			}
 
-			reader.EndObjectArray();
+			pReader.EndObjectArray();
 		}
 
 		// --- Float properties ---
-		if (reader.BeginObjectArray("floatProperties"))
+		if (pReader.BeginObjectArray("floatProperties"))
 		{
-			while (reader.NextObjectElement())
+			while (pReader.NextObjectElement())
 			{
-				auto nameOpt = reader.ReadString("name");
-				auto valueOpt = reader.ReadFloat("value");
+				auto nameOpt = pReader.ReadString("name");
+				auto valueOpt = pReader.ReadFloat("value");
 				if (nameOpt && valueOpt)
 					mFloatOverrides[nameOpt.value()] = valueOpt.value();
 			}
-			reader.EndObjectArray();
+			pReader.EndObjectArray();
 		}
 
 		// --- Int properties ---
-		if (reader.BeginObjectArray("intProperties"))
+		if (pReader.BeginObjectArray("intProperties"))
 		{
-			while (reader.NextObjectElement())
+			while (pReader.NextObjectElement())
 			{
-				auto nameOpt = reader.ReadString("name");
-				auto valueOpt = reader.ReadInt("value");
+				auto nameOpt = pReader.ReadString("name");
+				auto valueOpt = pReader.ReadInt("value");
 				if (nameOpt && valueOpt)
 					mIntOverrides[nameOpt.value()] = valueOpt.value();
 			}
-			reader.EndObjectArray();
+			pReader.EndObjectArray();
 		}
 
 		// --- Vec2 properties ---
-		if (reader.BeginObjectArray("vec2Properties"))
+		if (pReader.BeginObjectArray("vec2Properties"))
 		{
-			while (reader.NextObjectElement())
+			while (pReader.NextObjectElement())
 			{
-				auto nameOpt = reader.ReadString("name");
-				auto valueOpt = reader.ReadVector2D("value");
+				auto nameOpt = pReader.ReadString("name");
+				auto valueOpt = pReader.ReadVector2D("value");
 				if (nameOpt && valueOpt)
 					mVector2DOverrides[nameOpt.value()] = valueOpt.value();
 			}
-			reader.EndObjectArray();
+			pReader.EndObjectArray();
 		}
 
 		// --- Vec3 properties ---
-		if (reader.BeginObjectArray("vec3Properties"))
+		if (pReader.BeginObjectArray("vec3Properties"))
 		{
-			while (reader.NextObjectElement())
+			while (pReader.NextObjectElement())
 			{
-				auto nameOpt = reader.ReadString("name");
-				auto valueOpt = reader.ReadVector3D("value");
+				auto nameOpt = pReader.ReadString("name");
+				auto valueOpt = pReader.ReadVector3D("value");
 				if (nameOpt && valueOpt)
 					mVector3DOverrides[nameOpt.value()] = valueOpt.value();
 			}
-			reader.EndObjectArray();
+			pReader.EndObjectArray();
 		}
 
 		// --- Vec4 properties ---
-		if (reader.BeginObjectArray("vec4Properties"))
+		if (pReader.BeginObjectArray("vec4Properties"))
 		{
-			while (reader.NextObjectElement())
+			while (pReader.NextObjectElement())
 			{
-				auto nameOpt = reader.ReadString("name");
-				auto valueOpt = reader.ReadVector4D("value");
+				auto nameOpt = pReader.ReadString("name");
+				auto valueOpt = pReader.ReadVector4D("value");
 				if (nameOpt && valueOpt)
 					mVector4DOverrides[nameOpt.value()] = valueOpt.value();
 			}
-			reader.EndObjectArray();
+			pReader.EndObjectArray();
 		}
 
 		// --- Mat4 properties ---
-		if (reader.BeginObjectArray("mat4Properties"))
+		if (pReader.BeginObjectArray("mat4Properties"))
 		{
-			while (reader.NextObjectElement())
+			while (pReader.NextObjectElement())
 			{
-				auto nameOpt = reader.ReadString("name");
-				auto valueOpt = reader.ReadMatrix4DRow("value");
+				auto nameOpt = pReader.ReadString("name");
+				auto valueOpt = pReader.ReadMatrix4DRow("value");
 				if (nameOpt && valueOpt)
 					mMatrix4DOverrides[nameOpt.value()] = valueOpt.value();
 			}
-			reader.EndObjectArray();
+			pReader.EndObjectArray();
 		}
 	}
 

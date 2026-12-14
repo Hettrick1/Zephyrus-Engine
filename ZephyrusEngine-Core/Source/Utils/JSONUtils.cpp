@@ -36,6 +36,7 @@ namespace Serialization::Json {
         mCurrentValue = &mDocument;
         return true;
     }
+
     bool JsonReader::BeginObject(const char* pKey)
     {
         const rapidjson::Value* obj = (pKey) ? GetMember(mCurrentValue, pKey) : mCurrentValue;
@@ -43,9 +44,9 @@ namespace Serialization::Json {
 
         mContextStack.push(mCurrentValue);
         mCurrentValue = obj;
-        mObjectIterator = mCurrentValue->MemberBegin();
         return true;
     }
+
     void JsonReader::EndObject()
     {
         if (!mContextStack.empty())
@@ -54,10 +55,7 @@ namespace Serialization::Json {
             mContextStack.pop();
         }
     }
-    std::string JsonReader::GetCurrentKey()
-    {
-        return mCurrentKey;
-    }
+
     std::optional<std::string> JsonReader::ReadString(const char* pKey)
     {
         const auto* v = pKey ? GetMember(mCurrentValue, pKey) : mCurrentValue;
@@ -67,15 +65,17 @@ namespace Serialization::Json {
         }
         return v->GetString();
     }
+
     std::optional<float> JsonReader::ReadFloat(const char* pKey)
     {
         const auto* v = pKey ? GetMember(mCurrentValue, pKey) : mCurrentValue;
-        if (!v || !v->IsFloat())
+        if (!v || !v->IsNumber())
         {
             return std::nullopt;
         }
         return v->GetFloat();
     }
+
     std::optional<int> JsonReader::ReadInt(const char* pKey)
     {
         const auto* v = pKey ? GetMember(mCurrentValue, pKey) : mCurrentValue;
@@ -85,6 +85,7 @@ namespace Serialization::Json {
         }
         return v->GetInt();
     }
+
     std::optional<bool> JsonReader::ReadBool(const char* pKey)
     {
         const auto* v = pKey ? GetMember(mCurrentValue, pKey) : mCurrentValue;
@@ -94,6 +95,7 @@ namespace Serialization::Json {
         }
         return v->GetBool();
     }
+
     std::optional<Vector4D> JsonReader::ReadVector4D(const char* pKey)
     {
         const auto* v = pKey ? GetMember(mCurrentValue, pKey) : mCurrentValue;
@@ -103,6 +105,7 @@ namespace Serialization::Json {
         }
         return Vector4D((*v)[0].GetFloat(), (*v)[1].GetFloat(), (*v)[2].GetFloat(), (*v)[3].GetFloat());
     }
+
     std::optional<Vector3D> JsonReader::ReadVector3D(const char* pKey)
     {
         const auto* v = pKey ? GetMember(mCurrentValue, pKey) : mCurrentValue;
@@ -112,6 +115,7 @@ namespace Serialization::Json {
         }
         return Vector3D((*v)[0].GetFloat(), (*v)[1].GetFloat(), (*v)[2].GetFloat());
     }
+
     std::optional<Vector2D> JsonReader::ReadVector2D(const char* pKey)
     {
         const auto* v = pKey ? GetMember(mCurrentValue, pKey) : mCurrentValue;
@@ -124,25 +128,52 @@ namespace Serialization::Json {
 
     std::optional<Matrix4DRow> JsonReader::ReadMatrix4DRow(const char* pKey)
     {
-        return std::nullopt;
+        const auto* arr = pKey ? GetMember(mCurrentValue, pKey) : mCurrentValue;
+        if (!arr || !arr->IsArray() || arr->Size() != 4)
+        {
+            return std::nullopt;
+        }
+        float result[4][4];
+        for (rapidjson::SizeType i = 0; i < 4; ++i)
+        {
+            const auto& row = (*arr)[i];
+            if (!row.IsArray() || row.Size() != 4)
+            {
+                return std::nullopt;
+            }
+
+            for (rapidjson::SizeType j = 0; j < 4; ++j)
+            {
+                if (!row[j].IsNumber())
+                {
+                    return std::nullopt;
+                }
+                result[i][j] = row[j].GetFloat();
+            }
+        }
+        return Matrix4DRow(result);
     }
 
     std::optional<std::vector<std::string>> JsonReader::ReadArrayString(const char* pKey)
     {
         return ReadArray<std::string>(pKey);
     }
+
     std::optional<std::vector<float>> JsonReader::ReadArrayFloat(const char* pKey)
     {
         return ReadArray<float>(pKey);
     }
+
     std::optional<std::vector<int>> JsonReader::ReadArrayInt(const char* pKey)
     {
         return ReadArray<int>(pKey);
     }
+
     std::optional<std::vector<bool>> JsonReader::ReadArrayBool(const char* pKey)
     {
         return ReadArray<bool>(pKey);
     }
+
     std::optional<std::vector<Vector4D>> JsonReader::ReadArrayVector4D(const char* pKey)
     {
         const auto* arr = pKey ? GetMember(mCurrentValue, pKey) : mCurrentValue;
@@ -161,6 +192,7 @@ namespace Serialization::Json {
         }
         return result;
     }
+
     std::optional<std::vector<Vector3D>> JsonReader::ReadArrayVector3D(const char* pKey)
     {
         const auto* arr = pKey ? GetMember(mCurrentValue, pKey) : mCurrentValue;
@@ -179,6 +211,7 @@ namespace Serialization::Json {
         }
         return result;
     }
+
     std::optional<std::vector<Vector2D>> JsonReader::ReadArrayVector2D(const char* pKey)
     {
         const auto* arr = pKey ? GetMember(mCurrentValue, pKey) : mCurrentValue;
@@ -197,6 +230,7 @@ namespace Serialization::Json {
         }
         return result;
     }
+
     bool JsonReader::BeginObjectArray(const char* pKey)
     {
         mSavedCurrentValue = mCurrentValue;
@@ -210,6 +244,7 @@ namespace Serialization::Json {
         mArrayStack.push({ arr, arr->Begin(), arr->End() });
         return true;
     }
+
     bool JsonReader::NextObjectElement()
     {
         if (mArrayStack.empty())
@@ -219,17 +254,12 @@ namespace Serialization::Json {
         if (ctx.it == ctx.end)
             return false;
 
-        // if (!ctx.it->IsObject())
-        // {
-        //     ++ctx.it;
-        //     return false;
-        // }
-
         mContextStack.push(mCurrentValue);
         ++stackCount;
         mCurrentValue = ctx.it++;
         return true;
     }
+
     void JsonReader::EndObjectArray()
     {
         if (mArrayStack.empty())
@@ -249,12 +279,15 @@ namespace Serialization::Json {
     }
 
 
+
+
     JsonWriter::JsonWriter()
     {
         mDocument.SetObject();
         mAllocator = &mDocument.GetAllocator();
         mCurrentValue = &mDocument;
     }
+
     void JsonWriter::BeginObject(const char* pKey)
     {
         rapidjson::Value obj(rapidjson::kObjectType);
@@ -272,11 +305,13 @@ namespace Serialization::Json {
             mCurrentValue = &(*mCurrentValue)[mCurrentValue->Size() - 1];
         }
     }
+
     void JsonWriter::EndObject()
     {
         mCurrentValue = mParentStack.top();
         mParentStack.pop();
     }
+
     void JsonWriter::BeginArray(const char* pKey)
     {
         rapidjson::Value arr(rapidjson::kArrayType);
@@ -285,27 +320,33 @@ namespace Serialization::Json {
         mParentStack.push(mCurrentValue);
         mCurrentValue = &(*mCurrentValue)[pKey];
     }
+
     void JsonWriter::EndArray()
     {
         mCurrentValue = mParentStack.top();
         mParentStack.pop();
     }
+
     void JsonWriter::WriteString(const char* pKey, const std::string& pValue)
     {
         mCurrentValue->AddMember(rapidjson::Value(pKey, *mAllocator).Move(), rapidjson::Value(pValue.c_str(), *mAllocator).Move(), *mAllocator);
     }
+
     void JsonWriter::WriteFloat(const char* pKey, float pValue)
     {
         mCurrentValue->AddMember(rapidjson::Value(pKey, *mAllocator).Move(), rapidjson::Value(pValue).Move(), *mAllocator);
     }
+
     void JsonWriter::WriteInt(const char* pKey, int pValue)
     {
         mCurrentValue->AddMember(rapidjson::Value(pKey, *mAllocator).Move(), rapidjson::Value(pValue).Move(), *mAllocator);
     }
+
     void JsonWriter::WriteBool(const char* pKey, bool pValue)
     {
         mCurrentValue->AddMember(rapidjson::Value(pKey, *mAllocator).Move(), rapidjson::Value(pValue).Move(), *mAllocator);
     }
+
     void JsonWriter::WriteVector4D(const char* pKey, const Vector4D& pVec)
     {
         rapidjson::Value arr(rapidjson::kArrayType);
@@ -315,6 +356,7 @@ namespace Serialization::Json {
         arr.PushBack(pVec.w, *mAllocator);
         mCurrentValue->AddMember(rapidjson::Value(pKey, *mAllocator).Move(), arr, *mAllocator);
     }
+
     void JsonWriter::WriteVector3D(const char* pKey, const Vector3D& pVec)
     {
         rapidjson::Value arr(rapidjson::kArrayType);
@@ -323,6 +365,7 @@ namespace Serialization::Json {
         arr.PushBack(pVec.z, *mAllocator);
         mCurrentValue->AddMember(rapidjson::Value(pKey, *mAllocator).Move(), arr, *mAllocator);
     }
+
     void JsonWriter::WriteVector2D(const char* pKey, const Vector2D& pVec)
     {
         rapidjson::Value arr(rapidjson::kArrayType);
@@ -330,6 +373,7 @@ namespace Serialization::Json {
         arr.PushBack(pVec.y, *mAllocator);
         mCurrentValue->AddMember(rapidjson::Value(pKey, *mAllocator).Move(), arr, *mAllocator);
     }
+
     void JsonWriter::WriteMatrice4DRow(const char* pKey, const Matrix4DRow& pMat)
     {
         rapidjson::Value arr(rapidjson::kArrayType);
@@ -345,11 +389,13 @@ namespace Serialization::Json {
 
         mCurrentValue->AddMember(rapidjson::Value(pKey, *mAllocator).Move(), arr, *mAllocator);
     }
+
     void JsonWriter::PushString(const std::string& pValue)
     {
         if (mCurrentValue->IsArray())
             mCurrentValue->PushBack(rapidjson::Value(pValue.c_str(), *mAllocator).Move(), *mAllocator);
     }
+
     void JsonWriter::PushFloat(float pValue)
     {
         if (mCurrentValue->IsArray())
@@ -357,6 +403,7 @@ namespace Serialization::Json {
             mCurrentValue->PushBack(rapidjson::Value(pValue).Move(), *mAllocator);
         }
     }
+
     void JsonWriter::PushInt(int pValue)
     {
         if (mCurrentValue->IsArray())
@@ -364,6 +411,7 @@ namespace Serialization::Json {
             mCurrentValue->PushBack(rapidjson::Value(pValue).Move(), *mAllocator);
         }
     }
+
     void JsonWriter::PushBool(bool pValue)
     {
         if (mCurrentValue->IsArray())
@@ -371,15 +419,15 @@ namespace Serialization::Json {
             mCurrentValue->PushBack(rapidjson::Value(pValue).Move(), *mAllocator);
         }
     }
+
     bool JsonWriter::SaveDocument(const std::string& pFilepath)
     {
         rapidjson::StringBuffer buffer;
 
-        // TODO replace prettyWriter by Writter it's jus for debugging purposes
-
+        // TODO: replace prettyWriter by Writter it's jus for debugging purposes
         rapidjson::PrettyWriter<rapidjson::StringBuffer> writer(buffer);
         writer.SetFormatOptions(rapidjson::kFormatSingleLineArray);
-        writer.SetMaxDecimalPlaces(3);
+        writer.SetMaxDecimalPlaces(8);
         mDocument.Accept(writer);
 
         std::ofstream file(pFilepath);

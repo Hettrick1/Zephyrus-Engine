@@ -2,15 +2,17 @@
 #include "RenderTargetOpenGL.h"
 #include "Log.h"
 
-namespace Zephyrus::Render {
+namespace Zephyrus::Render 
+{
     RenderTargetOpenGL::RenderTargetOpenGL(int pWidth, int pHeight)
         : mWidth(pWidth), mHeight(pHeight)
     {
-        RenderTargetOpenGL::Init();
+        RenderTargetOpenGL::initRenderTarget();
     }
+
     RenderTargetOpenGL::~RenderTargetOpenGL()
     {
-        RenderTargetOpenGL::Destroy();
+        RenderTargetOpenGL::destroyRenderTarget();
     }
 
     void RenderTargetOpenGL::Bind()
@@ -32,11 +34,11 @@ namespace Zephyrus::Render {
         }
         mWidth = pWidth;
         mHeight = pHeight;
-        Destroy();
-        Init();
+        destroyRenderTarget();
+        initRenderTarget();
     }
 
-    void RenderTargetOpenGL::Init()
+    void RenderTargetOpenGL::initRenderTarget()
     {
         glGenFramebuffers(1, &mFbo);
         glBindFramebuffer(GL_FRAMEBUFFER, mFbo);
@@ -62,7 +64,7 @@ namespace Zephyrus::Render {
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
     }
 
-    void RenderTargetOpenGL::Destroy()
+    void RenderTargetOpenGL::destroyRenderTarget()
     {
         if (mDepthTexture) { glDeleteTextures(1, &mDepthTexture); mDepthTexture = 0; }
         if (mColorTexture) { glDeleteTextures(1, &mColorTexture); mColorTexture = 0; }

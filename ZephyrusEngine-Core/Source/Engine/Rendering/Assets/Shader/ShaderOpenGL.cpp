@@ -25,7 +25,7 @@ namespace Zephyrus::Render {
 			ZP_CORE_ERROR("Error - Failed to open" + pFileName);
 
 		}
-		mShaderId = id;
+		mShaderFileId = id;
 		
 		std::string fileText = "";
 		std::string line = "";

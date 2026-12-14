@@ -3,10 +3,8 @@
 
 namespace Zephyrus::Inputs
 {
-    // ---- Constructor ---- //
-
-    InputManager::InputManager(GLFWwindow* window)
-        : mWindow(window)
+    InputManager::InputManager(GLFWwindow* pWindow)
+        : mWindow(pWindow)
     {
     }
 
@@ -15,34 +13,29 @@ namespace Zephyrus::Inputs
        mActions.clear();
    }
     
-    // ---- Create actions ---- //
-
-    InputActionBool& InputManager::CreateBool(const std::string& name)
+    InputActionBool& InputManager::CreateBool(const std::string& pName)
     {
-        mActions[name] = std::make_unique<InputActionBool>(name);
-        return *static_cast<InputActionBool*>(mActions[name].get());
+        mActions[pName] = std::make_unique<InputActionBool>(pName);
+        return *static_cast<InputActionBool*>(mActions[pName].get());
     }
 
-    InputActionAxis1D& InputManager::CreateAxis1D(const std::string& name)
+    InputActionAxis1D& InputManager::CreateAxis1D(const std::string& pName)
     {
-        mActions[name] = std::make_unique<InputActionAxis1D>(name);
-        return *static_cast<InputActionAxis1D*>(mActions[name].get());
+        mActions[pName] = std::make_unique<InputActionAxis1D>(pName);
+        return *static_cast<InputActionAxis1D*>(mActions[pName].get());
     }
 
-    InputActionAxis2D& InputManager::CreateAxis2D(const std::string& name)
+    InputActionAxis2D& InputManager::CreateAxis2D(const std::string& pName)
     {
-        mActions[name] = std::make_unique<InputActionAxis2D>(name);
-        return *static_cast<InputActionAxis2D*>(mActions[name].get());
+        mActions[pName] = std::make_unique<InputActionAxis2D>(pName);
+        return *static_cast<InputActionAxis2D*>(mActions[pName].get());
     }
 
-    InputAction* InputManager::GetAction(const std::string& name)
+    InputAction* InputManager::GetAction(const std::string& pName)
     {
-        auto it = mActions.find(name);
+        auto it = mActions.find(pName);
         return (it != mActions.end()) ? it->second.get() : nullptr;
     }
-
-
-    // ---- Frame update ---- //
 
     void InputManager::NewFrame()
     {
@@ -91,12 +84,12 @@ namespace Zephyrus::Inputs
 
                     if (anyPressed)
                     {
-                        if (!b->IsDown) { b->IsDown = true; b->TriggerStarted(); }
+                        if (!b->mIsDown) { b->mIsDown = true; b->TriggerStarted(); }
                         b->TriggerTriggered();
                     }
                     else
                     {
-                        if (b->IsDown) { b->IsDown = false; b->TriggerReleased(); }
+                        if (b->mIsDown) { b->mIsDown = false; b->TriggerReleased(); }
                     }
                 }
                 break;
@@ -122,12 +115,12 @@ namespace Zephyrus::Inputs
 
                     if (total != 0.0f)
                     {
-                        if (!a->IsDown) { a->IsDown = true; a->TriggerStarted(); }
+                        if (!a->mIsDown) { a->mIsDown = true; a->TriggerStarted(); }
                         a->TriggerTriggered(total);
                     }
                     else
                     {
-                        if (a->IsDown) { a->IsDown = false; a->TriggerReleased(); }
+                        if (a->mIsDown) { a->mIsDown = false; a->TriggerReleased(); }
                     }
                 }
                 break;
@@ -136,7 +129,7 @@ namespace Zephyrus::Inputs
                 {
                     auto* a = static_cast<InputActionAxis2D*>(act);
                     Vector2D total { 0.0f, 0.0f };
-                    if (a->IsMouseAxis)
+                    if (a->mIsMouseAxis)
                     {
                         OnMouseMove();
                     }
@@ -159,12 +152,12 @@ namespace Zephyrus::Inputs
 
                     if (total.x != 0.0f || total.y != 0.0f)
                     {
-                        if (!a->IsDown) { a->IsDown = true; a->TriggerStarted(); }
+                        if (!a->mIsDown) { a->mIsDown = true; a->TriggerStarted(); }
                         a->TriggerTriggered(total);
                     }
                     else
                     {
-                        if (a->IsDown) { a->IsDown = false; a->TriggerReleased(); }
+                        if (a->mIsDown) { a->mIsDown = false; a->TriggerReleased(); }
                     }
                 }
                 break;
@@ -174,11 +167,8 @@ namespace Zephyrus::Inputs
 
     void InputManager::UpdateGamepad()
     {
-        // Optional: implement later
+        // TODO: Implement
     }
-
-
-    // ---- Callbacks ---- //
 
     void InputManager::OnMouseMove()
     {
@@ -191,7 +181,7 @@ namespace Zephyrus::Inputs
         // Update mouse pos
         mMousePos += delta;
 
-        if (isMouseRelative)
+        if (mIsMouseRelative)
         {
             int w, h;
             glfwGetWindowSize(mWindow, &w, &h);
@@ -204,7 +194,7 @@ namespace Zephyrus::Inputs
        // Send delta to all mouse axes
        for (auto& [name, act] : mActions)
        {
-           if (act->GetType() == ActionType::Axis2D && act->IsMouseAxis)
+           if (act->GetType() == ActionType::Axis2D && act->mIsMouseAxis)
            {
                auto* axis = static_cast<InputActionAxis2D*>(act.get());
             
@@ -225,9 +215,9 @@ namespace Zephyrus::Inputs
        }
     }
 
-    void InputManager::OnScroll(double xoffset, double yoffset)
+    void InputManager::OnScroll(double pXOffset, double pYOffset)
     {
-        // You can emit a scroll action if needed
+        // TODO: Emit a scroll action if needed
     }
 
     void InputManager::SetPriority()

@@ -3,8 +3,8 @@
 #include "Interface/IFont.h"
 #include "glew.h"
 
-namespace Zephyrus::Assets {
-
+namespace Zephyrus::Assets 
+{
     struct CharacterGL : CharacterInfo
     {
         unsigned int TextureID = 0;
@@ -15,15 +15,19 @@ namespace Zephyrus::Assets {
     private:
         std::map<char, CharacterGL> mCharacters;
         std::map<char, CharacterInfo> mCharactersInfos;
-        std::string mFontId = "None";
+        std::string mFontFileId = "None";
+
     public:
+        FontOpenGL() {}
         ~FontOpenGL() override;
 
-        bool Load(const std::string& fontPath, const std::string& id, unsigned int pixelHeight = 128) override;
+        FontOpenGL(const FontOpenGL&) = delete;
+        void operator=(FontOpenGL const&) = delete;
+
+        bool Load(const std::string& pFontPath, const std::string& pFileId, unsigned int pPixelHeight = 128) override;
         void Unload() override;
         const std::map<char, CharacterInfo>& GetCharacters() const override;
 
-        void BindCharacterTexture(char c, unsigned int slot = 0) const override;
+        void BindCharacterTexture(char pChar, unsigned int pTextureSlot = 0) const override;
     };
-
 }

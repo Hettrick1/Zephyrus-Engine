@@ -5,18 +5,21 @@
 
 namespace Zephyrus::ActorComponent
 {
+	/// Represents the private implementation of the navigation grid volume component.
 	struct NavGridVolumeComponent::Impl
 	{
-		NavGridVolumeComponent::Impl() = default;
+		Impl() = default;
 
-		Vector3D mGridSize{ 20.0f, 20.0f, 50.0f };
+		Vector3D mGridHalfSize{ 20.0f, 20.0f, 50.0f };
+		/// The number of grid points on each axis.
 		Vector2D mNumberOfPoint = { 20.0f, 20.0f };
-		float mAgentWidth = 0.8f;
-		float mAgentHeight = 1.5f;
-		bool mShowNodeConnections = false;
-		bool mShowNodePos = true;
-		bool mShowAgentCollision = false;
-		Debug::PersistantDebugBox mDebugBoxBackup = Debug::PersistantDebugBox(Matrix4DRow::Identity, Vector3D(0.0, 0.0, 1.0));
+		float mAgentWidth{ 0.8f };
+		float mAgentHeight{ 1.5f };
+		bool mShowNodeConnections{ false };
+		bool mShowNodePos{ true };
+		bool mShowAgentCollision{ false };
+		/// The persistent debug box currently drawn, kept to remove it later.
+		Debug::PersistentDebugBox mDebugBoxBackup = Debug::PersistentDebugBox(Matrix4DRow::Identity, Vector3D(0.0, 0.0, 1.0));
 	};
 
 	NavGridVolumeComponent::NavGridVolumeComponent(Actor* pOwner)
@@ -36,7 +39,7 @@ namespace Zephyrus::ActorComponent
 		Component::Deserialize(pReader);
 		if (auto gridSize = pReader.ReadVector3D("gridSize"))
 		{
-			mImpl->mGridSize = *gridSize;
+			mImpl->mGridHalfSize = *gridSize;
 		}
 		if (auto nbOfPoints = pReader.ReadVector2D("nbOfPoints"))
 		{
@@ -64,10 +67,10 @@ namespace Zephyrus::ActorComponent
 		}
 
 		Matrix4DRow wt;
-		wt = Matrix4DRow::CreateScale(mImpl->mGridSize * 2.0f);
+		wt = Matrix4DRow::CreateScale(mImpl->mGridHalfSize * 2.0f);
 		wt *= Matrix4DRow::CreateTranslation(GetWorldPosition());
 
-		Debug::PersistantDebugBox box = Debug::PersistantDebugBox(wt, Vector3D(0.0, 0.0, 1.0));
+		Debug::PersistentDebugBox box = Debug::PersistentDebugBox(wt, Vector3D(0.0, 0.0, 1.0));
 
 		mOwner->GetSceneContext()->GetRenderer()->GetDebugRenderer()->AddPersistantDebugBox(box);
 		mImpl->mDebugBoxBackup = box;
@@ -76,7 +79,7 @@ namespace Zephyrus::ActorComponent
 	void NavGridVolumeComponent::Serialize(Serialization::ISerializer& pWriter)
 	{
 		Component::BeginSerialize(pWriter);
-		pWriter.WriteVector3D("gridSize", mImpl->mGridSize);
+		pWriter.WriteVector3D("gridSize", mImpl->mGridHalfSize);
 		pWriter.WriteVector2D("nbOfPoints", mImpl->mNumberOfPoint);
 		pWriter.WriteFloat("agentWidth", mImpl->mAgentWidth);
 		pWriter.WriteFloat("agentHeight", mImpl->mAgentHeight);
@@ -93,14 +96,15 @@ namespace Zephyrus::ActorComponent
 				mOwner->GetSceneContext()->GetNavGridManager()->ComputeGrid();
 			};
 
-		const bool condition = mImpl->mGridSize.x > 0 && mImpl->mGridSize.y > 0 && mImpl->mAgentWidth > 0 && mImpl->mAgentHeight > 0;
+		const bool condition = mImpl->mGridHalfSize.x > 0 && mImpl->mGridHalfSize.y > 0 && mImpl->mAgentWidth > 0 && mImpl->mAgentHeight > 0;
 		
+		// TODO : Move this debug box somewhere else
 		Matrix4DRow wt;
 
-		wt = Matrix4DRow::CreateScale(mImpl->mGridSize * 2.0f);
+		wt = Matrix4DRow::CreateScale(mImpl->mGridHalfSize * 2.0f);
 		wt *= Matrix4DRow::CreateTranslation(GetWorldPosition());
 
-		Debug::PersistantDebugBox box = Debug::PersistantDebugBox(wt, Vector3D(0.0, 0.0, 1.0));
+		Debug::PersistentDebugBox box = Debug::PersistentDebugBox(wt, Vector3D(0.0, 0.0, 1.0));
 
 		if (box != mImpl->mDebugBoxBackup)
 		{
@@ -111,7 +115,7 @@ namespace Zephyrus::ActorComponent
 
 		return
 		{
-			{ "Grid Size : ", &mImpl->mGridSize, PropertyType::Vec3},
+			{ "Grid Size : ", &mImpl->mGridHalfSize, PropertyType::Vec3},
 			{ "Points Quantity : ", &mImpl->mNumberOfPoint, PropertyType::Vec2},
 			{ "Agent Width : ", &mImpl->mAgentWidth, PropertyType::Float},
 			{ "Agent Height : ", &mImpl->mAgentHeight, PropertyType::Float},
@@ -127,7 +131,7 @@ namespace Zephyrus::ActorComponent
 		
 	}
 
-	Vector3D NavGridVolumeComponent::GetGridSize() const { return mImpl->mGridSize; }
+	Vector3D NavGridVolumeComponent::GetGridHalfSize() const { return mImpl->mGridHalfSize; }
 	Vector2D NavGridVolumeComponent::GetAgentSize() const { return Vector2D{ mImpl->mAgentWidth, mImpl->mAgentHeight }; }
 	float NavGridVolumeComponent::GetAgentWidth() const { return mImpl->mAgentWidth; }
 	float NavGridVolumeComponent::GetAgentHeight() const { return mImpl->mAgentHeight; }

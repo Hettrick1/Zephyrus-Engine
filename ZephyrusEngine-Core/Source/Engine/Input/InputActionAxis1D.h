@@ -1,63 +1,72 @@
 #pragma once
 #include "InputAction.h"
 
-namespace Zephyrus::Inputs {
-
-    class InputActionAxis1D : public InputAction {
+namespace Zephyrus::Inputs 
+{
+    /// Represents an input action with a one-dimensional value.
+    class InputActionAxis1D : public InputAction 
+    {
     public:
-        InputActionAxis1D(const std::string& name)
-            : InputAction(name, ActionType::Axis1D) {}
-        
-        std::unordered_map<int,float> keyValues;
-        std::unordered_map<int,float> mouseValues;
+        /// The value of each bound key.
+        std::unordered_map<int, float> mKeyValues;
+        /// The value of each bound mouse button.
+        std::unordered_map<int, float> mMouseValues;
+        float mValue = 0.f;
+        std::function<void(float)> mOnTriggered;
 
-        float value = 0.f;
-        bool IsDown = false;
-        
-        std::function<void()> OnStarted;
-        std::function<void(float)> OnTriggered;
-        std::function<void()> OnReleased;
+    public:
+        /// Constructs a 1D axis action.
+        InputActionAxis1D(const std::string& pName)
+            : InputAction(pName, ActionType::Axis1D) 
+        {}
 
-        void BindKeyValue(int key, float v)
+        /// Binds a key to a value.
+        void BindKeyValue(int pKey, float pValue)
         {
-            keyValues[key] = v;
+            mKeyValues[pKey] = pValue;
         }
 
-        void BindMouseValue(int key, float v)
+        /// Binds a mouse button to a value.
+        void BindMouseValue(int pKey, float pValue)
         {
-            mouseValues[key] = v;
+            mMouseValues[pKey] = pValue;
         }
 
-        bool IsBoundToKey(int key) const override
+        bool IsBoundToKey(int pKey) const override
         {
-            if (keyValues.contains(key))
-            {
-                return true;
-            }
-            return false;
-        }
-        
-        bool IsBoundToMouse(int button) const override
-        {
-            if (mouseValues.contains(button))
+            if (mKeyValues.contains(pKey))
             {
                 return true;
             }
             return false;
         }
 
-        void TriggerStarted() const { if (OnStarted)   OnStarted(); }
-        void TriggerTriggered(float delta)
+        bool IsBoundToMouse(int pButton) const override
         {
-            value = delta;
-            if (OnTriggered) OnTriggered(value);
+            if (mMouseValues.contains(pButton))
+            {
+                return true;
+            }
+            return false;
         }
-        void TriggerReleased() const { if (OnReleased)  OnReleased(); }
-        
-        void Reset() { value = 0; }
 
-        std::unordered_map<int,float> GetKeyValues() const { return keyValues; }
-        std::unordered_map<int,float> GetMouseValues() const { return mouseValues; }
+        /// Calls the started callback.
+        void TriggerStarted() const { if (mOnStarted) mOnStarted(); }
+        /// Updates the value and calls the triggered callback.
+        void TriggerTriggered(float pDelta)
+        {
+            mValue = pDelta;
+            if (mOnTriggered) mOnTriggered(mValue);
+        }
+        /// Calls the released callback.
+        void TriggerReleased() const { if (mOnReleased) mOnReleased(); }
+
+        /// Resets the value to zero.
+        void Reset() { mValue = 0; }
+
+        /// Returns a copy of the key values.
+        std::unordered_map<int, float> GetKeyValues() const { return mKeyValues; }
+        /// Returns a copy of the mouse button values.
+        std::unordered_map<int, float> GetMouseValues() const { return mMouseValues; }
     };
-
 }

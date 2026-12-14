@@ -1,10 +1,13 @@
 #include "Event.h"
 
-Event::Event(const std::string& pEventName)
-	: mEventName(pEventName)
+namespace Zephyrus
 {
-}
+	Event::Event(const std::string& pEventName)
+		: mEventName(pEventName)
+	{
+	}
 
-Event::~Event()
-{
+	Event::~Event()
+	{
+	}
 }

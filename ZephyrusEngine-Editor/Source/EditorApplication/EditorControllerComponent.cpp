@@ -19,17 +19,17 @@ namespace Zephyrus::ActorComponent {
 		if (mEditorInputManager)
 		{
 			auto& camera = mEditorInputManager->CreateAxis2D("Camera");
-			camera.IsMouseAxis = true;
-			camera.OnTriggered = [this](Vector2D delta){ Rotate(delta); };
+			camera.mIsMouseAxis = true;
+			camera.mOnTriggered = [this](Vector2D delta){ Rotate(delta); };
 
 			auto& click = mEditorInputManager->CreateBool("Click");
 			click.BindMouseButton(GLFW_MOUSE_BUTTON_2);
-			click.OnStarted = [this]()
+			click.mOnStarted = [this]()
 			{
 				mCanMove = true;
 				mEditorInputManager->SetCursorRelative(true);
 			};
-			click.OnReleased = [this]()
+			click.mOnReleased = [this]()
 			{
 				mCanMove = false;
 				mEditorInputManager->SetCursorRelative(false);
@@ -40,10 +40,10 @@ namespace Zephyrus::ActorComponent {
 			move.BindKeyValue(GLFW_KEY_S, Vector2D(-1.0f, 0.0f));
 			move.BindKeyValue(GLFW_KEY_A, Vector2D(0.0f, -1.0f));
 			move.BindKeyValue(GLFW_KEY_D, Vector2D(0.0f, 1.0f));
-			move.OnTriggered = [this](Vector2D delta){ Move(delta); };
+			move.mOnTriggered = [this](Vector2D delta){ Move(delta); };
 			
 			auto& upDown = mEditorInputManager->CreateAxis1D("UpDown");
-			upDown.OnTriggered = [this](float delta){ UpDown(delta); };
+			upDown.mOnTriggered = [this](float delta){ UpDown(delta); };
 			upDown.BindKeyValue(GLFW_KEY_SPACE, 1.0f);
 			upDown.BindKeyValue(GLFW_KEY_LEFT_SHIFT, -1.0f);
 		}
