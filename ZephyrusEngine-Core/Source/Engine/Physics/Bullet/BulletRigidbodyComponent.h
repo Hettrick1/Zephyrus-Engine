@@ -32,7 +32,7 @@ namespace Zephyrus::ActorComponent {
         /// The angular factor on each axis, where 0 locks the axis.
         Vector3D mLockAngles;
 
-        BodyType mType;
+        BodyType mType = BodyType::Dynamic;
     public:
         /// Constructs a rigid body component.
         BulletRigidbodyComponent(Actor* pOwner);
@@ -96,7 +96,7 @@ namespace Zephyrus::ActorComponent {
         /// Sets the linear factor on each axis, where 0 locks the axis.
         inline void LockAxes(const Vector3D& pLockAxes)
         {
-            if (mLockAxes != pLockAxes)
+            if (mRigidBody && mLockAxes != pLockAxes)
             {
                 mLockAxes = pLockAxes;
                 mRigidBody->setLinearFactor(Zephyrus::Physics::ToBtVec3(mLockAxes));
@@ -105,7 +105,7 @@ namespace Zephyrus::ActorComponent {
         /// Sets the angular factor on each axis, where 0 locks the axis.
         inline void LockAngle(const Vector3D& pLockAngle)
         {
-            if (mLockAngles != pLockAngle)
+            if (mRigidBody && mLockAngles != pLockAngle)
             {
                 mLockAngles = pLockAngle;
                 mRigidBody->setAngularFactor(Zephyrus::Physics::ToBtVec3(mLockAngles));
@@ -115,7 +115,7 @@ namespace Zephyrus::ActorComponent {
         /// Sets the friction.
         inline void SetFriction(float pFriction)
         {
-            if (mFriction != pFriction)
+            if (mRigidBody && mFriction != pFriction)
             {
                 mFriction = pFriction;
                 mRigidBody->setFriction(mFriction);
@@ -124,7 +124,7 @@ namespace Zephyrus::ActorComponent {
         /// Sets the restitution.
         inline void SetRestitution(float pRestitution)
         {
-            if (mRestitution != pRestitution)
+            if (mRigidBody && mRestitution != pRestitution)
             {
                 mRestitution = pRestitution;
                 mRigidBody->setRestitution(mRestitution);
@@ -175,7 +175,7 @@ namespace Zephyrus::ActorComponent {
         {
             if (mRigidBody)
             {
-                btTransform transform;
+                btTransform transform = btTransform::getIdentity();
                 transform.setOrigin(Zephyrus::Physics::ToBtVec3(pPosition));
                 transform.setRotation(Zephyrus::Physics::ToBtQuat(pRotation));
 
@@ -189,24 +189,24 @@ namespace Zephyrus::ActorComponent {
             {
                 return mRigidBody->getWorldTransform();
             }
-            return btTransform();
+            return btTransform::getIdentity();
         }
 
         void SetActive(bool pActive) override;
 
         /// Converts a string to a body type.
         /// @return The matching body type, or BodyType::Dynamic if the string is unknown.
-        inline BodyType StringToBodyType(const std::string& str) {
-            if (str == "dynamic") return BodyType::Dynamic;
-            if (str == "kinematic") return BodyType::Kinematic;
-            if (str == "static") return BodyType::Static;
+        inline BodyType StringToBodyType(const std::string& pString) {
+            if (pString == "dynamic") return BodyType::Dynamic;
+            if (pString == "kinematic") return BodyType::Kinematic;
+            if (pString == "static") return BodyType::Static;
             return BodyType::Dynamic;
         }
 
         /// Converts a body type to a string.
         /// @return The matching string, or "dynamic" if the type is unknown.
-        inline const char* BodyTypeToString(BodyType state) {
-            switch (state) {
+        inline const char* BodyTypeToString(BodyType pState) {
+            switch (pState) {
             case BodyType::Dynamic: return "dynamic";
             case BodyType::Kinematic: return "kinematic";
             case BodyType::Static:   return "static";

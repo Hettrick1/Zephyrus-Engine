@@ -26,7 +26,7 @@ namespace Zephyrus::ActorComponent
         /// Creates a capsule collider.
         static Component* Create(Actor* pOwner) { return new CapsuleColliderComponent(pOwner); }
 
-        std::vector<PropertyDescriptor> GetProperties();
+        std::vector<PropertyDescriptor> GetProperties() override;
 
         /// Sets the radius and height.
         void SetRadiusAndHeight(const float& pRadius = 1, const float& pHeight = 2);

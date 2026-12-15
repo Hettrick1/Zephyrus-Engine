@@ -24,7 +24,7 @@ namespace Zephyrus::Render {
 		void Compose(std::vector<IShader*>& pShaders) override;
 
 		inline unsigned int GetID() const override { return mId; }
-		inline uint8_t GetType() const override { return mShaderProgramType; }
+		inline uint8_t GetShaderType() const override { return mShaderProgramType; }
 		void Use();
 
 		// Sets a float uniform variable in the shader

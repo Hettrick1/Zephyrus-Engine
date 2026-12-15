@@ -7,8 +7,10 @@ namespace Zephyrus::ActorComponent
     class BulletColliderComponent;
     class Actor;
 }
+
 namespace Zephyrus::Physics
 {
+    /// Represents the result of a physics query.
     struct HitResult {
         bool HasHit = 0;
         Vector3D HitPoint = Vector3D::zero;
@@ -18,7 +20,8 @@ namespace Zephyrus::Physics
         float Distance = 0;
 
         friend auto operator<=>(const HitResult& a, const HitResult& b) = default;
-        
+
+        /// Resets the result to its default values.
         inline void Reset() {
             HasHit = 0;
             HitPoint = Vector3D::zero;

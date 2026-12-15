@@ -278,15 +278,15 @@ namespace Zephyrus::Render {
 			glBindVertexArray(mDebugBoxVao);
 			glBindBuffer(GL_ARRAY_BUFFER, mDebugBoxVbo);
 
-			std::vector<float> vertices;
+			std::vector<float> Vertices;
 			for (auto vector : mBoxesVertices)
 			{
-				vertices.insert(vertices.end(), vector.second.begin(), vector.second.end());
+				Vertices.insert(Vertices.end(), vector.second.begin(), vector.second.end());
 			}
 
-			mNbOfBoxVertices = static_cast<unsigned>(vertices.size() / 6);
+			mNbOfBoxVertices = static_cast<unsigned>(Vertices.size() / 6);
 
-			glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(float), vertices.data(), GL_DYNAMIC_DRAW);
+			glBufferData(GL_ARRAY_BUFFER, Vertices.size() * sizeof(float), Vertices.data(), GL_DYNAMIC_DRAW);
 
 			glEnableVertexAttribArray(0);
 			glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat), (void*)0);
@@ -314,15 +314,15 @@ namespace Zephyrus::Render {
 			glBindVertexArray(mDebugLineVao);
 			glBindBuffer(GL_ARRAY_BUFFER, mDebugLineVbo);
 
-			std::vector<float> vertices;
+			std::vector<float> Vertices;
 			for (auto vector : mLinesVertices)
 			{
-				vertices.insert(vertices.end(), vector.second.begin(), vector.second.end());
+				Vertices.insert(Vertices.end(), vector.second.begin(), vector.second.end());
 			}
 
-			mNbOfLineVertices = static_cast<unsigned>(vertices.size() / 6);
+			mNbOfLineVertices = static_cast<unsigned>(Vertices.size() / 6);
 
-			glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(float), vertices.data(), GL_DYNAMIC_DRAW);
+			glBufferData(GL_ARRAY_BUFFER, Vertices.size() * sizeof(float), Vertices.data(), GL_DYNAMIC_DRAW);
 
 			glEnableVertexAttribArray(0);
 			glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat), (void*)0);

@@ -14,7 +14,7 @@ namespace Zephyrus::Render {
 		mShaderProgramType = 0;
 		for (int s = 0; s < static_cast<int>(pShaders.size()); s++)
 		{
-			switch (pShaders[s]->GetType()) {
+			switch (pShaders[s]->GetShaderType()) {
 			case ShaderType::VERTEX:
 				mShaderProgramType += ShaderProgramType::VERTEX;
 				break;

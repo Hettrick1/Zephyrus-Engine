@@ -23,7 +23,7 @@ namespace Zephyrus::ActorComponent
         /// Creates a cube collider.
         static Component* Create(Actor* pOwner) { return new CubeColliderComponent(pOwner); }
 
-        std::vector<PropertyDescriptor> GetProperties();
+        std::vector<PropertyDescriptor> GetProperties() override;
 
         /// Sets the half extents.
         void SetHalfExtents(const Vector3D& pHalfExtents);

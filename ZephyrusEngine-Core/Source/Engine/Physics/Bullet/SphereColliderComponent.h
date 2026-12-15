@@ -23,7 +23,7 @@ namespace Zephyrus::ActorComponent
         /// Creates a sphere collider.
         static Component* Create(Actor* pOwner) { return new SphereColliderComponent(pOwner); }
 
-        std::vector<PropertyDescriptor> GetProperties();
+        std::vector<PropertyDescriptor> GetProperties() override;
 
         /// Sets the radius.
         void SetRadius(const float& pRadius);

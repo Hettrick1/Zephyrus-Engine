@@ -3,18 +3,22 @@
 #include "Vertex.h"
 #include <string>
 
-namespace Zephyrus::Assets {
+namespace Zephyrus::Assets 
+{
+    /// Represents the data of a mesh.
     struct MeshData
     {
-        std::vector<Zephyrus::Render::Vertex> vertices;
-        std::vector<uint32_t> indices;
-        std::string sourceFileId;
+        std::vector<Zephyrus::Render::Vertex> Vertices;
+        std::vector<uint32_t> Indices;
+        std::string SourceFileId;
 
+        /// Converts the vertices to a flat array of floats.
+        /// Each vertex holds its position, normal, and texture coordinates, with Y and Z swapped and V flipped.
         std::vector<float> ToVerticeArray() const
         {
             std::vector<float> array;
-            array.reserve(vertices.size() * 8);
-            for (auto& v : vertices)
+            array.reserve(Vertices.size() * 8);
+            for (auto& v : Vertices)
             {
                 array.push_back(v.position.x);
                 array.push_back(v.position.z);

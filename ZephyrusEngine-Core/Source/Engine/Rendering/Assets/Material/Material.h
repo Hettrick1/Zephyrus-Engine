@@ -7,6 +7,7 @@
 
 namespace Zephyrus::Material
 {
+	/// Represents the default implementation of a material.
 	class Material : public IMaterial
 	{
 	private:
@@ -25,49 +26,55 @@ namespace Zephyrus::Material
 		std::vector<std::pair<std::string, Vector3D>> mVec3Properties;
 		std::vector<std::pair<std::string, Vector4D>> mVec4Properties;
 		std::vector<std::pair<std::string, Matrix4DRow>> mMat4Properties;
-		
+
 		std::string mMaterialFileId{ "" };
 
 		std::vector<IBaseMaterialListener*> mListeners;
 
 	public:
 
+		/// Constructs a material.
 		Material();
+		/// Destructs the material.
 		~Material() override;
 
-		void SetVertexShader(Render::IShader* s) override;
-		void SetFragmentShader(Render::IShader* s) override;
-		void SetTessControlShader(Render::IShader* s) override;
-		void SetTessEvalShader(Render::IShader* s) override;
-		void SetGeometryShader(Render::IShader* s) override;
+		void SetVertexShader(Render::IShader* pShader) override;
+		void SetFragmentShader(Render::IShader* pShader) override;
+		void SetTessControlShader(Render::IShader* pShader) override;
+		void SetTessEvalShader(Render::IShader* pShader) override;
+		void SetGeometryShader(Render::IShader* pShader) override;
 
 		void RebuildShaderProgram() override;
 
 		inline Render::IShaderProgram* GetShaderProgram() override { return mShaderProgram; }
 
-		void SetTexture(const std::string& uniformName, Assets::ITextureBase* texture) override;
-
 		template<typename T>
-		void UpdateOrAddProperty(std::vector<std::pair<std::string, T>>& container, const std::string& name, const T& value)
+		/// Updates a property, or adds it and removes any property of another type with the same name.
+		void UpdateOrAddProperty(std::vector<std::pair<std::string, T>>& pContainer, const std::string& pName, const T& pValue)
 		{
-			auto it = std::find_if(container.begin(), container.end(),
-			[&name](const auto& pair) { return pair.first == name; });
+			auto it = std::find_if(pContainer.begin(), pContainer.end(),
+				[&pName](const auto& pair) { return pair.first == pName; });
 
-			if (it != container.end()) {
-				it->second = value;
-			} else {
-				RemoveProperty(name); 
-				container.emplace_back(name, value);
+			if (it != pContainer.end())
+			{
+				it->second = pValue;
+			}
+			else
+			{
+				RemoveProperty(pName);
+				pContainer.emplace_back(pName, pValue);
 			}
 		}
-		
-		void SetProperty(const std::string& uniformName, float value) override;
-		void SetProperty(const std::string& uniformName, int value) override;
-		void SetProperty(const std::string& uniformName, const Vector2D& value) override;
-		void SetProperty(const std::string& uniformName, const Vector3D& value) override;
-		void SetProperty(const std::string& uniformName, const Vector4D& value) override;
-		void SetProperty(const std::string& uniformName, const Matrix4DRow& value) override;
-		void RemoveProperty(const std::string& uniformName) override;
+
+		void SetTexture(const std::string& pUniformName, Assets::ITextureBase* pTexture) override;
+
+		void SetProperty(const std::string& pUniformName, float pValue) override;
+		void SetProperty(const std::string& pUniformName, int pValue) override;
+		void SetProperty(const std::string& pUniformName, const Vector2D& pValue) override;
+		void SetProperty(const std::string& pUniformName, const Vector3D& pValue) override;
+		void SetProperty(const std::string& pUniformName, const Vector4D& pValue) override;
+		void SetProperty(const std::string& pUniformName, const Matrix4DRow& pValue) override;
+		void RemoveProperty(const std::string& pUniformName) override;
 
 		inline std::vector<std::pair<std::string, float>> GetFloatProperties() override { return mfloatProperties; }
 		inline std::vector<std::pair<std::string, int>> GetIntProperties() override { return mIntProperties; }
@@ -77,20 +84,20 @@ namespace Zephyrus::Material
 		inline std::vector<std::pair<std::string, Matrix4DRow>> GetMatrix4Properties() override { return mMat4Properties; }
 		inline std::vector<std::pair<std::string, Assets::ITextureBase*>> GetTextureProperties() override { return mTextures; }
 
-		void Use(const Matrix4DRow* world = nullptr, const Matrix4DRow* viewproj = nullptr) override;
+		void Use(const Matrix4DRow* pTransform = nullptr, const Matrix4DRow* pViewProj = nullptr) override;
 
-		void Serialize(Serialization::ISerializer& writer) const override;
-		void Deserialize(Serialization::IDeserializer& reader) override;
+		void Serialize(Serialization::ISerializer& pWriter) const override;
+		void Deserialize(Serialization::IDeserializer& pReader) override;
 
 		std::vector<PropertyDescriptor> GetProperties() override;
-		
+
 		inline std::string GetFilePath() const override;
 		std::string GetMaterialFileId() const override { return mMaterialFileId; }
-		void SetMaterialFileId(const std::string& fileId) override;
+		void SetMaterialFileId(const std::string& pFileId) override;
 
 		void Save() const override;
 
-		void AddMaterialListener(IBaseMaterialListener* listener) override;
-		void RemoveMaterialListener(IBaseMaterialListener* listener) override;
+		void AddMaterialListener(IBaseMaterialListener* pListener) override;
+		void RemoveMaterialListener(IBaseMaterialListener* pListener) override;
 	};
 }

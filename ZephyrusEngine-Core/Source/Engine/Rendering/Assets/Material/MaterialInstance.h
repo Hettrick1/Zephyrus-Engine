@@ -2,11 +2,13 @@
 
 #include "JSONUtils.h"
 #include "Material/IMaterial.h"
-#include <map>
 #include "IBaseMaterialListener.h"
+
+#include <map>
 
 namespace Zephyrus::Material
 {
+    /// Represents a material with its own property overrides.
     class MaterialInstance : public IBaseMaterialListener
     {
     private:
@@ -19,51 +21,75 @@ namespace Zephyrus::Material
         std::map<std::string, Matrix4DRow> mMatrix4DOverrides;
         std::map<std::string, Assets::ITextureBase*> mTextureOverrides;
     public:
+        /// Constructs a material instance.
         MaterialInstance() = default;
+        /// Destructs the material instance.
         ~MaterialInstance() override = default;
-        void SetMaterial(IMaterial* newMaterial);
-        void ClearOverride(const std::string& name);
+        /// Sets the base material.
+        void SetMaterial(IMaterial* pNewMaterial);
+        /// Clears an override.
+        void ClearOverride(const std::string& pUniformName);
+        /// Clears all the overrides.
         void ClearOverrides();
 
-        void SetFloat(const std::string& name, float value);
-        void SetInt(const std::string& name, int value);
-        void SetVector2D(const std::string& name, const Vector2D& value);
-        void SetVector3D(const std::string& name, const Vector3D& value);
-        void SetVector4D(const std::string& name, const Vector4D& value);
-        void SetMatrix4DRow(const std::string& name, const Matrix4DRow& value);
-        void SetTexture(const std::string& name, Assets::ITextureBase* texture);
+        /// Overrides a texture.
+        void SetTexture(const std::string& pUniformName, Assets::ITextureBase* pTexture);
+        /// Overrides a float property.
+        void SetFloat(const std::string& pUniformName, float pValue);
+        /// Overrides a integer property.
+        void SetInt(const std::string& pUniformName, int pValue);
+        /// Overrides a vec2 property.
+        void SetVector2D(const std::string& pUniformName, const Vector2D& pValue);
+        /// Overrides a vec3 property.
+        void SetVector3D(const std::string& pUniformName, const Vector3D& pValue);
+        /// Overrides a vec4 property.
+        void SetVector4D(const std::string& pUniformName, const Vector4D& pValue);
+        /// Overrides a mat4 property.
+        void SetMatrix4DRow(const std::string& pUniformName, const Matrix4DRow& pValue);
 
-        void Use(const Matrix4DRow* world = nullptr, const Matrix4DRow* viewproj = nullptr);
+        /// Applies the base material with the overrides.
+        void Use(const Matrix4DRow* pTransform = nullptr, const Matrix4DRow* pViewProj = nullptr);
 
-        void Serialize(Serialization::ISerializer& writer) const;
-        void Deserialize(Serialization::IDeserializer& reader);
+        /// Serializes the material instance.
+        void Serialize(Serialization::ISerializer& pWriter) const;
+        /// Deserializes the material instance.
+        void Deserialize(Serialization::IDeserializer& pReader);
 
-        inline std::map<std::string, float> GetFloatOverrides() { return mFloatOverrides; }
-        inline std::map<std::string, int> GetIntOverrides() { return mIntOverrides; }
-        inline std::map<std::string, Vector2D> GetVec2Overrides() { return mVector2DOverrides; }
-        inline std::map<std::string, Vector3D> GetVec3Overrides() { return mVector3DOverrides; }
-        inline std::map<std::string, Vector4D> GetVec4Overrides() { return mVector4DOverrides; }
-        inline std::map<std::string, Matrix4DRow> GetMatrix4Overrides() { return mMatrix4DOverrides; }
-        inline std::map<std::string, Assets::ITextureBase*> GetTextureOverrides() { return mTextureOverrides; }
+        /// Returns the float overrides.
+        inline std::map<std::string, float> GetFloatOverrides() const { return mFloatOverrides; }
+        /// Returns the integer overrides.
+        inline std::map<std::string, int> GetIntOverrides() const { return mIntOverrides; }
+        /// Returns the vec2 overrides.
+        inline std::map<std::string, Vector2D> GetVec2Overrides() const { return mVector2DOverrides; }
+        /// Returns the vec3 overrides.
+        inline std::map<std::string, Vector3D> GetVec3Overrides() const { return mVector3DOverrides; }
+        /// Returns the vec4 overrides.
+        inline std::map<std::string, Vector4D> GetVec4Overrides() const { return mVector4DOverrides; }
+        /// Returns the mat4 overrides.
+        inline std::map<std::string, Matrix4DRow> GetMatrix4Overrides() const { return mMatrix4DOverrides; }
+        /// Returns the texture overrides.
+        inline std::map<std::string, Assets::ITextureBase*> GetTextureOverrides() const { return mTextureOverrides; }
 
+        /// Returns the base material.
         inline IMaterial* GetBaseMaterial() const { return mBaseMaterial; }
 
         void UpdateMaterial() override;
 
         template<typename T>
-        void UpdateProperties(std::map<std::string, T>& container, const std::vector<std::pair<std::string, T>>& properties)
+        /// Rebuilds a container from the base properties, keeping the existing overrides.
+        void UpdateProperties(std::map<std::string, T>& pContainer, const std::vector<std::pair<std::string, T>>& pProperties)
         {
             std::map<std::string, T> tempContainer;
-            for (auto& [name, value] : properties)
+            for (auto& [name, value] : pProperties)
             {
-                if (container.contains(name))
+                if (pContainer.contains(name))
                 {
-                    tempContainer[name] = container[name];
+                    tempContainer[name] = pContainer[name];
                     continue;
                 }
-                tempContainer[name]  = value;
+                tempContainer[name] = value;
             }
-            container = tempContainer;
+            pContainer = tempContainer;
         }
     };
 }

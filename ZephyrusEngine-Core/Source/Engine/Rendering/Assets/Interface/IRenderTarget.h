@@ -3,22 +3,33 @@
 #include <iostream>
 #include "Vector2D.h"
 
-namespace Zephyrus::Render {
-	class IRenderTarget
-	{
+namespace Zephyrus::Render 
+{
+    /// Represents a target that a scene is rendered to.
+    class IRenderTarget
+    {
     private:
+        /// Initializes the render target.
         virtual void Init() = 0;
+        /// Destroys the render target.
         virtual void Destroy() = 0;
     public:
+        /// Destructs the render target.
         virtual ~IRenderTarget() = default;
 
+        /// Binds the render target.
         virtual void Bind() = 0;
+        /// Unbinds the render target.
         virtual void Unbind() = 0;
 
+        /// Resizes the render target.
         virtual void Resize(int pWidth, int pHeight) = 0;
 
+        /// Returns the dimensions of the render target.
         virtual Vector2D GetDimensions() const = 0;
+        /// Returns the color texture.
         virtual unsigned int GetColorTexture() const = 0;
-		virtual unsigned int GetDepthTexture() const = 0;
-	};
+        /// Returns the depth texture.
+        virtual unsigned int GetDepthTexture() const = 0;
+    };
 }

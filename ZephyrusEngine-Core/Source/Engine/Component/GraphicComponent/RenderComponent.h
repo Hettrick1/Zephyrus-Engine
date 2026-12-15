@@ -25,8 +25,8 @@ namespace Zephyrus::ActorComponent
 		virtual void Draw(const Zephyrus::Render::IRenderer& pRenderer) = 0;
 		/// Returns the base material.
 		inline Material::IMaterial* GetMaterial() const { return mMaterial.GetBaseMaterial(); }
-		/// Returns a copy of the material instance.
-		inline Material::MaterialInstance GetMaterialInstance() const { return mMaterial; }
+		/// Returns a reference of the material instance.
+		inline Material::MaterialInstance& GetMaterialInstance() { return mMaterial; }
 		/// Sets the base material.
 		void SetMaterial(Material::IMaterial* newMaterial);
 	};

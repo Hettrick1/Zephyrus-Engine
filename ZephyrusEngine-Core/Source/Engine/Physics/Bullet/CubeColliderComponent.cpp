@@ -28,9 +28,9 @@ namespace Zephyrus::ActorComponent {
     void CubeColliderComponent::Deserialize(Serialization::IDeserializer& pReader)
     {
         BulletColliderComponent::Deserialize(pReader);
-        if (auto halfExtents = pReader.ReadVector3D("halfExtents"))
+        if (auto HalfExtents = pReader.ReadVector3D("halfExtents"))
         {
-            SetHalfExtents(*halfExtents);
+            SetHalfExtents(*HalfExtents);
         }
     }
 

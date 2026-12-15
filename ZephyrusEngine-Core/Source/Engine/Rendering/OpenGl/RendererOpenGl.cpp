@@ -84,15 +84,15 @@ namespace Zephyrus::Render {
 	{
 		glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
-		mFrameData.cameraPos = mCameraPosition;
+		mFrameData.CameraPos = mCameraPosition;
 
-		mFrameData.time = static_cast<float>(glfwGetTime());
-		mFrameData.screenWidth = mWindow->GetDimensions().x;
-		mFrameData.screenHeight = mWindow->GetDimensions().y;
+		mFrameData.Time = static_cast<float>(glfwGetTime());
+		mFrameData.ScreenWidth = mWindow->GetDimensions().x;
+		mFrameData.ScreenHeight = mWindow->GetDimensions().y;
 		
-		mFrameData.fogStart = mAtmosphereComponents.empty() ? 50.0f : mAtmosphereComponents[0]->GetFogStart();
-		mFrameData.fogEnd   = mAtmosphereComponents.empty() ? 200.0f : mAtmosphereComponents[0]->GetFogEnd();
-		mFrameData.fogColor = mAtmosphereComponents.empty() ? Vector3D(0.6f, 0.7f, 0.9f) : mAtmosphereComponents[0]->GetFogColor();
+		mFrameData.FogStart = mAtmosphereComponents.empty() ? 50.0f : mAtmosphereComponents[0]->GetFogStart();
+		mFrameData.FogEnd   = mAtmosphereComponents.empty() ? 200.0f : mAtmosphereComponents[0]->GetFogEnd();
+		mFrameData.FogColor = mAtmosphereComponents.empty() ? Vector3D(0.6f, 0.7f, 0.9f) : mAtmosphereComponents[0]->GetFogColor();
 		
 		mFrameUBO.UpdateData(mFrameData);
 		glBindBufferBase(GL_UNIFORM_BUFFER, 0, mFrameUBO.GetBuffer());
@@ -276,7 +276,7 @@ namespace Zephyrus::Render {
 		Matrix4DRow viewProj = mView * mProj;
 		pMaterial.Use(&pWorldTransform, &viewProj);
 		pMesh->Bind();
-		if ((pMaterial.GetBaseMaterial()->GetShaderProgram()->GetType() & ShaderProgramType::TESSELLATION_CONTROL) != 0)
+		if ((pMaterial.GetBaseMaterial()->GetShaderProgram()->GetShaderType() & ShaderProgramType::TESSELLATION_CONTROL) != 0)
 		{
 			glDrawArrays(GL_PATCHES, 0, pMesh->GetVertexCount());
 		}

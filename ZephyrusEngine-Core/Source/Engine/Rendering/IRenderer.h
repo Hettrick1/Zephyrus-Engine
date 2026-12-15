@@ -102,7 +102,7 @@ namespace Zephyrus::Render {
 
 		virtual void SetSelectedActor(Actor* pSelectedActor) {};
 
-		virtual RendererType GetType() const = 0;
+		virtual RendererType GetShaderType() const = 0;
 
 		virtual void DrawSprite(Material::MaterialInstance& pMaterial, const Matrix4DRow& pWorldTransform) const = 0;
 		virtual void DrawMesh(Material::MaterialInstance& pMaterial, Assets::IMesh* pMesh, const Matrix4DRow& pWorldTransform) const = 0;

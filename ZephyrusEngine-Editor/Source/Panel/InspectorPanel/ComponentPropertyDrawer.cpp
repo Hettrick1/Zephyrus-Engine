@@ -1839,7 +1839,7 @@ bool ComponentPropertyDrawer::SetPropertyShader(const std::string& pIndex, const
 	char buffer[255];
 	if (shader)
 	{
-		strncpy_s(buffer, shader->GetShaderID().c_str(), sizeof(buffer));
+		strncpy_s(buffer, shader->GetShaderFileId().c_str(), sizeof(buffer));
 		buffer[sizeof(buffer) - 1] = '\0';
 	}
 	else
@@ -1905,7 +1905,7 @@ bool ComponentPropertyDrawer::SetPropertyShader(const std::string& pIndex, const
 	}
 	if (ImGui::Button(("Open##" + pIndex).c_str(), ImVec2( buttonSize, 0)))
 	{
-			std::filesystem::path path = shader->GetShaderID();
+			std::filesystem::path path = shader->GetShaderFileId();
 			ShellExecuteA(nullptr, "open", path.make_preferred().string().c_str(), nullptr, nullptr, SW_SHOWNORMAL);
 	}
 	if (!shader)

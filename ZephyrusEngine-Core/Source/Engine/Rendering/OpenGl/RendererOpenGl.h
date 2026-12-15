@@ -123,7 +123,7 @@ namespace Zephyrus::Render {
 		void SetHud(HudManager* pHud) override;
 		inline HudManager* GetHud() const override { return mHud; }
 
-		RendererType GetType() const override { return IRenderer::RendererType::OPENGL; }
+		RendererType GetShaderType() const override { return IRenderer::RendererType::OPENGL; }
 		DebugRenderer* GetDebugRenderer() const override { return mDebugRenderer; }
 
 		// Enables or disables wireframe rendering mode

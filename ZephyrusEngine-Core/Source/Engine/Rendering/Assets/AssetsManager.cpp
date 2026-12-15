@@ -229,7 +229,7 @@ namespace Zephyrus::Assets {
 	{
 		std::string path =mFileDataBase.GetPathFromID(pId);
 		MeshData data;
-		data.sourceFileId = pId;
+		data.SourceFileId = pId;
 
 		std::string extension = std::filesystem::path(path).extension().string();
 		std::transform(extension.begin(), extension.end(), extension.begin(), ::tolower);
@@ -274,8 +274,8 @@ namespace Zephyrus::Assets {
 				}
 			}
 
-			data.vertices = std::move(vertices);
-			data.indices = std::move(indices);
+			data.Vertices = std::move(vertices);
+			data.Indices = std::move(indices);
 			ZP_LOAD("Mesh " + path + " successfully loaded");
 		}
 		else if (extension == ".fbx")

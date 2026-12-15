@@ -15,7 +15,7 @@ namespace Zephyrus::Render {
 		std::string mCode;
 		unsigned int mId{ 0 };
 		ShaderType mType{ ShaderType::VERTEX };
-		std::string mShaderId;
+		std::string mShaderFileId;
 	public:
 		ShaderOpenGL() = default;
 		ShaderOpenGL(int pId, const std::string& pCode, ShaderType pShaderType);
@@ -26,10 +26,10 @@ namespace Zephyrus::Render {
 		void Unload() override;
 
 		inline int GetID() const override { return mId; }
-		inline std::string GetShaderID() const override { return mShaderId; }
+		inline std::string GetShaderFileId() const override { return mShaderFileId; }
 
 		std::string& GetCode() override;
 
-		inline ShaderType GetType() const override { return mType; }
+		inline ShaderType GetShaderType() const override { return mType; }
 	};
 }
