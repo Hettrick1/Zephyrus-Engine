@@ -6,10 +6,6 @@
 #include "Matrix4DRow.h"
 #include "Maths.h"
 
-/**
- * @brief Component that manages the position, size, and rotation of an Actor.
- * Provides transformation utilities and world transform computation.
- */
 namespace Zephyrus::ActorComponent
 {
 	class Actor;

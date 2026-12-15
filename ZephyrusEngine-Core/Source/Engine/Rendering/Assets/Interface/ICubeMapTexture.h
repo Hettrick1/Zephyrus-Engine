@@ -13,7 +13,7 @@ namespace Zephyrus::Assets
 		virtual ~ICubeMapTexture() = default;
 
 		/// Loads the cube map from the paths of its faces.
-		virtual bool Load(const std::vector<std::string>& pCubePaths) = 0;
+		virtual bool Load(const std::vector<std::string>& pCubeIds) = 0;
 		/// Returns the file IDs of the faces.
 		virtual inline std::vector<std::string> GetFaceFileIds() const = 0;
 		/// Sets the temporary file IDs. 
