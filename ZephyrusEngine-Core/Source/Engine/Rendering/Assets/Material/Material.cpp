@@ -159,27 +159,27 @@ namespace Zephyrus::Material
 		
 		for (auto& [name, value] : mfloatProperties)
 		{
-			mShaderProgram->setFloat(name.c_str(), value);
+			mShaderProgram->SetFloat(name.c_str(), value);
 		}
 		for (auto& [name, value] : mIntProperties)
 		{
-			mShaderProgram->setInteger(name.c_str(), value);
+			mShaderProgram->SetInteger(name.c_str(), value);
 		}
 		for (auto& [name, value] : mVec2Properties)
 		{
-			mShaderProgram->setVector2f(name.c_str(), value);
+			mShaderProgram->SetVector2f(name.c_str(), value);
 		}
 		for (auto& [name, value] : mVec3Properties)
 		{
-			mShaderProgram->setVector3f(name.c_str(), value);
+			mShaderProgram->SetVector3f(name.c_str(), value);
 		}
 		for (auto& [name, value] : mVec4Properties)
 		{
-			mShaderProgram->setVector4f(name.c_str(), value);
+			mShaderProgram->SetVector4f(name.c_str(), value);
 		}
 		for (auto& [name, value] : mMat4Properties)
 		{
-			mShaderProgram->setMatrix4Row(name.c_str(), value);
+			mShaderProgram->SetMatrix4Row(name.c_str(), value);
 		}
 
 		int slot = 0;
@@ -193,13 +193,13 @@ namespace Zephyrus::Material
 		}
 		if (pTransform)
 		{
-			mShaderProgram->setMatrix4Row("uWorldTransform", *pTransform);
+			mShaderProgram->SetMatrix4Row("uWorldTransform", *pTransform);
 		}
 		if (pViewProj)
 		{
-			mShaderProgram->setMatrix4Row("uViewProj", *pViewProj);
+			mShaderProgram->SetMatrix4Row("uViewProj", *pViewProj);
 		}
-		mShaderProgram->setFloat("uLod", 0);
+		mShaderProgram->SetFloat("uLod", 0);
 	}
 
 	void Material::Serialize(Serialization::ISerializer& pWriter) const

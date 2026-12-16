@@ -3,10 +3,10 @@
 
 namespace Zephyrus::Render {
 
-    MeshOpenGL::MeshOpenGL(const Assets::MeshData& data)
+    MeshOpenGL::MeshOpenGL(const Assets::MeshData& pMeshData)
     {
-        mMeshId = data.SourceFileId;
-        auto verts = data.ToVerticeArray();
+        mMeshFileId = pMeshData.SourceFileId;
+        auto verts = pMeshData.ToVerticeArray();
         mVertexArray = std::make_unique<Assets::VertexArrayOpenGL>(verts.data(), verts.size());
     }
 

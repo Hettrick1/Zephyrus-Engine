@@ -15,12 +15,12 @@ namespace Zephyrus::Physics
     class PhysicWorld
     {
     private:
-        btBroadphaseInterface* mBroadphase = nullptr;
-        btDefaultCollisionConfiguration* mCollisionConfig = nullptr;
-        btCollisionDispatcher* mDispatcher = nullptr;
-        btSequentialImpulseConstraintSolver* mSolver = nullptr;
-        btDiscreteDynamicsWorld* mWorld = nullptr;
-        btGhostPairCallback* mGhostCallback = nullptr;
+        btBroadphaseInterface* mBroadphase{ nullptr };
+        btDefaultCollisionConfiguration* mCollisionConfig{ nullptr };
+        btCollisionDispatcher* mDispatcher{ nullptr };
+        btSequentialImpulseConstraintSolver* mSolver{ nullptr };
+        btDiscreteDynamicsWorld* mWorld{ nullptr };
+        btGhostPairCallback* mGhostCallback{ nullptr };
 
         std::vector<BulletRigidbodyComponent*> mRigidbodies;
         std::vector<BulletColliderComponent*> mColliders;

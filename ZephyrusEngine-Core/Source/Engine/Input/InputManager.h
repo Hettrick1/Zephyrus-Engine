@@ -14,7 +14,7 @@ namespace Zephyrus::Inputs
     class InputManager
     {
     private:
-        GLFWwindow* mWindow;
+        GLFWwindow* mWindow{ nullptr };
 
         std::unordered_map<std::string, std::unique_ptr<InputAction>> mActions;
 
@@ -26,8 +26,9 @@ namespace Zephyrus::Inputs
 
         bool mMouseWasActive{ false };
     public:
+        InputManager() = delete;
         /// Constructs an input manager.
-        InputManager(GLFWwindow* window);
+        InputManager(GLFWwindow* pWindow);
         /// Destructs the input manager.
         ~InputManager();
 
@@ -39,18 +40,18 @@ namespace Zephyrus::Inputs
         void UpdateGamepad();
 
         /// Shows or hides the cursor.
-        void SetCursorVisible(bool visible) const
+        void SetCursorVisible(bool pIsVible) const
         {
-            if (visible)
+            if (pIsVible)
                 glfwSetInputMode(mWindow, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
             else
                 glfwSetInputMode(mWindow, GLFW_CURSOR, GLFW_CURSOR_HIDDEN);
         }
 
         /// Enables or disables the relative cursor mode.
-        void SetCursorRelative(bool relative)
+        void SetCursorRelative(bool pIsRelative)
         {
-            if (relative)
+            if (pIsRelative)
             {
                 glfwSetInputMode(mWindow, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
                 double x, y;
@@ -67,19 +68,19 @@ namespace Zephyrus::Inputs
         }
 
         /// Creates a boolean action.
-        InputActionBool& CreateBool(const std::string& name);
+        InputActionBool& CreateBool(const std::string& pName);
         /// Creates a 1D axis action.
-        InputActionAxis1D& CreateAxis1D(const std::string& name);
+        InputActionAxis1D& CreateAxis1D(const std::string& pName);
         /// Creates a 2D axis action.
-        InputActionAxis2D& CreateAxis2D(const std::string& name);
+        InputActionAxis2D& CreateAxis2D(const std::string& pName);
 
         /// Returns the action that matches a name.
-        InputAction* GetAction(const std::string& name);
+        InputAction* GetAction(const std::string& pName);
 
         /// Handles the mouse movement.
         void OnMouseMove();
         /// Handles the mouse scroll.
-        void OnScroll(double xoffset, double yoffset);
+        void OnScroll(double pXOffset, double pYOffset);
 
         /// Gives the input priority to this manager.
         void SetPriority();

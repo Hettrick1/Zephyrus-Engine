@@ -8,11 +8,12 @@ namespace Zephyrus::Render
     /// Represents a target that a scene is rendered to.
     class IRenderTarget
     {
-    private:
+    protected:
         /// Initializes the render target.
-        virtual void Init() = 0;
+        virtual void initRenderTarget() = 0;
         /// Destroys the render target.
-        virtual void Destroy() = 0;
+        virtual void destroyRenderTarget() = 0;
+
     public:
         /// Destructs the render target.
         virtual ~IRenderTarget() = default;

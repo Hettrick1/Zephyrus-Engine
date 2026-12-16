@@ -12,17 +12,17 @@ namespace Zephyrus::ActorComponent
 	{
 		AiControllerComponent::Impl() = default;
 
-		std::optional<Vector3D> mTarget = std::nullopt;
+		std::optional<Vector3D> mTarget{ std::nullopt };
 
 		std::vector<AI::GridNode*> mPath;
-		AI::GridNode* mCurrentNodeTarget = nullptr;
-		unsigned mNodeIndex = 0;
+		AI::GridNode* mCurrentNodeTarget{ nullptr };
+		unsigned int mNodeIndex{ 0u };
 
-		bool mRecomputePath = false;
-		bool mShouldMove = true;
+		bool mRecomputePath{ false };
+		bool mShouldMove{ true };
 
-		float mLastDistance = 0.0f;
-		bool mNeedPreciseMovements = false;
+		float mLastDistance{ 0.0f };
+		bool mNeedPreciseMovements{ false };
 	};
 
 	AiControllerComponent::AiControllerComponent(Actor* pOwner)
@@ -84,21 +84,21 @@ namespace Zephyrus::ActorComponent
 
 				for (auto node : mImpl->mPath)
 				{
-					Debug::DebugBox box = Debug::DebugBox(node->nodePosition, Vector3D(0.25), {}, Vector3D(1.0, 0.5, 0.0));
+					Debug::DebugBox box = Debug::DebugBox(node->NodePosition, Vector3D(0.25), {}, Vector3D(1.0, 0.5, 0.0));
 					mOwner->GetSceneContext()->GetRenderer()->GetDebugRenderer()->AddDebugBox(box, 10);
 				}
 
 				mImpl->mCurrentNodeTarget = mImpl->mPath[mImpl->mNodeIndex];
 				if (mImpl->mPath.size() > 1)
 				{
-					const auto dir1 = mImpl->mPath[mImpl->mNodeIndex + 1]->nodePosition.RemoveZ() - mImpl->mCurrentNodeTarget->nodePosition.RemoveZ();
-					const auto dir2 = mOwner->GetPosition().RemoveZ() - mImpl->mCurrentNodeTarget->nodePosition.RemoveZ();
+					const auto dir1 = mImpl->mPath[mImpl->mNodeIndex + 1]->NodePosition.RemoveZ() - mImpl->mCurrentNodeTarget->NodePosition.RemoveZ();
+					const auto dir2 = mOwner->GetPosition().RemoveZ() - mImpl->mCurrentNodeTarget->NodePosition.RemoveZ();
 					if (Vector3D::Dot(dir1, dir2) > 0.0)
 					{
 						mImpl->mCurrentNodeTarget = mImpl->mPath[mImpl->mNodeIndex + 1];
 					}
 				}
-				mImpl->mLastDistance = mOwner->GetPosition().DistanceSquared(mImpl->mCurrentNodeTarget->nodePosition);
+				mImpl->mLastDistance = mOwner->GetPosition().DistanceSquared(mImpl->mCurrentNodeTarget->NodePosition);
 				mImpl->mShouldMove = true;
 				mImpl->mRecomputePath = false;
 			}
@@ -108,7 +108,7 @@ namespace Zephyrus::ActorComponent
 
 			if (mImpl->mCurrentNodeTarget && mImpl->mShouldMove)
 			{
-				auto direction = mImpl->mCurrentNodeTarget->nodePosition - mOwner->GetPosition();
+				auto direction = mImpl->mCurrentNodeTarget->NodePosition - mOwner->GetPosition();
 				direction.Normalize();
 
 				Vector3D groundNormal(0, 0, 1);
@@ -157,12 +157,12 @@ namespace Zephyrus::ActorComponent
 					body->applyCentralForce(steeringForce);
 				}
 
-				float distance = mImpl->mCurrentNodeTarget->nodePosition.DistanceSquared(hit.HitPoint);
+				float distance = mImpl->mCurrentNodeTarget->NodePosition.DistanceSquared(hit.HitPoint);
 				float factor = 0.35f;
 
-				bool goNext = mImpl->mNeedPreciseMovements ? mImpl->mCurrentNodeTarget->nodePosition.NearlyEquals(hit.HitPoint, 0.1f) : distance < mImpl->mLastDistance * factor;
+				bool goNext = mImpl->mNeedPreciseMovements ? mImpl->mCurrentNodeTarget->NodePosition.NearlyEquals(hit.HitPoint, 0.1f) : distance < mImpl->mLastDistance * factor;
 
-				if (mImpl->mCurrentNodeTarget != mImpl->mPath.back() && mImpl->mCurrentNodeTarget->nodePosition.NearlyEquals(hit.HitPoint, 0.1f))
+				if (mImpl->mCurrentNodeTarget != mImpl->mPath.back() && mImpl->mCurrentNodeTarget->NodePosition.NearlyEquals(hit.HitPoint, 0.1f))
 				{
 					mOwner->GetSceneContext()->GetRenderer()->GetDebugRenderer()->FlushDebugLines(5);
 					mImpl->mNodeIndex++;
@@ -174,7 +174,7 @@ namespace Zephyrus::ActorComponent
 						nextNextNode = mImpl->mPath[mImpl->mNodeIndex + 1];
 					}
 
-					if (nextNextNode->nodePosition.z > hit.HitPoint.z)
+					if (nextNextNode->NodePosition.z > hit.HitPoint.z)
 					{
 						mImpl->mNeedPreciseMovements = true;
 					}
@@ -183,12 +183,12 @@ namespace Zephyrus::ActorComponent
 						mImpl->mNeedPreciseMovements = false;
 					}
 					mImpl->mCurrentNodeTarget = nextNode;
-					mImpl->mLastDistance = mImpl->mCurrentNodeTarget->nodePosition.DistanceSquared(hit.HitPoint);
-					auto line = Debug::DebugLine(mImpl->mCurrentNodeTarget->nodePosition.AddZ(0.6f), mImpl->mCurrentNodeTarget->nodePosition, {}, Vector3D(1, 1, 0));
+					mImpl->mLastDistance = mImpl->mCurrentNodeTarget->NodePosition.DistanceSquared(hit.HitPoint);
+					auto line = Debug::DebugLine(mImpl->mCurrentNodeTarget->NodePosition.AddZ(0.6f), mImpl->mCurrentNodeTarget->NodePosition, {}, Vector3D(1, 1, 0));
 					mOwner->GetSceneContext()->GetRenderer()->GetDebugRenderer()->AddDebugLine(line, 5);
 					return;	
 				}
-				else if (mImpl->mCurrentNodeTarget == mImpl->mPath.back() && mImpl->mCurrentNodeTarget->nodePosition.NearlyEquals(hit.HitPoint, 0.5f))
+				else if (mImpl->mCurrentNodeTarget == mImpl->mPath.back() && mImpl->mCurrentNodeTarget->NodePosition.NearlyEquals(hit.HitPoint, 0.5f))
 				{
 					mImpl->mShouldMove = false;
 					btRigidBody* body = rb->GetRigidBody();
@@ -200,9 +200,9 @@ namespace Zephyrus::ActorComponent
 		}
 	}
 
-	void AiControllerComponent::SetTarget(const Vector3D& target)
+	void AiControllerComponent::SetTarget(const Vector3D& pTarget)
 	{
-		mImpl->mTarget = target;
+		mImpl->mTarget = pTarget;
 		mImpl->mRecomputePath = true;
 	}
 

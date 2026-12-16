@@ -16,28 +16,28 @@ namespace Zephyrus::Debug
 
     void Log::Info(Logger pLogger, const std::string& pMessage)
     {
-        WriteLog(pLogger, LogType::ZLT_INFO, pMessage, "", 0);
+        writeLog(pLogger, LogType::ZLT_INFO, pMessage, "", 0);
     }
 
     void Log::Load(Logger pLogger, const std::string& pMessage)
     {
-        WriteLog(pLogger, LogType::ZLT_LOAD, pMessage, "", 0);
+        writeLog(pLogger, LogType::ZLT_LOAD, pMessage, "", 0);
     }
 
     void Log::Warn(Logger pLogger, const std::string& pMessage, const char* pFile, int pLine)
     {
-        WriteLog(pLogger, LogType::ZLT_WARN, pMessage, pFile, pLine);
+        writeLog(pLogger, LogType::ZLT_WARN, pMessage, pFile, pLine);
     }
 
     void Log::Error(Logger pLogger, const std::string& pMessage, const char* pFile, int pLine)
     {
-        WriteLog(pLogger, LogType::ZLT_ERROR, pMessage, pFile, pLine);
+        writeLog(pLogger, LogType::ZLT_ERROR, pMessage, pFile, pLine);
     }
 
     void Log::Assert(Logger pLogger, bool pCondition, const std::string& pMessage, const char* pFile, int pLine)
     {
         if (!pCondition) {
-            WriteLog(pLogger, LogType::ZLT_ASSERT, pMessage, pFile, pLine);
+            writeLog(pLogger, LogType::ZLT_ASSERT, pMessage, pFile, pLine);
             abort();
         }
     }
@@ -47,7 +47,7 @@ namespace Zephyrus::Debug
         mListeners.push_back(listener);
     }
 
-    std::string Log::GetTimestamp()
+    std::string Log::getTimestamp()
     {
         std::time_t t = std::time(nullptr); 
         std::tm tm_safe; 
@@ -57,7 +57,7 @@ namespace Zephyrus::Debug
         return oss.str();
     }
 
-    std::string Log::GetColorCode(LogType level)
+    std::string Log::getColorCode(LogType level)
     {
         switch (level) {
         case LogType::ZLT_INFO:   return "\033[0m";             // White
@@ -69,7 +69,7 @@ namespace Zephyrus::Debug
         }
     }
 
-    std::string Log::LevelToString(LogType level)
+    std::string Log::levelToString(LogType level)
     {
         switch (level) {
         case LogType::ZLT_INFO:   return "INFO";
@@ -81,10 +81,10 @@ namespace Zephyrus::Debug
         }
     }
 
-    void Log::WriteLog(Logger logger, LogType level, const std::string& message, const char* file, int line)
+    void Log::writeLog(Logger logger, LogType level, const std::string& message, const char* file, int line)
     {
         std::ostringstream output;
-        output << "[" << GetTimestamp() << "] ";
+        output << "[" << getTimestamp() << "] ";
         switch (logger)
         {
         case Logger::ZP_ZEPHYRUS:
@@ -99,7 +99,7 @@ namespace Zephyrus::Debug
         default:
             break;
         }
-        output << LevelToString(level) << "] ";
+        output << levelToString(level) << "] ";
 
         if (level != LogType::ZLT_INFO && file != nullptr && line != 0) {
             output << "[" << file << ":" << line << "] ";
@@ -111,13 +111,13 @@ namespace Zephyrus::Debug
             for (auto* listener : mListeners)
             {
                 ZPMessage message;
-                message.text = output.str();
-                message.logger = logger;
-                message.type = level;
+                message.Text = output.str();
+                message.Logger = logger;
+                message.Type = level;
 
                 listener->OnLogMessage(message);
             }
         }
-        std::cout << GetColorCode(level) << output.str() << "\033[0m" << std::endl;
+        std::cout << getColorCode(level) << output.str() << "\033[0m" << std::endl;
     }
 }

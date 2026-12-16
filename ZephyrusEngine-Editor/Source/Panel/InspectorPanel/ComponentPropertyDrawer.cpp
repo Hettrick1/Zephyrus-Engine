@@ -66,16 +66,16 @@ void ComponentPropertyDrawer::DrawProperty(const std::string& pIndex, const Prop
 
 	bool disabled = false;
 	
-	auto it = mPropertySetters.find(property.type);
+	auto it = mPropertySetters.find(property.Type);
 	if (it != mPropertySetters.end())
 	{
-		if (Zephyrus::PropertyFlags::HasFlag(property.metadata.flags,Zephyrus::PropertyFlags::Condition))
+		if (Zephyrus::PropertyFlags::HasFlag(property.Metadata.PropertyFlags,Zephyrus::PropertyFlags::Condition))
 		{
-			if (Zephyrus::PropertyFlags::HasFlag(property.metadata.flags,Zephyrus::PropertyFlags::Hidden_In_Editor) && !property.metadata.condition)
+			if (Zephyrus::PropertyFlags::HasFlag(property.Metadata.PropertyFlags,Zephyrus::PropertyFlags::Hidden_In_Editor) && !property.Metadata.Condition)
 			{
 				return;
 			}
-			if (Zephyrus::PropertyFlags::HasFlag(property.metadata.flags,Zephyrus::PropertyFlags::Disable_In_Editor) && !property.metadata.condition)
+			if (Zephyrus::PropertyFlags::HasFlag(property.Metadata.PropertyFlags,Zephyrus::PropertyFlags::Disable_In_Editor) && !property.Metadata.Condition)
 			{
 				ImGui::BeginDisabled();
 				disabled = true;
@@ -83,11 +83,11 @@ void ComponentPropertyDrawer::DrawProperty(const std::string& pIndex, const Prop
 		}
 		else
 		{
-			if (Zephyrus::PropertyFlags::HasFlag(property.metadata.flags,(Zephyrus::PropertyFlags::Hidden_In_Editor)))
+			if (Zephyrus::PropertyFlags::HasFlag(property.Metadata.PropertyFlags,(Zephyrus::PropertyFlags::Hidden_In_Editor)))
 			{
 				return;
 			}
-			if (Zephyrus::PropertyFlags::HasFlag(property.metadata.flags,Zephyrus::PropertyFlags::Disable_In_Editor))
+			if (Zephyrus::PropertyFlags::HasFlag(property.Metadata.PropertyFlags,Zephyrus::PropertyFlags::Disable_In_Editor))
 			{
 				ImGui::BeginDisabled();
 				disabled = true;
@@ -121,11 +121,11 @@ bool ComponentPropertyDrawer::SetPropertyFloat(const std::string& pIndex, const 
 	ImGui::SetNextItemWidth(pInputWidth);
 	std::string label = "##" + prop.name + pIndex;
 	
-	if (pProperty.metadata.maxFValue > pProperty.metadata.minFValue)
+	if (pProperty.Metadata.MaxFValue > pProperty.Metadata.MinFValue)
 	{
-		if (Zephyrus::PropertyFlags::HasFlag(pProperty.metadata.flags, Zephyrus::PropertyFlags::Range))
+		if (Zephyrus::PropertyFlags::HasFlag(pProperty.Metadata.PropertyFlags, Zephyrus::PropertyFlags::Range))
 		{
-			ImGui::SliderFloat(label.c_str(), realPtr,  pProperty.metadata.minFValue, pProperty.metadata.maxFValue);
+			ImGui::SliderFloat(label.c_str(), realPtr,  pProperty.Metadata.MinFValue, pProperty.Metadata.MaxFValue);
 		}
 		else
 		{
@@ -173,11 +173,11 @@ bool ComponentPropertyDrawer::SetPropertyInt(const std::string& pIndex, const Pr
 	ImGui::SetNextItemWidth(pInputWidth);
 	std::string label = "##" + prop.name + pIndex;
 	
-	if (pProperty.metadata.maxIValue > pProperty.metadata.minIValue)
+	if (pProperty.Metadata.MaxIValue > pProperty.Metadata.MinIValue)
 	{
-		if (Zephyrus::PropertyFlags::HasFlag(pProperty.metadata.flags, Zephyrus::PropertyFlags::Range))
+		if (Zephyrus::PropertyFlags::HasFlag(pProperty.Metadata.PropertyFlags, Zephyrus::PropertyFlags::Range))
 		{
-			ImGui::SliderInt(label.c_str(), realPtr,  pProperty.metadata.minIValue, pProperty.metadata.maxIValue);
+			ImGui::SliderInt(label.c_str(), realPtr,  pProperty.Metadata.MinIValue, pProperty.Metadata.MaxIValue);
 		}
 		else
 		{
@@ -218,9 +218,9 @@ bool ComponentPropertyDrawer::SetPropertyBool(const std::string& pIndex, const P
 	ImGui::Text(prop.name.c_str());
 	ImGui::SameLine(pLabelWidth);
 	std::string label = "##" + prop.name + pIndex;
-	if (Zephyrus::PropertyFlags::HasFlag(pProperty.metadata.flags, Zephyrus::PropertyFlags::DropDown))
+	if (Zephyrus::PropertyFlags::HasFlag(pProperty.Metadata.PropertyFlags, Zephyrus::PropertyFlags::DropDown))
 	{
-		const char* items[]{pProperty.metadata.falseValue.c_str(), pProperty.metadata.trueValue.c_str()};
+		const char* items[]{pProperty.Metadata.FalseValue.c_str(), pProperty.Metadata.TrueValue.c_str()};
 		int SelectedItem = bVar;
 		if (ImGui::Combo(label.c_str(), &SelectedItem, items, IM_ARRAYSIZE(items)))
 		{
@@ -1810,15 +1810,15 @@ bool ComponentPropertyDrawer::SetPropertyTextureBase(const std::string& pIndex, 
 
 bool ComponentPropertyDrawer::SetPropertyButton(const std::string& pIndex, const PropertyDescriptor& pProperty, const float& pLabelWidth, const float& pInputWidth)
 {
-	if (Zephyrus::PropertyFlags::HasFlag(pProperty.metadata.flags, Zephyrus::PropertyFlags::Callback))
+	if (Zephyrus::PropertyFlags::HasFlag(pProperty.Metadata.PropertyFlags, Zephyrus::PropertyFlags::Callback))
 	{
-		std::string propertyName = pProperty.name;
-		std::string id = pProperty.metadata.callbackName + "##Button " + pIndex;
+		std::string propertyName = pProperty.Name;
+		std::string id = pProperty.Metadata.CallbackName + "##Button " + pIndex;
 		ImGui::Text(propertyName.c_str());
 		ImGui::SameLine(pLabelWidth);
 		if (ImGui::Button(id.c_str(), ImVec2(pInputWidth, 0)))
 		{
-			pProperty.metadata.buttonCallback();
+			pProperty.Metadata.ButtonCallback();
 		}
 	}
 	else

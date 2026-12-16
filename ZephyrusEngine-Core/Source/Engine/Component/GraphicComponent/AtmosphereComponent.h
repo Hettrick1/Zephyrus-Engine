@@ -8,8 +8,8 @@ namespace Zephyrus::ActorComponent
     class AtmosphereComponent : public Component
     {
     private:
-        float mFogStart = 50.0f;
-        float mFogEnd = 200.0f;
+        float mFogStart{ 50.0f };
+        float mFogEnd{ 200.0f };
         Vector4D mFogColor = Vector4D(0.6f, 0.7f, 0.9f, 1.0f);
     public:
         /// Constructs an atmosphere component.

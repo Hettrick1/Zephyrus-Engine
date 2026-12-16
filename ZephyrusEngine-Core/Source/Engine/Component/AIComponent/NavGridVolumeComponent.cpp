@@ -11,11 +11,11 @@ namespace Zephyrus::ActorComponent
 
 		Vector3D mGridSize{ 20.0f, 20.0f, 50.0f };
 		Vector2D mNumberOfPoint = { 20.0f, 20.0f };
-		float mAgentWidth = 0.8f;
-		float mAgentHeight = 1.5f;
-		bool mShowNodeConnections = false;
-		bool mShowNodePos = true;
-		bool mShowAgentCollision = false;
+		float mAgentWidth{ 0.8f };
+		float mAgentHeight{ 1.5f };
+		bool mShowNodeConnections{ false };
+		bool mShowNodePos{ true };
+		bool mShowAgentCollision{ false };
 		Debug::PersistentDebugBox mDebugBoxBackup = Debug::PersistentDebugBox(Matrix4DRow::Identity, Vector3D(0.0, 0.0, 1.0));
 	};
 

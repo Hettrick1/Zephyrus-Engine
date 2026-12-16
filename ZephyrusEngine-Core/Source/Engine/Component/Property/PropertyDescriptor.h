@@ -43,23 +43,23 @@ namespace Zephyrus
     /// Represents a property exposed to the editor.
     struct PropertyDescriptor
     {
-        std::string name;
+        std::string Name;
         /// A pointer to the value of the property.
-        void* field{ nullptr };
-        PropertyType type;
+        void* PropertyField{ nullptr };
+        PropertyType Type{PropertyType::Float};
 
         /// Whether the value is itself a pointer.
-        bool isPointer = false;
-        Zephyrus::PropertyMetadata metadata = {};
+        bool IsPointer{ false };
+        Zephyrus::PropertyMetadata Metadata = {};
 
         /// Constructs a property descriptor with metadata.
         PropertyDescriptor(const std::string& n, void* f, PropertyType t, const Zephyrus::PropertyMetadata& m)
-            : name(n), field(f), type(t), metadata(m) {
+            : Name(n), PropertyField(f), Type(t), Metadata(m) {
         }
 
         /// Constructs a property descriptor without metadata.
         PropertyDescriptor(const std::string& n, void* f, PropertyType t)
-            : name(n), field(f), type(t), metadata() {
+            : Name(n), PropertyField(f), Type(t), Metadata() {
         }
     };
 }

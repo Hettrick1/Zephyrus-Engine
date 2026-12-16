@@ -13,6 +13,7 @@ namespace Zephyrus::Inputs
         std::unordered_map<int, float> mMouseValues;
         float mValue = 0.f;
         std::function<void(float)> mOnTriggered;
+
     public:
         /// Constructs a 1D axis action.
         InputActionAxis1D(const std::string& pName)

@@ -7,26 +7,26 @@
 namespace Zephyrus::Physics
 {
     /// Converts a vector to a Bullet vector.
-    inline btVector3 ToBtVec3(const Vector3D& v) 
+    inline btVector3 ToBtVec3(const Vector3D& pVector) 
     {
-        return btVector3{ v.x, v.y, v.z };
+        return btVector3{ pVector.x, pVector.y, pVector.z };
     }
 
     /// Converts a Bullet vector to a vector.
-    inline Vector3D FromBtVec3(const btVector3& v) 
+    inline Vector3D FromBtVec3(const btVector3& pVector) 
     {
-        return Vector3D{ v.x(), v.y(), v.z() };
+        return Vector3D{ pVector.x(), pVector.y(), pVector.z() };
     }
 
     /// Converts a quaternion to a Bullet quaternion.
-    inline btQuaternion ToBtQuat(const Quaternion& q) 
+    inline btQuaternion ToBtQuat(const Quaternion& pQuaternion) 
     {
-        return btQuaternion{ q.x, q.y, q.z, q.w };
+        return btQuaternion{ pQuaternion.x, pQuaternion.y, pQuaternion.z, pQuaternion.w };
     }
 
     /// Converts a Bullet quaternion to a quaternion.
-    inline Quaternion FromBtQuat(const btQuaternion& q) 
+    inline Quaternion FromBtQuat(const btQuaternion& pQuaternion) 
     {
-        return Quaternion{ q.x(), q.y(), q.z(), q.w() };
+        return Quaternion{ pQuaternion.x(), pQuaternion.y(), pQuaternion.z(), pQuaternion.w() };
     }
 }

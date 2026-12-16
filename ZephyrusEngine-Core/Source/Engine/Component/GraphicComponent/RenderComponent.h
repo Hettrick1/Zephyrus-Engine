@@ -28,7 +28,7 @@ namespace Zephyrus::ActorComponent
 		/// Returns a reference of the material instance.
 		inline Material::MaterialInstance& GetMaterialInstance() { return mMaterial; }
 		/// Sets the base material.
-		void SetMaterial(Material::IMaterial* newMaterial);
+		void SetMaterial(Material::IMaterial* pNewMaterial);
 	};
 
 }

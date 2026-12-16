@@ -20,14 +20,14 @@ namespace Zephyrus::ActorComponent
     class BulletColliderComponent : public Component
     {
     protected:
-        btCollisionShape* mShape = nullptr;
-        btGhostObject* mGhost = nullptr;
+        btCollisionShape* mShape{ nullptr };
+        btGhostObject* mGhost{ nullptr };
         /// The overlaps found during the previous update.
         std::unordered_map<const btCollisionObject*, HitResult> mPreviousOverlaps;
         std::vector<Zephyrus::Physics::ICollisionListener*> mListeners;
         /// Whether the collider only detects overlaps.
-        bool mIsQuery = false;
-        bool mIgnoreSelf = true;
+        bool mIsQuery{ false };
+        bool mIgnoreSelf{ true };
     public:
         /// Constructs a collider.
         BulletColliderComponent(Actor* pOwner, const std::string& pName = "");

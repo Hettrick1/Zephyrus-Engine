@@ -15,7 +15,8 @@ namespace Zephyrus::Physics
 	class PhysicsDebugRenderer;
 }
 
-namespace Zephyrus::ActorComponent {
+namespace Zephyrus::ActorComponent 
+{
 	class Actor;
 }
 
@@ -27,17 +28,15 @@ using Zephyrus::ActorComponent::SkySphereComponent;
 using Zephyrus::ActorComponent::CameraComponent;
 using Zephyrus::Assets::VertexArrayOpenGL;
 
-/**
- * @brief OpenGL renderer implementation for rendering sprites, meshes, sky spheres, HUD, and debug elements.
- * Handles the rendering pipeline using OpenGL, manages renderable components, and provides debug visualization.
- */
-namespace Zephyrus::Render {
+namespace Zephyrus::Render 
+{
+	/// Represents the OpenGL implementation of the renderer.
 	class RendererOpenGl : public IRenderer
 	{
 	private:
 		Window* mWindow{ nullptr };
 		VertexArrayOpenGL* mFullscreenQuadVAO{ nullptr };
-		VertexArrayOpenGL* mVAO{ nullptr };
+		VertexArrayOpenGL* mSpriteVAO{ nullptr };
 		std::vector<SpriteComponent*> mSprites;
 		std::vector<MeshComponent*> mMeshes;
 		IShaderProgram* mSpriteShaderProgram{ nullptr };
@@ -52,37 +51,37 @@ namespace Zephyrus::Render {
 		HudManager* mHud{ nullptr };
 		DebugRenderer* mDebugRenderer{ nullptr };
 		Physics::PhysicsDebugRenderer* mPhysicsDebugRenderer{ nullptr };
-		bool mWireFrameMode;
+		bool mWireFrameMode{ false };
 		std::vector<SkySphereComponent*> mSkySphereComponents;
 		Actor* mSelectedActor{ nullptr };
 		FrameUboOpenGL mFrameUBO;
 		FrameData mFrameData;
-		Vector3D mCameraPosition {0};
+		Vector3D mCameraPosition{ 0 };
 		std::vector<AtmosphereComponent*> mAtmosphereComponents;
-		
-		
+
 	public:
+		/// Constructs the OpenGL renderer.
 		RendererOpenGl();
+		/// Destructs the OpenGL renderer.
 		virtual ~RendererOpenGl() override;
 		RendererOpenGl(const RendererOpenGl&) = delete;
 		RendererOpenGl& operator=(const RendererOpenGl&) = delete;
 
-		// Initializes the OpenGL renderer with the given window
 		bool Initialize(Window& pWindow) override;
 		void BeginDraw() override;
 		void Draw() override;
 		void EndDraw() override;
 
-		void RenderActiveCamera(CameraComponent* cam) override;
+		void RenderActiveCamera(CameraComponent* pCam) override;
 
 		void Close() override;
 		void Unload() override;
 
-		Assets::IMesh* LoadMeshFromData(Assets::MeshData& data) override;
-		Assets::IFont* LoadFont(const std::string& fontPath, const std::string& id, unsigned int pixelHeight = 128) override;
-		Assets::ITexture2D* LoadTexture(const std::string& texturePath, const std::string& id) override;
-		Assets::ICubeMapTexture* LoadCubemap(const std::vector<std::string>& pCubeIds) override;
-		IShader* LoadShader(const std::string& shaderPath, const std::string& id, ShaderType type) override;
+		Assets::IMesh* LoadMeshFromData(Assets::MeshData& pMeshData) override;
+		Assets::IFont* LoadFont(const std::string& pFontPath, const std::string& pFileId, unsigned int pPixelHeight = 128) override;
+		Assets::ITexture2D* LoadTexture(const std::string& pTexturePath, const std::string& pFileId) override;
+		Assets::ICubeMapTexture* LoadCubemap(const std::vector<std::string>& pCubeFileIds) override;
+		IShader* LoadShader(const std::string& pShaderPath, const std::string& pFileId, ShaderType pShaderType) override;
 		IShaderProgram* LoadShaderProgram(std::vector<IShader*> pShaders) override;
 		Material::IMaterial* CreateMaterial() override;
 
@@ -97,7 +96,6 @@ namespace Zephyrus::Render {
 
 		void SetSelectedActor(Actor* pSelectedActor) override;
 
-		// Sets the view matrix for rendering
 		void SetViewMatrix(const Matrix4DRow& pViewMatrix) override;
 		void SetProjMatrix(const Matrix4DRow& pProjMatrix) override;
 
@@ -105,28 +103,27 @@ namespace Zephyrus::Render {
 		void DrawMesh(Material::MaterialInstance& pMaterial, Assets::IMesh* pMesh, const Matrix4DRow& pWorldTransform) const override;
 		void DrawSkyBox(Material::MaterialInstance& pMaterial, Assets::IMesh* pMesh, const Matrix4DRow& pWorldTransform) const override;
 		void DrawSkySphere(Material::MaterialInstance& pMaterial, Assets::IMesh* pMesh, const Matrix4DRow& pWorldTransform) const override;
-		
-		// Draws a debug line between two points with hit information
+
 		void DrawDebugLine(const Vector3D& pStart, const Vector3D& pEnd, const HitResult& pHit) override;
 
+		/// Draws the sky spheres.
 		void DrawSkySphere();
+		/// Draws the meshes.
 		void DrawMeshes();
+		/// Draws the sprites.
 		void DrawSprites();
+		/// Draws the HUD.
 		void DrawHud();
-		// Draws a HUD image with the specified texture, rectangle, origin, and tint
 		void DrawHudImage(Assets::ITexture2D* pTexture, Rectangle2D pRect, Vector2D pOrigin, Vector4D pTint) override;
 
-		// Sets the shader program used for rendering sprites
-		void SetSpriteShaderProgram(IShaderProgram* shaderProgram) override;
+		void SetSpriteShaderProgram(IShaderProgram* pShaderProgram) override;
 
-		// Sets the HUD manager
 		void SetHud(HudManager* pHud) override;
 		inline HudManager* GetHud() const override { return mHud; }
 
 		RendererType GetShaderType() const override { return IRenderer::RendererType::OPENGL; }
 		DebugRenderer* GetDebugRenderer() const override { return mDebugRenderer; }
 
-		// Enables or disables wireframe rendering mode
 		void SetWireFrameMode(bool pWireframe) override;
 		bool GetWireFrame() const override { return mWireFrameMode; }
 
@@ -144,7 +141,7 @@ namespace Zephyrus::Render {
 		}
 
 		void SetPhysicsWorldForDebug(Physics::PhysicWorld* pWorld) override;
-		
-		Window* GetWindow() const override {return mWindow; }
+
+		Window* GetWindow() const override { return mWindow; }
 	};
 }

@@ -16,6 +16,7 @@ namespace Zephyrus::Inputs
         std::unordered_map<int, Vector2D> mMouseValues;
         Vector2D value = { 0,0 };
         std::function<void(Vector2D)> mOnTriggered;
+
     public:
         /// Constructs a 2D axis action.
         InputActionAxis2D(const std::string& pName)

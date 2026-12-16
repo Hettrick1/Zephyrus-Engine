@@ -105,7 +105,7 @@ void ConsolePanel::Draw()
     for (const auto& message : mLogMessages)
     {
         ImVec4 color;
-        switch (message.type) {
+        switch (message.Type) {
         case Zephyrus::Debug::LogType::ZLT_INFO:
             color = ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
             break;
@@ -126,15 +126,15 @@ void ConsolePanel::Draw()
             break;
         }
 
-        if (message.type == Zephyrus::Debug::LogType::ZLT_INFO && !mShowInfos
-            || message.type == Zephyrus::Debug::LogType::ZLT_LOAD && !mShowLoads
-            || message.type == Zephyrus::Debug::LogType::ZLT_WARN && !mShowWarns
-            || message.type == Zephyrus::Debug::LogType::ZLT_ERROR && !mShowErrors)
+        if (message.Type == Zephyrus::Debug::LogType::ZLT_INFO && !mShowInfos
+            || message.Type == Zephyrus::Debug::LogType::ZLT_LOAD && !mShowLoads
+            || message.Type == Zephyrus::Debug::LogType::ZLT_WARN && !mShowWarns
+            || message.Type == Zephyrus::Debug::LogType::ZLT_ERROR && !mShowErrors)
         {
             continue;
         }
 
-        ImGui::TextColored(color, "%s", message.text.c_str());
+        ImGui::TextColored(color, "%s", message.Text.c_str());
         ImGui::Separator();
     }
     if (mMessageQuantity < mLogMessages.size() || mNewMessage)

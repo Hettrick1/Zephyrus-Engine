@@ -7,9 +7,9 @@ namespace Zephyrus::ActorComponent
     class CubeColliderComponent : public BulletColliderComponent
     {
     private:
-        Vector3D mHalfExtents = 1.0f;
+        Vector3D mHalfExtents{ 1.0f };
         /// The half extents currently used by the collision shape.
-        Vector3D mAppliedHalfExtents = -1.0f;
+        Vector3D mAppliedHalfExtents{ -1.0f };
     public:
         /// Constructs a cube collider.
         CubeColliderComponent(Actor* pOwner);

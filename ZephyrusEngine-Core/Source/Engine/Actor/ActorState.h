@@ -4,7 +4,8 @@
 namespace Zephyrus::ActorComponent 
 {
     /// Defines the lifecycle states of an actor.
-    enum class ActorState {
+    enum class ActorState 
+    {
         Active,
         Paused,
         Dead

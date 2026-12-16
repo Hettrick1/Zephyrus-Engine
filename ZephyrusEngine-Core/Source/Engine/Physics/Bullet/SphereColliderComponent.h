@@ -7,9 +7,9 @@ namespace Zephyrus::ActorComponent
     class SphereColliderComponent : public BulletColliderComponent
     {
     private:
-        float mRadius = 1.0f;
+        float mRadius{ 1.0f };
         /// The radius currently used by the collision shape.
-        float mAppliedRadius = -1.0f;
+        float mAppliedRadius{ -1.0f };
     public:
         /// Constructs a sphere collider.
         SphereColliderComponent(Actor* pOwner);

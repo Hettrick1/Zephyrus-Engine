@@ -7,7 +7,8 @@
 #include "Interface/IShaderProgram.h"
 #include "RenderComponent.h"
 
-namespace Zephyrus::Assets {
+namespace Zephyrus::Assets 
+{
 	class IMesh;
 }
 
@@ -21,7 +22,7 @@ namespace Zephyrus::ActorComponent
 	protected:
 		Assets::IMesh* mMesh{ nullptr };
 		/// Whether the sky is a sphere rather than a skybox.
-		bool mIsSphere = false;
+		bool mIsSphere{ false };
 		std::vector<std::string> mTexturesPaths;
 
 	public:

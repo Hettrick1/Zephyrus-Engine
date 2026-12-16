@@ -27,11 +27,11 @@ namespace Zephyrus
         if constexpr (std::is_pointer_v<T>)
         {
             // For T = Mesh*, Texture*, ...
-            T** field = static_cast<T**>(desc.field);
+            T** field = static_cast<T**>(desc.PropertyField);
 
             return {
-                desc.name,
-                desc.type,
+                desc.Name,
+                desc.Type,
                 [field, owner](void* val, void* old)
                 {
                     T* oldVal = nullptr;
@@ -55,11 +55,11 @@ namespace Zephyrus
         else
         {
             // For float, bool, ...
-            T* field = static_cast<T*>(desc.field);
+            T* field = static_cast<T*>(desc.PropertyField);
 
             return {
-                desc.name,
-                desc.type,
+                desc.Name,
+                desc.Type,
                 [field, owner](void* val, void* old)
                 {
                     T oldVal = *field;

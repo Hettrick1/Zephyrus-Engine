@@ -68,9 +68,9 @@ namespace Zephyrus::Physics
         mDebugShaderProgram->Use();
         
         auto wt = Matrix4DRow::Identity;
-        mDebugShaderProgram->setVector3f("uColor", Vector3D(0.0, 1.0, 0));
-        mDebugShaderProgram->setMatrix4Row("uViewProj", pView * pProjection);
-        mDebugShaderProgram->setMatrix4Row("uWorldTransform", wt);
+        mDebugShaderProgram->SetVector3f("uColor", Vector3D(0.0, 1.0, 0));
+        mDebugShaderProgram->SetMatrix4Row("uViewProj", pView * pProjection);
+        mDebugShaderProgram->SetMatrix4Row("uWorldTransform", wt);
         glDrawArrays(GL_LINES, 0, static_cast<GLsizei>(mLines.size() / 3));
         glBindVertexArray(0);
         glLineWidth(6);

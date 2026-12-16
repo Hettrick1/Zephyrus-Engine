@@ -4,7 +4,7 @@
 namespace Zephyrus::ComponentFlags
 {
     /// Defines the bit flags of a component.
-    enum Flags : uint8_t
+    enum ComponentFlags : uint8_t
     {
         None = 0,
         /// The component cannot be edited.
@@ -14,21 +14,21 @@ namespace Zephyrus::ComponentFlags
     };
 
     /// Checks whether a flag is set in a mask.
-    constexpr bool HasFlag(uint8_t mask, Flags flag)
+    constexpr bool HasFlag(uint8_t pMask, ComponentFlags pFlag)
     {
-        return (mask & flag) != 0;
+        return (pMask & pFlag) != 0;
     }
 
     /// Adds a flag to a mask.
-    constexpr void AddFlag(uint8_t& mask, Flags flag)
+    constexpr void AddFlag(uint8_t& pMask, ComponentFlags pFlag)
     {
-        mask |= flag;
+        pMask |= pFlag;
     }
 
     /// Removes a flag from a mask.
-    constexpr void RemoveFlag(uint8_t& mask, Flags flag)
+    constexpr void RemoveFlag(uint8_t& pMask, ComponentFlags pFlag)
     {
-        mask &= ~flag;
+        pMask &= ~pFlag;
     }
 
 }

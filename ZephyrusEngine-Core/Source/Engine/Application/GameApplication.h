@@ -26,12 +26,15 @@ namespace Zephyrus::Application
 		Zephyrus::Render::IRenderer* mRenderer{ nullptr };
 		std::string mEditorConfigFile;
 		std::string mStartMapId;
-		bool mIsRunning = true;
+		bool mIsRunning{ true };
 	public:
 		/// Constructs the application.
 		GameApplication(const std::string& pTitle, const std::string& pGameConfigFile);
 		/// Destructs the application.
 		~GameApplication();
+
+		GameApplication(GameApplication const&) = delete;
+		void operator=(GameApplication const&) = delete;
 
 		/// Initializes the game systems and window.
 		void Initialize();

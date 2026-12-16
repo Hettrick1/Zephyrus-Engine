@@ -10,13 +10,14 @@ namespace Zephyrus::ActorComponent
 	{
 	protected:
 		Assets::ITexture2D* mTexture{ nullptr };
-		int mDrawOrder = 0;
-		int mTexWidth = 0;
-		int mTexHeight = 0;
-		int mTexWidthOverride = 0;
-		int mTexHeightOverride = 0;
-		bool mCullOff = false;
-		float aspectRatio = 0.0f, aspectRatioInv = 0.0f;
+		int mDrawOrder{ 0 };
+		int mTexWidth{ 0 };
+		int mTexHeight{ 0 };
+		int mTexWidthOverride{ 0 };
+		int mTexHeightOverride{ 0 };
+		bool mCullOff{ false };
+		float aspectRatio{ 0.0f };
+		float aspectRatioInv{ 0.0f };
 	public:
 		/// Constructs a sprite component.
 		SpriteComponent(Actor* pOwner, const std::string& pName);
@@ -40,7 +41,7 @@ namespace Zephyrus::ActorComponent
 		virtual void Draw(const Zephyrus::Render::IRenderer& pRenderer) override;
 
 		/// Sets whether culling is turned off.
-		void SetCullOff(bool cull);
+		void SetCullOff(bool pCull);
 		Matrix4DRow GetWorldTransform() override;
 
 		/// Sets the draw order of the sprite.

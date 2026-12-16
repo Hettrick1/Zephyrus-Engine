@@ -20,33 +20,33 @@ namespace Zephyrus::AI
 	{
 		GridNode() = default;
 		~GridNode() = default;
-		Vector3D nodePosition = Vector3D::zero;
-		bool isWalkable = true;
+		Vector3D NodePosition = Vector3D::zero;
+		bool IsWalkable = true;
 
-		unsigned gridX = 0u;
-		unsigned gridY = 0u;
+		unsigned int GridX = 0u;
+		unsigned int GridY = 0u;
 
-		std::vector<GridNode*> neighbors;
+		std::vector<GridNode*> Neighbors;
 
 		/// The path cost from the start node.
-		float g = 0.0f;
+		float GCost = 0.0f;
 		/// The estimated cost to the target node.
-		float h = 0.0f;
+		float HCost = 0.0f;
 		/// The total cost, g + h.
-		float f = 0.0f;
+		float FCost = 0.0f;
 		/// The cost multiplier of the node.
-		float weight = 1.0f;
+		float CostWeight = 1.0f;
 
 		/// Whether the pathfinding has already processed the node.
-		bool isClosed = false;
+		bool IsClosed = false;
 
 		/// The previous node in the path.
-		GridNode* parent = nullptr;
+		GridNode* ParentNode = nullptr;
 
 		/// Returns the distance to another node.
-		float GetDistance(GridNode* from)
+		float GetDistance(GridNode* pFrom)
 		{
-			return nodePosition.Distance(from->nodePosition);
+			return NodePosition.Distance(pFrom->NodePosition);
 		}
 	};
 
@@ -59,7 +59,7 @@ namespace Zephyrus::AI
 
 	public:
 		/// Constructs a navigation grid manager.
-		explicit NavGridManager(ISceneContext* context);
+		explicit NavGridManager(ISceneContext* pContext);
 		/// Destructs the navigation grid manager.
 		~NavGridManager();
 
@@ -81,9 +81,9 @@ namespace Zephyrus::AI
 		GridNode* GetNearestNodeFromWorldPosition(const Vector3D& pWorldLocation);
 
 		/// Returns the shortest path between two nodes.
-		std::vector<GridNode*> GetShortestPath(GridNode* startNode, GridNode* targetNode);
+		std::vector<GridNode*> GetShortestPath(GridNode* pStartNode, GridNode* pTargetNode);
 		/// Smooths a path in place.
-		void SmoothPath(std::vector<GridNode*>& inOutPath);
+		void SmoothPath(std::vector<GridNode*>& pInOutPath);
 
 		/// Updates the debug display.
 		void UpdateDebug();

@@ -22,9 +22,9 @@ namespace Zephyrus::Physics
         Vector3D AxisZ;
 
         /// Checks whether a point is inside the box.
-        bool IsPointInOBB(const Vector3D& point) const
+        bool IsPointInOBB(const Vector3D& pPoint) const
         {
-            Vector3D localPos(point.x - Center.x, point.y - Center.y, point.z - Center.z);
+            Vector3D localPos(pPoint.x - Center.x, pPoint.y - Center.y, pPoint.z - Center.z);
 
             float localX = Vector3D::Dot(localPos, AxisX);
             float localY = Vector3D::Dot(localPos, AxisY);

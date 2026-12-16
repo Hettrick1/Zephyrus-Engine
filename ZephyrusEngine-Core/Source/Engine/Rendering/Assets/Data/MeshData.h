@@ -20,16 +20,16 @@ namespace Zephyrus::Assets
             array.reserve(Vertices.size() * 8);
             for (auto& v : Vertices)
             {
-                array.push_back(v.position.x);
-                array.push_back(v.position.z);
-                array.push_back(v.position.y);
+                array.push_back(v.Position.x);
+                array.push_back(v.Position.z);
+                array.push_back(v.Position.y);
 
-                array.push_back(v.normal.x);
-                array.push_back(v.normal.z);
-                array.push_back(v.normal.y);
+                array.push_back(v.Normal.x);
+                array.push_back(v.Normal.z);
+                array.push_back(v.Normal.y);
 
-                array.push_back(v.texCoord.x);
-                array.push_back(-v.texCoord.y);
+                array.push_back(v.TexCoord.x);
+                array.push_back(-v.TexCoord.y);
             }
             return array;
         }

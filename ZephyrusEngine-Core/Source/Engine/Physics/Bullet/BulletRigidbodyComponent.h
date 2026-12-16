@@ -6,7 +6,8 @@
 #include "bulletConversion.h"
 
 #include <string>
-namespace Zephyrus::ActorComponent {
+namespace Zephyrus::ActorComponent 
+{
     /// Defines the types of a rigid body.
     enum class BodyType
     {
@@ -19,20 +20,20 @@ namespace Zephyrus::ActorComponent {
     class BulletRigidbodyComponent : public Component
     {
     private:
-        btRigidBody* mRigidBody = nullptr;
-        btCompoundShape* mCompound = nullptr;
+        btRigidBody* mRigidBody{ nullptr };
+        btCompoundShape* mCompound{ nullptr };
         std::vector<BulletColliderComponent*> mColliders;
-        float mMass = 0.0f;
-        float mFriction = 0.0f;
-        float mRestitution = 0.0f;
+        float mMass{ 0.0f };
+        float mFriction{ 0.0f };
+        float mRestitution{ 0.0f };
 
-        bool mUseGravity = true;
+        bool mUseGravity{ true };
         /// The linear factor on each axis, where 0 locks the axis.
         Vector3D mLockAxes;
         /// The angular factor on each axis, where 0 locks the axis.
         Vector3D mLockAngles;
 
-        BodyType mType = BodyType::Dynamic;
+        BodyType mType{ BodyType::Dynamic };
     public:
         /// Constructs a rigid body component.
         BulletRigidbodyComponent(Actor* pOwner);

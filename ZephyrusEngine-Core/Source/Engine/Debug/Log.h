@@ -43,16 +43,16 @@ namespace Zephyrus::Debug
     private:
 
         /// Returns the current timestamp.
-        static std::string GetTimestamp();
+        static std::string getTimestamp();
 
         /// Returns the color code of a log type.
-        static std::string GetColorCode(LogType pType);
+        static std::string getColorCode(LogType pType);
 
         /// Converts a log type to a string.
-        static std::string LevelToString(LogType pType);
+        static std::string levelToString(LogType pType);
 
         /// Writes a message to the log.
-        static void WriteLog(Logger pLogger, LogType pType, const std::string& pMessage, const char* pFile, int pLine);
+        static void writeLog(Logger pLogger, LogType pType, const std::string& pMessage, const char* pFile, int pLine);
 
         static std::vector<ILogListener*> mListeners;
     };

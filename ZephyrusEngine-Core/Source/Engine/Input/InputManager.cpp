@@ -3,10 +3,8 @@
 
 namespace Zephyrus::Inputs
 {
-    // ---- Constructor ---- //
-
-    InputManager::InputManager(GLFWwindow* window)
-        : mWindow(window)
+    InputManager::InputManager(GLFWwindow* pWindow)
+        : mWindow(pWindow)
     {
     }
 
@@ -15,34 +13,29 @@ namespace Zephyrus::Inputs
        mActions.clear();
    }
     
-    // ---- Create actions ---- //
-
-    InputActionBool& InputManager::CreateBool(const std::string& name)
+    InputActionBool& InputManager::CreateBool(const std::string& pName)
     {
-        mActions[name] = std::make_unique<InputActionBool>(name);
-        return *static_cast<InputActionBool*>(mActions[name].get());
+        mActions[pName] = std::make_unique<InputActionBool>(pName);
+        return *static_cast<InputActionBool*>(mActions[pName].get());
     }
 
-    InputActionAxis1D& InputManager::CreateAxis1D(const std::string& name)
+    InputActionAxis1D& InputManager::CreateAxis1D(const std::string& pName)
     {
-        mActions[name] = std::make_unique<InputActionAxis1D>(name);
-        return *static_cast<InputActionAxis1D*>(mActions[name].get());
+        mActions[pName] = std::make_unique<InputActionAxis1D>(pName);
+        return *static_cast<InputActionAxis1D*>(mActions[pName].get());
     }
 
-    InputActionAxis2D& InputManager::CreateAxis2D(const std::string& name)
+    InputActionAxis2D& InputManager::CreateAxis2D(const std::string& pName)
     {
-        mActions[name] = std::make_unique<InputActionAxis2D>(name);
-        return *static_cast<InputActionAxis2D*>(mActions[name].get());
+        mActions[pName] = std::make_unique<InputActionAxis2D>(pName);
+        return *static_cast<InputActionAxis2D*>(mActions[pName].get());
     }
 
-    InputAction* InputManager::GetAction(const std::string& name)
+    InputAction* InputManager::GetAction(const std::string& pName)
     {
-        auto it = mActions.find(name);
+        auto it = mActions.find(pName);
         return (it != mActions.end()) ? it->second.get() : nullptr;
     }
-
-
-    // ---- Frame update ---- //
 
     void InputManager::NewFrame()
     {
@@ -174,11 +167,8 @@ namespace Zephyrus::Inputs
 
     void InputManager::UpdateGamepad()
     {
-        // Optional: implement later
+        // TODO: Implement
     }
-
-
-    // ---- Callbacks ---- //
 
     void InputManager::OnMouseMove()
     {
@@ -225,9 +215,9 @@ namespace Zephyrus::Inputs
        }
     }
 
-    void InputManager::OnScroll(double xoffset, double yoffset)
+    void InputManager::OnScroll(double pXOffset, double pYOffset)
     {
-        // You can emit a scroll action if needed
+        // TODO: Emit a scroll action if needed
     }
 
     void InputManager::SetPriority()

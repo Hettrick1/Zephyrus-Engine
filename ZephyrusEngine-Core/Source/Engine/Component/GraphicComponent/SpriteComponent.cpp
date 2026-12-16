@@ -106,9 +106,9 @@ namespace Zephyrus::ActorComponent
 		}
 	}
 
-	void SpriteComponent::SetCullOff(bool cull)
+	void SpriteComponent::SetCullOff(bool pCull)
 	{
-		mCullOff = cull;
+		mCullOff = pCull;
 	}
 
 	Matrix4DRow SpriteComponent::GetWorldTransform()

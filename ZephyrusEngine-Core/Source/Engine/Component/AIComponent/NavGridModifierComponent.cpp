@@ -11,12 +11,12 @@ namespace Zephyrus::ActorComponent
 	struct NavGridModifierComponent::Impl
 	{
 		NavGridModifierComponent::Impl() = default;
+
 		Vector3D mVolumeSize{ 10.0f, 10.0f, 10.0f };
 		Debug::PersistentDebugBox mDebugBoxBackup = Debug::PersistentDebugBox(Matrix4DRow::Identity, Vector3D(0.0, 0.0, 1.0));
 		Physics::OrientedBoundingBox mObb = Physics::OrientedBoundingBox(0, 0, Matrix4DRow::Identity);
 
-		float mWeight = 1.0f;
-
+		float mWeight{ 1.0f };
 	};
 	
 	NavGridModifierComponent::NavGridModifierComponent(Actor* pOwner)
@@ -97,10 +97,11 @@ namespace Zephyrus::ActorComponent
 		Component::OnStart();
 	}
 
-	bool NavGridModifierComponent::IsPointInsideVolume(const Vector3D& point) const
+	bool NavGridModifierComponent::IsPointInsideVolume(const Vector3D& pPoint) const
 	{
-		return mImpl->mObb.IsPointInOBB(point);
+		return mImpl->mObb.IsPointInOBB(pPoint);
 	}
+
 	float NavGridModifierComponent::GetWeight() const
 	{
 		return mImpl->mWeight;

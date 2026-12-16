@@ -39,12 +39,12 @@ namespace Zephyrus::ActorComponent
 		}
 	}
 
-	void RenderComponent::SetMaterial(Material::IMaterial* newMaterial)
+	void RenderComponent::SetMaterial(Material::IMaterial* pNewMaterial)
 	{
-		if (mMaterial.GetBaseMaterial() == newMaterial)
+		if (mMaterial.GetBaseMaterial() == pNewMaterial)
 		{
 			return;
 		}
-		mMaterial.SetMaterial(newMaterial);
+		mMaterial.SetMaterial(pNewMaterial);
 	}
 }

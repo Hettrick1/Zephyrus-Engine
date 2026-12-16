@@ -20,6 +20,7 @@ namespace Zephyrus::Material
         std::map<std::string, Vector4D> mVector4DOverrides;
         std::map<std::string, Matrix4DRow> mMatrix4DOverrides;
         std::map<std::string, Assets::ITextureBase*> mTextureOverrides;
+
     public:
         /// Constructs a material instance.
         MaterialInstance() = default;

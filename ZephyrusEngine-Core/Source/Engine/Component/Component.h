@@ -16,10 +16,10 @@ namespace Zephyrus::ActorComponent
 	class Component
 	{
 	protected:
-		bool mIsActive = true;
-		Actor* mOwner = nullptr;
-		int mUpdateOrder = 0;
-		Matrix4DRow mRelativeTransform = Matrix4DRow::Identity;
+		bool mIsActive{ true };
+		Actor* mOwner{ nullptr };
+		int mUpdateOrder{ 0 };
+		Matrix4DRow mRelativeTransform{ Matrix4DRow::Identity };
 		Vector3D mRelativePosition;
 		Vector3D mRelativeSize;
 		Quaternion mRelativeRotation;
@@ -27,8 +27,7 @@ namespace Zephyrus::ActorComponent
 		std::string mType;
 		std::string mComponentName;
 		std::string mComponentId;
-	protected:
-		Component* mParent = nullptr;
+		Component* mParent{ nullptr };
 		std::vector<Component*> mChildren;
 	public:
 		Component() = delete;
@@ -134,7 +133,7 @@ namespace Zephyrus::ActorComponent
 		inline std::vector<std::string> GetTag() const { return mComponentTags; }
 
 		/// Sets the parent of the component, or detaches it with nullptr.
-		void SetParent(Component* parent)
+		void SetParent(Component* pParent)
 		{
 			if (mParent)
 			{
@@ -142,7 +141,7 @@ namespace Zephyrus::ActorComponent
 				std::erase(siblings, this);
 			}
 
-			mParent = parent;
+			mParent = pParent;
 
 			if (mParent)
 			{
@@ -151,20 +150,20 @@ namespace Zephyrus::ActorComponent
 		}
 
 		/// Adds a child to the component.
-		void AddChild(Component* child)
+		void AddChild(Component* pChild)
 		{
-			if (!child) 
+			if (!pChild)
 				return;
-			child->SetParent(this);
+			pChild->SetParent(this);
 		}
 
 		/// Removes a child from the component.
-		void RemoveChild(Component* child)
+		void RemoveChild(Component* pChild)
 		{
-			if (!child || child->mParent != this)
+			if (!pChild || pChild->mParent != this)
 				return;
-			child->SetParent(nullptr);
-			std::erase(mChildren, child);
+			pChild->SetParent(nullptr);
+			std::erase(mChildren, pChild);
 		}
 
 		/// Returns the parent of the component, or nullptr if none is set.

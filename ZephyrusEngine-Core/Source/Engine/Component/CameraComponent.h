@@ -20,17 +20,17 @@ namespace Zephyrus::ActorComponent
     private:
         Matrix4DRow mViewMatrix = Matrix4DRow::Identity;
         Matrix4DRow mProjMatrix = Matrix4DRow::Identity;
-        float mFov = 70.0f;
-        float mOldFov = mFov;
-        float mWidth = 1920.0f;
-        float mOldWidth = mWidth;
-        float mHeight = 1080.0f;
-        float mOldHeight = mHeight;
-        float mNearClip = 0.1f;
-        float mOldNear = mNearClip;
-        float mFarClip = 10000.0f;
-        float mOldFar = mFarClip;
-        Zephyrus::Render::IRenderTarget* mRenderTarget = nullptr;
+        float mFov{ 70.0f };
+        float mOldFov{ mFov };
+        float mWidth{ 1920.0f };
+        float mOldWidth{ mWidth };
+        float mHeight{ 1080.0f };
+        float mOldHeight{ mHeight };
+        float mNearClip{ 0.1f };
+        float mOldNear{ mNearClip };
+        float mFarClip{ 10000.0f };
+        float mOldFar{ mFarClip };
+        Render::IRenderTarget* mRenderTarget{ nullptr };
     public:
         /// Constructs a camera component.
         CameraComponent(Actor* pOwner, int pWidth = 1920, int pHeight = 1080, CameraUsage pUsage = CameraUsage::Game);

@@ -23,8 +23,8 @@ namespace Zephyrus::Debug
     /// Represents a log message.
     struct ZPMessage
     {
-        std::string text;
-        LogType type;
-        Logger logger;
+        std::string Text;
+        LogType Type;
+        Logger Logger;
     };
 }

@@ -29,7 +29,7 @@ namespace Zephyrus::ActorComponent
 		void OnStart() override;
 
 		/// Checks whether a point is inside the volume.
-		bool IsPointInsideVolume(const Vector3D& point) const;
+		bool IsPointInsideVolume(const Vector3D& pPoint) const;
 		/// Returns the weight of the modifier.
 		float GetWeight() const;
 	};

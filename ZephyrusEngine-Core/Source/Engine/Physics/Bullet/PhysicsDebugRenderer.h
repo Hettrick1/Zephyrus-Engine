@@ -32,6 +32,7 @@ namespace Zephyrus::Physics
         /// Sets the physics world to draw.
         void SetWorld(PhysicWorld* pWorld);
 
+        // Overrides from btIDebugDraw
         void drawLine(const btVector3& from, const btVector3& to, const btVector3& color) override;
         void drawContactPoint(const btVector3&, const btVector3&, btScalar, int, const btVector3&) override {}
         void reportErrorWarning(const char* warningString) override { printf("Bullet warning: %s\n", warningString); }

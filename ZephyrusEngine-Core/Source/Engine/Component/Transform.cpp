@@ -19,25 +19,25 @@ namespace Zephyrus::ActorComponent
     void Transform::SetPosition(const Vector3D& newPosition)
     {
         mPosition = newPosition;
-        ComputeWorldTransform();
+        mNeedsToUpdate = true;
     }
 
     void Transform::Translate(const Vector3D& pTranslation)
     {
         mPosition += pTranslation;
-        ComputeWorldTransform();
+        mNeedsToUpdate = true;
     }
 
     void Transform::SetSize(const Vector3D& newSize)
     {
         mSize = newSize;
-        ComputeWorldTransform();
+        mNeedsToUpdate = true;
     }
 
     void Transform::SetRotation(const Quaternion& newRotation)
     {
         mRotation = newRotation;
-        ComputeWorldTransform();
+        mNeedsToUpdate = true;
     }
 
     void Transform::SetOwner(Actor* pOwner)
@@ -51,7 +51,7 @@ namespace Zephyrus::ActorComponent
         mPitch += pAngle;
         Quaternion newX(Vector3D::unitX, piAngle);
         mRotation = Quaternion::Concatenate(newX, mRotation);
-        ComputeWorldTransform();
+        mNeedsToUpdate = true;
     }
 
     void Transform::RotateY(float pAngle)
@@ -60,7 +60,7 @@ namespace Zephyrus::ActorComponent
         mRoll += pAngle;
         Quaternion newY(Vector3D::unitY, piAngle);
         mRotation = Quaternion::Concatenate(newY, mRotation);
-        ComputeWorldTransform();
+        mNeedsToUpdate = true;
     }
 
     void Transform::RotateZ(float pAngle)
@@ -69,14 +69,16 @@ namespace Zephyrus::ActorComponent
         mYaw += pAngle;
         Quaternion newZ(Vector3D::unitZ, piAngle);
         mRotation = Quaternion::Concatenate(newZ, mRotation);
-        ComputeWorldTransform();
+        mNeedsToUpdate = true;
     }
 
-    void Transform::ComputeWorldTransform()
+    void Transform::computeWorldTransform()
     {
         mWorldTransform = Matrix4DRow::CreateScale(mSize);
         mWorldTransform *= Matrix4DRow::CreateFromQuaternion(mRotation);
         mWorldTransform *= Matrix4DRow::CreateTranslation(mPosition);
+
+        mNeedsToUpdate = false;
     }
 }
 

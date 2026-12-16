@@ -266,9 +266,9 @@ namespace Zephyrus::Render {
 
 	void DebugRenderer::Impl::SetUniforms(const Matrix4DRow& worldTransform, const Vector3D& color)
 	{
-		mDebugShaderProgram->setMatrix4Row("uViewProj", mView * mProj);
-		mDebugShaderProgram->setMatrix4Row("uWorldTransform", worldTransform);
-		mDebugShaderProgram->setVector3f("uColor", Vector3D(1.0f, 0.7f, 0.0f));
+		mDebugShaderProgram->SetMatrix4Row("uViewProj", mView * mProj);
+		mDebugShaderProgram->SetMatrix4Row("uWorldTransform", worldTransform);
+		mDebugShaderProgram->SetVector3f("uColor", Vector3D(1.0f, 0.7f, 0.0f));
 	}
 
 	void DebugRenderer::Impl::DrawDebugBoxes()
@@ -301,8 +301,8 @@ namespace Zephyrus::Render {
 		mDebugVertexColorShaderProgram->Use();
 
 		auto wt = Matrix4DRow::Identity;
-		mDebugVertexColorShaderProgram->setMatrix4Row("uViewProj", mView * mProj);
-		mDebugVertexColorShaderProgram->setMatrix4Row("uWorldTransform", wt);
+		mDebugVertexColorShaderProgram->SetMatrix4Row("uViewProj", mView * mProj);
+		mDebugVertexColorShaderProgram->SetMatrix4Row("uWorldTransform", wt);
 		glDrawArrays(GL_LINES, 0, mNbOfBoxVertices);
 		glBindVertexArray(0);
 	}
@@ -337,8 +337,8 @@ namespace Zephyrus::Render {
 		mDebugVertexColorShaderProgram->Use();
 
 		auto wt = Matrix4DRow::Identity;
-		mDebugVertexColorShaderProgram->setMatrix4Row("uViewProj", mView * mProj);
-		mDebugVertexColorShaderProgram->setMatrix4Row("uWorldTransform", wt);
+		mDebugVertexColorShaderProgram->SetMatrix4Row("uViewProj", mView * mProj);
+		mDebugVertexColorShaderProgram->SetMatrix4Row("uWorldTransform", wt);
 		glDrawArrays(GL_LINES, 0, static_cast<GLsizei>(mNbOfLineVertices));
 		glBindVertexArray(0);
 	}
@@ -394,16 +394,16 @@ namespace Zephyrus::Render {
 		mDebugVertexColorShaderProgram->Use();
 
 		auto wt = Matrix4DRow::Identity;
-		mDebugVertexColorShaderProgram->setMatrix4Row("uViewProj", mView * mProj);
-		mDebugVertexColorShaderProgram->setMatrix4Row("uWorldTransform", wt);
+		mDebugVertexColorShaderProgram->SetMatrix4Row("uViewProj", mView * mProj);
+		mDebugVertexColorShaderProgram->SetMatrix4Row("uWorldTransform", wt);
 		glDrawArrays(GL_LINES, 0, static_cast<GLsizei>(mNbOfArrowLineVertices));
 		glBindVertexArray(0);
 
 		glBindVertexArray(mDebugArrowTriangleVao);
 		mDebugVertexColorShaderProgram->Use();
 
-		mDebugVertexColorShaderProgram->setMatrix4Row("uViewProj", mView * mProj);
-		mDebugVertexColorShaderProgram->setMatrix4Row("uWorldTransform", wt);
+		mDebugVertexColorShaderProgram->SetMatrix4Row("uViewProj", mView * mProj);
+		mDebugVertexColorShaderProgram->SetMatrix4Row("uWorldTransform", wt);
 		glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(mNbOfArrowTriangleVertices));
 		glBindVertexArray(0);
 	}
@@ -437,9 +437,9 @@ namespace Zephyrus::Render {
 
 				glLineWidth((GLfloat)box.LineWidth);
 
-				mDebugShaderProgram->setMatrix4Row("uWorldTransform", wt);
-				mDebugShaderProgram->setMatrix4Row("uViewProj", mView * mProj);
-				mDebugShaderProgram->setVector3f("uColor", box.Color);
+				mDebugShaderProgram->SetMatrix4Row("uWorldTransform", wt);
+				mDebugShaderProgram->SetMatrix4Row("uViewProj", mView * mProj);
+				mDebugShaderProgram->SetVector3f("uColor", box.Color);
 
 				glDrawArrays(GL_LINES, 0, 24);
 			}
@@ -465,9 +465,9 @@ namespace Zephyrus::Render {
 			wt *= Matrix4DRow::CreateFromQuaternion(box.GetRotation());
 			wt *= Matrix4DRow::CreateTranslation(box.GetTranslation());
 
-			mDebugShaderProgram->setMatrix4Row("uWorldTransform", wt);
-			mDebugShaderProgram->setMatrix4Row("uViewProj", mView * mProj);
-			mDebugShaderProgram->setVector3f("uColor", Vector3D(0, 1, 0));
+			mDebugShaderProgram->SetMatrix4Row("uWorldTransform", wt);
+			mDebugShaderProgram->SetMatrix4Row("uViewProj", mView * mProj);
+			mDebugShaderProgram->SetVector3f("uColor", Vector3D(0, 1, 0));
 
 			glDrawArrays(GL_LINES, 0, 24);
 		}

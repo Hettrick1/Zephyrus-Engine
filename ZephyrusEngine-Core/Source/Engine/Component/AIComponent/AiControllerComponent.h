@@ -30,7 +30,7 @@ namespace Zephyrus::ActorComponent
 		void Update() override;
 
 		/// Sets the target of the AI.
-		void SetTarget(const Vector3D& target);
+		void SetTarget(const Vector3D& pTarget);
 		/// Resets the target of the AI.
 		void ResetTarget();
 	};

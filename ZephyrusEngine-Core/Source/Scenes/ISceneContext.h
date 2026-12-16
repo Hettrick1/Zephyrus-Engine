@@ -33,14 +33,18 @@ namespace Zephyrus::AI
     class NavGridManager;
 }
 
-class CameraManager;
+namespace Zephyrus
+{
+    class CameraManager;
+}
 
-class ISceneContext {
+class ISceneContext 
+{
 public:
     virtual ~ISceneContext() = default;
     virtual Zephyrus::Physics::PhysicWorld* GetPhysicsWorld() = 0;
     virtual Zephyrus::Render::IRenderer* GetRenderer() = 0;
-    virtual CameraManager* GetCameraManager() = 0;
+    virtual Zephyrus::CameraManager* GetCameraManager() = 0;
     virtual Zephyrus::Factory::ComponentFactory* GetComponentFactory() = 0;
     virtual Zephyrus::Factory::IPrefabFactory* GetPrefabFactory() = 0;
     virtual Zephyrus::Factory::ISceneFactory* GetSceneFactory() = 0;

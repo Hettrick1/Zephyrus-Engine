@@ -66,24 +66,24 @@ namespace Zephyrus::Render
 		virtual void Use() = 0;
 		
 		/// Sets a float uniform.
-		virtual void setFloat(const char* pName, float pValue) = 0;
+		virtual void SetFloat(const char* pName, float pValue) = 0;
 		/// Sets an integer uniform.
-		virtual void setInteger(const char* pName, int pValue) = 0;
+		virtual void SetInteger(const char* pName, int pValue) = 0;
 		/// Sets a vec2 uniform from two floats.
-		virtual void setVector2f(const char* pName, float pX, float pY) = 0;
+		virtual void SetVector2f(const char* pName, float pX, float pY) = 0;
 		/// Sets a vec2 uniform from a Vector2D.
-		virtual void setVector2f(const char* pName, const Vector2D& pValue) = 0;
+		virtual void SetVector2f(const char* pName, const Vector2D& pValue) = 0;
 		/// Sets a vec3 uniform from three floats.
-		virtual void setVector3f(const char* pName, float pX, float pY, float pZ) = 0;
+		virtual void SetVector3f(const char* pName, float pX, float pY, float pZ) = 0;
 		/// Sets a vec3 uniform from a Vector3D.
-		virtual void setVector3f(const char* pName, const Vector3D& pValue) = 0;
+		virtual void SetVector3f(const char* pName, const Vector3D& pValue) = 0;
 		/// Sets a vec4 uniform from four floats.
-		virtual void setVector4f(const char* pName, float pX, float pY, float pZ, float pW) = 0;
+		virtual void SetVector4f(const char* pName, float pX, float pY, float pZ, float pW) = 0;
 		/// Sets a vec4 uniform from a Vector4D.
-		virtual void setVector4f(const char* pName, const Vector4D& pValue) = 0;
+		virtual void SetVector4f(const char* pName, const Vector4D& pValue) = 0;
 		/// Sets a mat4 uniform from a column-major matrix.
-		virtual void setMatrix4(const char* pName, const Matrix4D& pValue) = 0;
+		virtual void SetMatrix4(const char* pName, const Matrix4D& pValue) = 0;
 		/// Sets a mat4 uniform from a row-major matrix.
-		virtual void setMatrix4Row(const char* pName, const Matrix4DRow& pValue) = 0;
+		virtual void SetMatrix4Row(const char* pName, const Matrix4DRow& pValue) = 0;
 	}; 
 }

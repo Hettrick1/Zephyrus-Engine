@@ -19,30 +19,30 @@
 
 namespace Zephyrus::Assets {
 	
-	ITexture2D* AssetsManager::LoadTexture(const std::string& pId, bool pForceReload)
+	ITexture2D* AssetsManager::LoadTexture(const std::string& pFileId, bool pForceReload)
 	{
-		if (!mTextures.contains(pId) || pForceReload) {
-			mTextures[pId] = LoadTextureFromFile(pId);
-			return mTextures[pId];
+		if (!mTextures.contains(pFileId) || pForceReload) {
+			mTextures[pFileId] = loadTextureFromFile(pFileId);
+			return mTextures[pFileId];
 		}
-		return mTextures[pId];
+		return mTextures[pFileId];
 	}
 
-	ITexture2D* AssetsManager::GetTexture(const std::string& pId)
+	ITexture2D* AssetsManager::GetTexture(const std::string& pFileId)
 	{
-		if (!mTextures.contains(pId)) {
+		if (!mTextures.contains(pFileId)) {
 			std::ostringstream loadError;
-			loadError << "Texture " << pId << " does not exists in assets manager\n";
+			loadError << "Texture " << pFileId << " does not exists in assets manager\n";
 			ZP_CORE_ERROR(loadError.str());
 			return nullptr;
 		}
-		return mTextures[pId];
+		return mTextures[pFileId];
 	}
 
-	ICubeMapTexture* AssetsManager::LoadCubemap(const std::vector<std::string>& pCubeIds, const std::string& pName, bool pForceReload)
+	ICubeMapTexture* AssetsManager::LoadCubemap(const std::vector<std::string>& pCubeFileIds, const std::string& pName, bool pForceReload)
 	{
 		if (!mCubemaps.contains(pName) || pForceReload) {
-			mCubemaps[pName] = LoadCubemapFromFile(pCubeIds);
+			mCubemaps[pName] = loadCubemapFromFile(pCubeFileIds);
 			return mCubemaps[pName];
 		}
 		return mCubemaps[pName];
@@ -71,92 +71,92 @@ namespace Zephyrus::Assets {
 		mFileDataBase.Init(mContext);
 	}
 
-	IMesh* AssetsManager::LoadMesh(const std::string& pId, bool pForceReload)
+	IMesh* AssetsManager::LoadMesh(const std::string& pFileId, bool pForceReload)
 	{
-		if (!mMeshes.contains(pId) || pForceReload) {
-			auto data = LoadMeshData(pId);
-			mMeshes[pId] = mContext->GetRenderer()->LoadMeshFromData(data);
-			return mMeshes[pId];
+		if (!mMeshes.contains(pFileId) || pForceReload) {
+			auto data = loadMeshData(pFileId);
+			mMeshes[pFileId] = mContext->GetRenderer()->LoadMeshFromData(data);
+			return mMeshes[pFileId];
 		}
-		return mMeshes[pId];
+		return mMeshes[pFileId];
 	}
 
-	IMesh* AssetsManager::GetMesh(const std::string& pId)
+	IMesh* AssetsManager::GetMesh(const std::string& pFileId)
 	{
-		if (!mMeshes.contains(pId)) {
+		if (!mMeshes.contains(pFileId)) {
 			std::ostringstream loadError;
-			loadError << "Mesh " << pId << " does not exists in assets manager\n";
+			loadError << "Mesh " << pFileId << " does not exists in assets manager\n";
 			ZP_CORE_ERROR(loadError.str());
 			return nullptr;
 		}
-		return mMeshes[pId];
+		return mMeshes[pFileId];
 	}
 
-	IFont* AssetsManager::LoadFont(const std::string& pId, bool pForceReload)
+	IFont* AssetsManager::LoadFont(const std::string& pFileId, bool pForceReload)
 	{
-		if (!mFonts.contains(pId) || pForceReload) {
-			mFonts[pId] = LoadFontFromFile(pId);
-			return mFonts[pId];
+		if (!mFonts.contains(pFileId) || pForceReload) {
+			mFonts[pFileId] = loadFontFromFile(pFileId);
+			return mFonts[pFileId];
 		}
-		return mFonts[pId];
+		return mFonts[pFileId];
 	}
 
-	IFont* AssetsManager::GetFont(const std::string& pId)
+	IFont* AssetsManager::GetFont(const std::string& pFileId)
 	{
-		if (!mFonts.contains(pId)) {
+		if (!mFonts.contains(pFileId)) {
 			std::ostringstream loadError;
-			loadError << "Font " << pId << " does not exists in assets manager\n";
+			loadError << "Font " << pFileId << " does not exists in assets manager\n";
 			ZP_CORE_ERROR(loadError.str());
 			return nullptr;
 		}
-		return mFonts[pId];
+		return mFonts[pFileId];
 	}
 
-	Render::IShader* AssetsManager::LoadShader(const std::string& pId, Render::ShaderType pType, bool pForceReload)
+	Render::IShader* AssetsManager::LoadShader(const std::string& pFileId, Render::ShaderType pShaderType, bool pForceReload)
 	{
-		if (!mShaders.contains(pId) || pForceReload) {
-			mShaders[pId] = LoadShaderFromFile(pId, pType);
-			return mShaders[pId];
+		if (!mShaders.contains(pFileId) || pForceReload) {
+			mShaders[pFileId] = loadShaderFromFile(pFileId, pShaderType);
+			return mShaders[pFileId];
 		}
-		return mShaders[pId];
+		return mShaders[pFileId];
 	}
 
-	Render::IShader* AssetsManager::GetShader(const std::string& pId)
+	Render::IShader* AssetsManager::GetShader(const std::string& pFileId)
 	{
-		if (!mShaders.contains(pId)) {
+		if (!mShaders.contains(pFileId)) {
 			std::ostringstream loadError;
-			loadError << "Shader " << pId << " does not exists in assets manager\n";
+			loadError << "Shader " << pFileId << " does not exists in assets manager\n";
 			ZP_CORE_ERROR(loadError.str());
 		}
-		return mShaders[pId];
+		return mShaders[pFileId];
 	}
 
 	Render::IShaderProgram* AssetsManager::LoadShaderProgram(const std::vector<Render::IShader*>& pShaders, const std::string& pName, bool pForceReload)
 	{
 		if (!mShaderPrograms.contains(pName) || pForceReload) {
-			mShaderPrograms[pName] = LoadProgramWithShaders(pShaders);
+			mShaderPrograms[pName] = loadProgramWithShaders(pShaders);
 			return mShaderPrograms[pName];
 		}
 		return mShaderPrograms[pName];
 	}
 
-	Material::IMaterial* AssetsManager::LoadMaterial(const std::string& pId, bool pForceReleoad)
+	Material::IMaterial* AssetsManager::LoadMaterial(const std::string& pFileId, bool pForceReload)
 	{
-		if (!mMaterials.contains(pId) || pForceReleoad) {
-			mMaterials[pId] = LoadMaterialFromFile(pId);
-			return mMaterials[pId];
+		if (!mMaterials.contains(pFileId) || pForceReload) {
+			mMaterials[pFileId] = loadMaterialFromFile(pFileId);
+			return mMaterials[pFileId];
 		}
-		return mMaterials[pId];
+		return mMaterials[pFileId];
 	}
 
-	Material::IMaterial* AssetsManager::GetMaterial(const std::string& pId)
+	Material::IMaterial* AssetsManager::GetMaterial(const std::string& pFileId)
 	{
-		if (!mMaterials.contains(pId)) {
+		if (!mMaterials.contains(pFileId)) {
 			std::ostringstream loadError;
-			loadError << "Material " << pId << " does not exists in assets manager\n";
+			loadError << "Material " << pFileId << " does not exists in assets manager\n";
 			ZP_CORE_ERROR(loadError.str());
 		}
-		return mMaterials[pId];
+		return mMaterials[pFileId];
 	}
 
 	void AssetsManager::CleanUp()
@@ -220,16 +220,16 @@ namespace Zephyrus::Assets {
 		mMaterials.clear();
 	}
 
-	ITexture2D* AssetsManager::LoadTextureFromFile(const std::string& pId)
+	ITexture2D* AssetsManager::loadTextureFromFile(const std::string& pFileId)
 	{
-		return mContext->GetRenderer()->LoadTexture(mFileDataBase.GetPathFromID(pId), pId);
+		return mContext->GetRenderer()->LoadTexture(mFileDataBase.GetPathFromID(pFileId), pFileId);
 	}
 
-	MeshData AssetsManager::LoadMeshData(const std::string& pId)
+	MeshData AssetsManager::loadMeshData(const std::string& pFileId)
 	{
-		std::string path =mFileDataBase.GetPathFromID(pId);
+		std::string path =mFileDataBase.GetPathFromID(pFileId);
 		MeshData data;
-		data.SourceFileId = pId;
+		data.SourceFileId = pFileId;
 
 		std::string extension = std::filesystem::path(path).extension().string();
 		std::transform(extension.begin(), extension.end(), extension.begin(), ::tolower);
@@ -290,27 +290,27 @@ namespace Zephyrus::Assets {
 		return data;
 	}
 
-	IFont* AssetsManager::LoadFontFromFile(const std::string& pId)
+	IFont* AssetsManager::loadFontFromFile(const std::string& pFileId)
 	{
-		return mContext->GetRenderer()->LoadFont(mFileDataBase.GetPathFromID(pId), pId);
+		return mContext->GetRenderer()->LoadFont(mFileDataBase.GetPathFromID(pFileId), pFileId);
 	}
 
-	Render::IShader* AssetsManager::LoadShaderFromFile(const std::string& pId, ShaderType pType)
+	Render::IShader* AssetsManager::loadShaderFromFile(const std::string& pFileId, ShaderType pShaderType)
 	{
-		return mContext->GetRenderer()->LoadShader(mFileDataBase.GetPathFromID(pId), pId, pType);
+		return mContext->GetRenderer()->LoadShader(mFileDataBase.GetPathFromID(pFileId), pFileId, pShaderType);
 	}
 
-	Render::IShaderProgram* AssetsManager::LoadProgramWithShaders(const std::vector<Render::IShader*>& pShaders) const
+	Render::IShaderProgram* AssetsManager::loadProgramWithShaders(const std::vector<Render::IShader*>& pShaders) const
 	{
 		return mContext->GetRenderer()->LoadShaderProgram(pShaders);
 	}
 
-	ICubeMapTexture* AssetsManager::LoadCubemapFromFile(const std::vector<std::string>& pCubeIds) const
+	ICubeMapTexture* AssetsManager::loadCubemapFromFile(const std::vector<std::string>& pCubeFileIds) const
 	{		
-		return mContext->GetRenderer()->LoadCubemap(pCubeIds);
+		return mContext->GetRenderer()->LoadCubemap(pCubeFileIds);
 	}
 
-	Material::IMaterial* AssetsManager::LoadMaterialFromFile(const std::string& pMaterialFileId)
+	Material::IMaterial* AssetsManager::loadMaterialFromFile(const std::string& pMaterialFileId)
 	{
 		auto mat = mContext->GetRenderer()->CreateMaterial();
 		mat->SetMaterialFileId(pMaterialFileId);
@@ -326,72 +326,4 @@ namespace Zephyrus::Assets {
 		}
 		return mat;
 	}
-
-	// std::string AssetsManager::GetFullPath(const std::string& pPath, AssetType pType)
-	// {
-	// 	// TODO : Refactor this
-	// 	std::string newPath;
-	// 	switch (pType)
-	// 	{
-	// 	case AssetType::Texture:
-	// 	{
-	// 		if (pPath.find(IMPORT_PATH) == std::string::npos)
-	// 		{
-	// 			newPath = IMPORT_PATH + pPath;
-	// 			if (newPath.find(".png") == std::string::npos && newPath.find(".jpg") == std::string::npos)
-	// 			{
-	// 				newPath = pPath;
-	// 			}
-	// 			break;
-	// 		}
-	// 		newPath = pPath;
-	// 		break;
-	// 	}
-	// 	case AssetType::Mesh:
-	// 	{
-	// 		if (pPath.find(MESH_PATH) == std::string::npos)
-	// 		{
-	// 			newPath = MESH_PATH + pPath;
-	// 			if (newPath.find(".obj") == std::string::npos)
-	// 			{
-	// 				newPath = pPath;
-	// 			}
-	// 			break;
-	// 		}
-	// 		newPath = pPath;
-	// 		break;
-	// 	}
-	// 	case AssetType::Font:
-	// 	{
-	// 		if (pPath.find(FONT_PATH) == std::string::npos)
-	// 		{
-	// 			newPath = FONT_PATH + pPath;
-	// 			break;
-	// 		}
-	// 		newPath = pPath;
-	// 		break;
-	// 	}
-	// 	case AssetType::Shader:
-	// 	{
-	// 		if (pPath.find(SHADER_PATH) == std::string::npos)
-	// 		{
-	// 			newPath = SHADER_PATH + pPath;
-	// 			if (newPath.find(".obj") == std::string::npos)
-	// 			{
-	// 				newPath = pPath;
-	// 			}
-	// 			break;
-	// 		}
-	// 		newPath = pPath;
-	// 		break;
-	// 	}
-	// 	default:
-	// 	{
-	// 		newPath = pPath;
-	// 		break;
-	// 	}
-	// 	}
-	// 	return newPath;
-	// 	//return pPath;
-	// }
 }

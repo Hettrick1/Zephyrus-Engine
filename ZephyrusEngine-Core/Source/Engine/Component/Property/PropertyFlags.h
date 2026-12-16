@@ -4,7 +4,7 @@
 namespace Zephyrus::PropertyFlags
 {
     /// Defines the bit flags of a property.
-    enum Flags : uint16_t
+    enum EditorPropertyFlags : uint16_t
     {
         None = 0,
         Fixed_Size = 1 << 0,
@@ -22,27 +22,27 @@ namespace Zephyrus::PropertyFlags
     };
 
     /// Checks whether a flag is set in a mask.
-    constexpr bool HasFlag(uint16_t mask, Flags flag)
+    constexpr bool HasFlag(uint16_t pMask, EditorPropertyFlags pFlag)
     {
-        return (mask & flag) != 0;
+        return (pMask & pFlag) != 0;
     }
 
     /// Checks whether a flag is not set in a mask.
-    constexpr bool HasNotFlag(uint16_t mask, Flags flag)
+    constexpr bool HasNotFlag(uint16_t pMask, EditorPropertyFlags pFlag)
     {
-        return (mask & flag) == 0;
+        return (pMask & pFlag) == 0;
     }
 
     /// Adds a flag to a mask.
-    constexpr void AddFlag(uint16_t& mask, Flags flag)
+    constexpr void AddFlag(uint16_t& pMask, EditorPropertyFlags pFlag)
     {
-        mask |= flag;
+        pMask |= pFlag;
     }
 
     /// Removes a flag from a mask.
-    constexpr void RemoveFlag(uint16_t& mask, Flags flag)
+    constexpr void RemoveFlag(uint16_t& pMask, EditorPropertyFlags pFlag)
     {
-        mask &= ~flag;
+        pMask &= ~pFlag;
     }
 
 }

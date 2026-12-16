@@ -9,9 +9,10 @@ namespace Zephyrus::Render
 	{
 	protected:
 		std::string mCode;
-		unsigned int mId{ 0 };
+		unsigned int mId{ 0u };
 		ShaderType mType{ ShaderType::VERTEX };
 		std::string mShaderFileId;
+
 	public:
 		/// Constructs a shader.
 		ShaderOpenGL() = default;

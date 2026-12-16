@@ -7,12 +7,12 @@ namespace Zephyrus::ActorComponent
     class CapsuleColliderComponent : public BulletColliderComponent
     {
     private:
-        float mRadius = 1.0f;
-        float mHeight = 2.0f;
+        float mRadius{ 1.0f };
+        float mHeight{ 2.0f };
         /// The radius currently used by the collision shape.
-        float mAppliedRadius = -1.0f;
+        float mAppliedRadius{ -1.0f };
         /// The height currently used by the collision shape.
-        float mAppliedHeight = -2.0f;
+        float mAppliedHeight{ -2.0f };
     public:
         /// Constructs a capsule collider.
         CapsuleColliderComponent(Actor* pOwner);

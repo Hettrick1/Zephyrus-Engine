@@ -10,7 +10,7 @@ namespace Zephyrus::Render
 	class ShaderProgram : public IShaderProgram
 	{
 	private:
-		unsigned int mId{ 0 };
+		unsigned int mId{ 0u };
 		uint8_t mShaderProgramType{ 0 };
 
 	public:
@@ -24,15 +24,15 @@ namespace Zephyrus::Render
 		inline uint8_t GetShaderType() const override { return mShaderProgramType; }
 		void Use();
 
-		void setFloat(const GLchar* name, GLfloat value) override;
-		void setInteger(const GLchar* name, GLint value) override;
-		void setVector2f(const GLchar* name, GLfloat x, GLfloat y) override;
-		void setVector2f(const GLchar* name, const Vector2D& value) override;
-		void setVector3f(const GLchar* name, GLfloat x, GLfloat y, GLfloat z) override;
-		void setVector3f(const GLchar* name, const Vector3D& value) override;
-		void setVector4f(const GLchar* name, GLfloat x, GLfloat y, GLfloat z, GLfloat w) override;
-		void setVector4f(const GLchar* name, const Vector4D& value) override;
-		void setMatrix4(const GLchar* name, const Matrix4D& matrix) override;
-		void setMatrix4Row(const GLchar* name, const Matrix4DRow& matrix) override;
+		void SetFloat(const GLchar* pName, GLfloat pValue) override;
+		void SetInteger(const GLchar* pName, GLint pValue) override;
+		void SetVector2f(const GLchar* pName, GLfloat pX, GLfloat pY) override;
+		void SetVector2f(const GLchar* pName, const Vector2D& pValue) override;
+		void SetVector3f(const GLchar* pName, GLfloat pX, GLfloat pY, GLfloat pZ) override;
+		void SetVector3f(const GLchar* pName, const Vector3D& pValue) override;
+		void SetVector4f(const GLchar* pName, GLfloat pX, GLfloat pY, GLfloat pZ, GLfloat pW) override;
+		void SetVector4f(const GLchar* pName, const Vector4D& pValue) override;
+		void SetMatrix4(const GLchar* pName, const Matrix4D& pValue) override;
+		void SetMatrix4Row(const GLchar* pName, const Matrix4DRow& pValue) override;
 	};
 }

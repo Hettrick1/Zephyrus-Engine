@@ -9,7 +9,8 @@ using Zephyrus::Physics::HitResult;
 namespace Zephyrus::Debug
 {
 	/// The line vertices of a unit box, two per edge.
-	constexpr float BoxVertices[] = {
+	constexpr float BoxVertices[] = 
+	{
 		-0.5f, -0.5f, -0.5f,   0.5f, -0.5f, -0.5f,
 		 0.5f, -0.5f, -0.5f,   0.5f,  0.5f, -0.5f,
 		 0.5f,  0.5f, -0.5f,  -0.5f,  0.5f, -0.5f,

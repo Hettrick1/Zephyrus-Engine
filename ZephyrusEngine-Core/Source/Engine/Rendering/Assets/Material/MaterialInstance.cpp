@@ -124,27 +124,27 @@ namespace Zephyrus::Material
 
 		for (auto& [name, value] : mFloatOverrides)
 		{
-			shaderProgram->setFloat(name.c_str(), value);
+			shaderProgram->SetFloat(name.c_str(), value);
 		}
 		for (auto& [name, value] : mIntOverrides)
 		{
-			shaderProgram->setInteger(name.c_str(), value);
+			shaderProgram->SetInteger(name.c_str(), value);
 		}
 		for (auto& [name, value] : mVector2DOverrides)
 		{
-			shaderProgram->setVector2f(name.c_str(), value);
+			shaderProgram->SetVector2f(name.c_str(), value);
 		}
 		for (auto& [name, value] : mVector3DOverrides)
 		{
-			shaderProgram->setVector3f(name.c_str(), value);
+			shaderProgram->SetVector3f(name.c_str(), value);
 		}
 		for (auto& [name, value] : mVector4DOverrides)
 		{
-			shaderProgram->setVector4f(name.c_str(), value);
+			shaderProgram->SetVector4f(name.c_str(), value);
 		}
 		for (auto& [name, value] : mMatrix4DOverrides)
 		{
-			shaderProgram->setMatrix4Row(name.c_str(), value);
+			shaderProgram->SetMatrix4Row(name.c_str(), value);
 		}
 
 		int slot = 0;

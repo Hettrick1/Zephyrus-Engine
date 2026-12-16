@@ -2,7 +2,8 @@
 namespace Zephyrus::Assets 
 {
 	/// The vertices of a sprite, with a position, a normal, and texture coordinates.
-	constexpr float spriteVertices[] = {
+	constexpr float SpriteVertices[] = 
+	{
 		//POSITION                      NORMALS                     TEXCOORDS
 		-0.5f, 0.5f, 0.0f,              0.0f, 0.0f, 0.0f,           0.0f, 0.0f,     //top left
 		0.5f, 0.5f, 0.0f,               0.0f, 0.0f, 0.0f,           1.0f, 0.0f,     //top right
@@ -11,7 +12,8 @@ namespace Zephyrus::Assets
 	};
 
 	/// The vertices of a fullscreen quad, with a position, a normal, and texture coordinates.
-	constexpr float fullscreenQuadVertices[] = {
+	constexpr float FullscreenQuadVertices[] = 
+	{
 		// POSITION          NORMALS         TEXCOORDS
 		-1.0f,  1.0f, 0.0f,  0.0f,0.0f,0.0f,  0.0f, 1.0f, // top-left
 		 1.0f,  1.0f, 0.0f,  0.0f,0.0f,0.0f,  1.0f, 1.0f, // top-right
@@ -23,10 +25,11 @@ namespace Zephyrus::Assets
 	class VertexArrayOpenGL
 	{
 	private:
-		unsigned int mVertexCount{ 0 };
+		unsigned int mVertexCount{ 0u };
 
-		unsigned int mVertexArrayId{ 0 };
-		unsigned int mVertexBufferId{ 0 };
+		unsigned int mVertexArrayId{ 0u };
+		unsigned int mVertexBufferId{ 0u };
+
 	public:
 		/// Constructs a vertex array from vertices.
 		VertexArrayOpenGL(const float* pVertices, unsigned int pVerticeCount);

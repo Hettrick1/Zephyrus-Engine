@@ -31,8 +31,8 @@ namespace Zephyrus::Render {
 
 	RendererOpenGl::~RendererOpenGl()
 	{
-		if (mVAO != nullptr) {
-			delete mVAO;
+		if (mSpriteVAO != nullptr) {
+			delete mSpriteVAO;
 		}
 		if (mWindow) {
 			mWindow = nullptr;
@@ -59,8 +59,8 @@ namespace Zephyrus::Render {
 		mSpriteShaderProgramTemp = AssetsManager::GetInstance().LoadShaderProgram({ mSpriteVertexShader, mSpriteFragmentShader }, "simpleSpriteSP");
 		SetSpriteShaderProgram(mSpriteShaderProgramTemp);
 
-		mVAO = new VertexArrayOpenGL(Zephyrus::Assets::spriteVertices, 32);
-		mFullscreenQuadVAO = new VertexArrayOpenGL(Zephyrus::Assets::fullscreenQuadVertices, 32);
+		mSpriteVAO = new VertexArrayOpenGL(Zephyrus::Assets::SpriteVertices, 32);
+		mFullscreenQuadVAO = new VertexArrayOpenGL(Zephyrus::Assets::FullscreenQuadVertices, 32);
 
 		mFullscreenVertexShader = AssetsManager::GetInstance().LoadShader(SH_FULLSCREEN_QUAD_VERT, ShaderType::VERTEX);
 		mFullscreenFragmentShader = AssetsManager::GetInstance().LoadShader(SH_FULLSCREEN_QUAD_FRAG, ShaderType::FRAGMENT);
@@ -118,9 +118,9 @@ namespace Zephyrus::Render {
 		glfwSwapBuffers(mWindow->GetGlfwWindow());
 	}
 
-	void RendererOpenGl::RenderActiveCamera(CameraComponent* cam)
+	void RendererOpenGl::RenderActiveCamera(CameraComponent* pCam)
 	{		
-		if (!cam || !cam->GetRenderTarget()) return;
+		if (!pCam || !pCam->GetRenderTarget()) return;
 
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 		glViewport(0, 0, static_cast<int>(mWindow->GetDimensions().x), static_cast<int>(mWindow->GetDimensions().y));
@@ -129,7 +129,7 @@ namespace Zephyrus::Render {
 		mFullscreenQuadVAO->SetActive();
 		mFullscreenShaderProgram->Use();
 		glActiveTexture(GL_TEXTURE0);
-		glBindTexture(GL_TEXTURE_2D, cam->GetRenderTarget()->GetColorTexture());
+		glBindTexture(GL_TEXTURE_2D, pCam->GetRenderTarget()->GetColorTexture());
 
 		glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
 		glEnable(GL_DEPTH);
@@ -139,7 +139,7 @@ namespace Zephyrus::Render {
 
 	void RendererOpenGl::Close()
 	{
-		delete mVAO;
+		delete mSpriteVAO;
 	}
 
 	void RendererOpenGl::Unload()
@@ -155,37 +155,37 @@ namespace Zephyrus::Render {
 		mAtmosphereComponents.clear();
 	}
 
-	IMesh* RendererOpenGl::LoadMeshFromData(Assets::MeshData& data)
+	IMesh* RendererOpenGl::LoadMeshFromData(Assets::MeshData& pMeshData)
 	{
-		return new MeshOpenGL(data);
+		return new MeshOpenGL(pMeshData);
 	}
 
-	Assets::IFont* RendererOpenGl::LoadFont(const std::string& fontPath, const std::string& id, unsigned int pixelHeight)
+	Assets::IFont* RendererOpenGl::LoadFont(const std::string& pFontPath, const std::string& pFileId, unsigned int pPixelHeight)
 	{
 		Assets::FontOpenGL* font = new Assets::FontOpenGL();
-		font->Load(fontPath, id, pixelHeight);
+		font->Load(pFontPath, pFileId, pPixelHeight);
 		return font;
 	}
 
-	Assets::ITexture2D* RendererOpenGl::LoadTexture(const std::string& texturePath, const std::string& id)
+	Assets::ITexture2D* RendererOpenGl::LoadTexture(const std::string& pTexturePath, const std::string& pFileId)
 	{
 		Assets::TextureOpenGL* texture = new Assets::TextureOpenGL();
-		texture->Load(texturePath, id);
+		texture->Load(pTexturePath, pFileId);
 		return texture;
 	}
 
-	Assets::ICubeMapTexture* RendererOpenGl::LoadCubemap(const std::vector<std::string>& pCubeIds)
+	Assets::ICubeMapTexture* RendererOpenGl::LoadCubemap(const std::vector<std::string>& pCubeFileIds)
 	{
 		Assets::CubemapTextureOpenGL* cubemap = new Assets::CubemapTextureOpenGL();
-		cubemap->Load(pCubeIds);
+		cubemap->Load(pCubeFileIds);
 		return cubemap;
 	}
 
-	IShader* RendererOpenGl::LoadShader(const std::string& shaderPath, const std::string& id, ShaderType type)
+	IShader* RendererOpenGl::LoadShader(const std::string& pShaderPath, const std::string& pFileId, ShaderType pShaderType)
 	{
 		ShaderOpenGL* shader = new ShaderOpenGL();
-		shader->Load(shaderPath, id, type);
-		ZP_LOAD("Shader " + shaderPath + " successfully loaded");
+		shader->Load(pShaderPath, pFileId, pShaderType);
+		ZP_LOAD("Shader " + pShaderPath + " successfully loaded");
 		return shader;
 	}
 
@@ -346,8 +346,8 @@ namespace Zephyrus::Render {
 		}
 		glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 		mSpriteShaderProgram->Use();
-		mSpriteShaderProgram->setMatrix4Row("uViewProj", mView * mProj);
-		mVAO->SetActive();
+		mSpriteShaderProgram->SetMatrix4Row("uViewProj", mView * mProj);
+		mSpriteVAO->SetActive();
 
 		std::sort(mSprites.begin(), mSprites.end(), [](const auto& a, const auto& b)
 			{
@@ -356,8 +356,8 @@ namespace Zephyrus::Render {
 
 		for (Zephyrus::ActorComponent::SpriteComponent* sprite : mSprites) {
 			Matrix4DRow world = sprite->GetWorldTransform();
-			mSpriteShaderProgram->setMatrix4Row("uWorldTransform", world);
-			mSpriteShaderProgram->setVector4f("uTint", Vector4D(1.0f, 1.0f, 1.0f, 1.0f));
+			mSpriteShaderProgram->SetMatrix4Row("uWorldTransform", world);
+			mSpriteShaderProgram->SetVector4f("uTint", Vector4D(1.0f, 1.0f, 1.0f, 1.0f));
 			sprite->Draw(*this);
 		}
 	}
@@ -385,7 +385,7 @@ namespace Zephyrus::Render {
 		}
 
 		mSpriteShaderProgram->Use();
-		mSpriteShaderProgram->setMatrix4Row("uViewProj", mSpriteViewProj);
+		mSpriteShaderProgram->SetMatrix4Row("uViewProj", mSpriteViewProj);
 		Vector3D adjustedPosition = Vector3D(
 			pRect.position.x - (pOrigin.x * pRect.dimensions.x),
 			pRect.position.y - (pOrigin.y * pRect.dimensions.y),
@@ -393,16 +393,16 @@ namespace Zephyrus::Render {
 		);
 		Matrix4DRow scaleMat = Matrix4DRow::CreateScale(Vector3D(pRect.dimensions.x, pRect.dimensions.y, 0));
 		Matrix4DRow world = scaleMat * Matrix4DRow::CreateTranslation(adjustedPosition);
-		mSpriteShaderProgram->setMatrix4Row("uWorldTransform", world);
-		mSpriteShaderProgram->setVector4f("uTint", pTint);
-		mVAO->SetActive();
+		mSpriteShaderProgram->SetMatrix4Row("uWorldTransform", world);
+		mSpriteShaderProgram->SetVector4f("uTint", pTint);
+		mSpriteVAO->SetActive();
 		pTexture->Bind();
 		glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
 	}
 
-	void RendererOpenGl::SetSpriteShaderProgram(IShaderProgram* shaderProgram)
+	void RendererOpenGl::SetSpriteShaderProgram(IShaderProgram* pShaderProgram)
 	{
-		mSpriteShaderProgram = shaderProgram;
+		mSpriteShaderProgram = pShaderProgram;
 		mSpriteShaderProgram->Use();
 	}
 

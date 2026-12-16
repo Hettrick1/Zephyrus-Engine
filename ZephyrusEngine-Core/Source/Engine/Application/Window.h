@@ -9,9 +9,15 @@ namespace Zephyrus::Application
 	/// Represents a GLFW window and its dimensions.
 	class Window
 	{
+	private:
+		GLFWwindow* mGlfwWindow{ nullptr };
+		Vector2D mDimensions;
+		bool mResizable = { false };
+		bool mFullscreen = { false };
+
 	public:
 		/// Constructs a window.
-		Window(int pWidth = 800, int pHseight = 700, bool pIsResizable = false, bool pFullscreen = false);
+		Window(int pWidth = 800, int pHeight = 700, bool pIsResizable = false, bool pFullscreen = false);
 		Window(const Window&) = delete;
 		void operator = (const Window&) = delete;
 
@@ -27,12 +33,6 @@ namespace Zephyrus::Application
 		bool Open(const std::string& pTitle);
 		/// Closes and destroys the window.
 		void Close();
-
-	private:
-		GLFWwindow* mGlfwWindow = nullptr;
-		Vector2D mDimensions;
-		bool mResizable = false;
-		bool mFullscreen = false;
 	};
 
 }

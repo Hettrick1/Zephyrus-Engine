@@ -9,75 +9,75 @@ namespace Zephyrus
     /// Represents the optional settings of a property.
     struct PropertyMetadata
     {
-        uint16_t flags = 0;
+        uint16_t PropertyFlags{ 0 };
 
-        float minFValue = 0.0f;
-        float maxFValue = 0.0f;
+        float MinFValue{ 0.0f };
+        float MaxFValue{ 0.0f };
 
-        int minIValue = 0;
-        int maxIValue = 0;
+        int MinIValue{ 0 };
+        int MaxIValue{ 0 };
 
-        bool hasFRange = false;
-        bool hasIRange = false;
+        bool HasFRange{ false };
+        bool HasIRange{ false };
 
         /// The result of the display condition.
-        bool condition = false;
+        bool Condition{ false };
 
-        std::string tooltip;
-        std::string displayName;
-        std::string category;
+        std::string Tooltip;
+        std::string DisplayName;
+        std::string Category;
 
         /// The drop-down label for true.
-        std::string trueValue;
+        std::string TrueValue;
         /// The drop-down label for false.
-        std::string falseValue;
+        std::string FalseValue;
 
-        std::function<void()> buttonCallback;
-        std::string callbackName;
+        std::function<void()> ButtonCallback;
+        std::string CallbackName;
     };
 
     /// Merges two metadata, with priority to the values set in the second one.
     inline PropertyMetadata operator|(PropertyMetadata a, const PropertyMetadata& b) {
 
-        a.flags |= b.flags;
+        a.PropertyFlags |= b.PropertyFlags;
 
-        if (b.hasFRange)
+        if (b.HasFRange)
         {
-            a.minFValue = b.minFValue;
-            a.maxFValue = b.maxFValue;
-            a.hasFRange = true;
+            a.MinFValue = b.MinFValue;
+            a.MaxFValue = b.MaxFValue;
+            a.HasFRange = true;
         }
 
-        if (b.hasIRange)
+        if (b.HasIRange)
         {
-            a.minIValue = b.minIValue;
-            a.maxIValue = b.maxIValue;
-            a.hasIRange = true;
+            a.MinIValue = b.MinIValue;
+            a.MaxIValue = b.MaxIValue;
+            a.HasIRange = true;
         }
 
-        if (b.condition)
-            a.condition = true;
+        if (b.Condition)
+            a.Condition = true;
 
-        if (!b.tooltip.empty())
-            a.tooltip = b.tooltip;
+        if (!b.Tooltip.empty())
+            a.Tooltip = b.Tooltip;
 
-        if (!b.displayName.empty())
-            a.displayName = b.displayName;
+        if (!b.DisplayName.empty())
+            a.DisplayName = b.DisplayName;
 
-        if (!b.category.empty())
-            a.category = b.category;
+        if (!b.Category.empty())
+            a.Category = b.Category;
 
-        if (!b.trueValue.empty())
-            a.trueValue = b.trueValue;
+        if (!b.TrueValue.empty())
+            a.TrueValue = b.TrueValue;
 
-        if (!b.falseValue.empty())
-            a.falseValue = b.falseValue;
+        if (!b.FalseValue.empty())
+            a.FalseValue = b.FalseValue;
 
-        if (b.buttonCallback)
-            a.buttonCallback = b.buttonCallback;
+        if (b.ButtonCallback)
+            a.ButtonCallback = b.ButtonCallback;
 
-        if (!b.callbackName.empty())
-            a.callbackName = b.callbackName;
+        if (!b.CallbackName.empty())
+            a.CallbackName = b.CallbackName;
 
         return a;
     }
@@ -86,10 +86,10 @@ namespace Zephyrus
     inline PropertyMetadata Range(float min, float max)
     {
         PropertyMetadata m;
-        m.flags |= PropertyFlags::Range;
-        m.minFValue = min;
-        m.maxFValue = max;
-        m.hasFRange = true;
+        m.PropertyFlags |= PropertyFlags::Range;
+        m.MinFValue = min;
+        m.MaxFValue = max;
+        m.HasFRange = true;
         return m;
     }
 
@@ -97,10 +97,10 @@ namespace Zephyrus
     inline PropertyMetadata Range(int min, int max)
     {
         PropertyMetadata m;
-        m.flags |= PropertyFlags::Range;
-        m.minIValue = min;
-        m.maxIValue = max;
-        m.hasIRange = true;
+        m.PropertyFlags |= PropertyFlags::Range;
+        m.MinIValue = min;
+        m.MaxIValue = max;
+        m.HasIRange = true;
         return m;
     }
 
@@ -108,9 +108,9 @@ namespace Zephyrus
     inline PropertyMetadata DropDown(const std::string& trueLabel, const std::string& falseLabel)
     {
         PropertyMetadata m;
-        m.flags |= PropertyFlags::DropDown;
-        m.trueValue = trueLabel;
-        m.falseValue = falseLabel;
+        m.PropertyFlags |= PropertyFlags::DropDown;
+        m.TrueValue = trueLabel;
+        m.FalseValue = falseLabel;
         return m;
     }
 
@@ -118,7 +118,7 @@ namespace Zephyrus
     inline PropertyMetadata ReadOnly()
     {
         PropertyMetadata m;
-        m.flags |= PropertyFlags::Disable_In_Editor;
+        m.PropertyFlags |= PropertyFlags::Disable_In_Editor;
         return m;
     }
 
@@ -126,8 +126,8 @@ namespace Zephyrus
     inline PropertyMetadata Tooltip(const std::string& text)
     {
         PropertyMetadata m;
-        m.flags |= PropertyFlags::Tooltip;
-        m.tooltip = text;
+        m.PropertyFlags |= PropertyFlags::Tooltip;
+        m.Tooltip = text;
         return m;
     }
 
@@ -135,8 +135,8 @@ namespace Zephyrus
     inline PropertyMetadata DisplayName(const std::string& name)
     {
         PropertyMetadata m;
-        m.flags |= PropertyFlags::DisplayName;
-        m.displayName = name;
+        m.PropertyFlags |= PropertyFlags::DisplayName;
+        m.DisplayName = name;
         return m;
     }
 
@@ -144,18 +144,18 @@ namespace Zephyrus
     inline PropertyMetadata Category(const std::string& cat)
     {
         PropertyMetadata m;
-        m.flags |= PropertyFlags::Category;
-        m.category = cat;
+        m.PropertyFlags |= PropertyFlags::Category;
+        m.Category = cat;
         return m;
     }
 
     /// Creates metadata for a conditional display behavior.
-    inline PropertyMetadata Condition(const bool condition, PropertyFlags::Flags showBehavior = PropertyFlags::Disable_In_Editor)
+    inline PropertyMetadata Condition(const bool condition, PropertyFlags::EditorPropertyFlags showBehavior = PropertyFlags::Disable_In_Editor)
     {
         PropertyMetadata m;
-        m.flags |= PropertyFlags::Condition;
-        m.flags |= showBehavior;
-        m.condition = condition;
+        m.PropertyFlags |= PropertyFlags::Condition;
+        m.PropertyFlags |= showBehavior;
+        m.Condition = condition;
         return m;
     }
 
@@ -163,9 +163,9 @@ namespace Zephyrus
     inline PropertyMetadata Callback(std::function<void()> callback, const std::string CallbackName = "")
     {
         PropertyMetadata m;
-        m.flags |= PropertyFlags::Callback;
-        m.buttonCallback = callback;
-        m.callbackName = CallbackName;
+        m.PropertyFlags |= PropertyFlags::Callback;
+        m.ButtonCallback = callback;
+        m.CallbackName = CallbackName;
         return m;
     }
 }

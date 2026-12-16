@@ -9,8 +9,10 @@ namespace Zephyrus::Inputs
     private:
         std::vector<int> mKeys;
         std::vector<int> mMouseButtons;
+
     public:
         std::function<void()> mOnTriggered;
+
     public:
         /// Constructs a boolean action.
         InputActionBool(const std::string& pName)
