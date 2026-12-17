@@ -17,8 +17,8 @@
 #include "ISerializationFactory.h"
 #include <filesystem>
 
-namespace Zephyrus::Assets {
-	
+namespace Zephyrus::Assets 
+{
 	ITexture2D* AssetsManager::LoadTexture(const std::string& pFileId, bool pForceReload)
 	{
 		if (!mTextures.contains(pFileId) || pForceReload) {

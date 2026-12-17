@@ -14,7 +14,8 @@
 
 using Zephyrus::Assets::AssetsManager;
 
-namespace Zephyrus::Render {
+namespace Zephyrus::Render 
+{
     TextRenderer& TextRenderer::Instance()
     {
         static TextRenderer instance;

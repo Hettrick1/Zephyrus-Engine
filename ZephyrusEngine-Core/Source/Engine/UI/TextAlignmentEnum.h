@@ -1,6 +1,8 @@
 #pragma once
 
-namespace Zephyrus::UI {
+namespace Zephyrus::UI 
+{
+    /// Defines the alignments of a text.
     enum class TextAlignment
     {
         LEFT,

@@ -28,9 +28,9 @@ namespace Zephyrus::Render
 
         /// Returns the dimensions of the render target.
         virtual Vector2D GetDimensions() const = 0;
-        /// Returns the color texture.
+        /// Returns the color texture. If the texture is resized, this function need to be called again.
         virtual unsigned int GetColorTexture() const = 0;
-        /// Returns the depth texture.
+        /// Returns the depth texture. If the texture is resized, this function need to be called again.
         virtual unsigned int GetDepthTexture() const = 0;
     };
 }

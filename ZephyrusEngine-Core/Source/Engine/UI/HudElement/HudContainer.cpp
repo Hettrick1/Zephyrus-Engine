@@ -12,6 +12,11 @@ namespace Zephyrus::UI {
         mElements.push_back(pElement);
     }
 
+    void HudContainer::RemoveElement(HudElement* pElement)
+    {
+        std::erase(mElements, pElement);
+    }
+
     void HudContainer::Draw(Zephyrus::Render::IRenderer& pRenderer)
     {
         for (auto& element : mElements) {

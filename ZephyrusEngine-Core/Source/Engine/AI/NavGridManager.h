@@ -11,7 +11,10 @@ namespace Zephyrus::ActorComponent
 	class NavGridVolumeComponent;
 }
 
-class ISceneContext;
+namespace Zephyrus
+{
+	class ISceneContext;
+}
 
 namespace Zephyrus::AI
 {
@@ -32,7 +35,7 @@ namespace Zephyrus::AI
 		float GCost = 0.0f;
 		/// The estimated cost to the target node.
 		float HCost = 0.0f;
-		/// The total cost, g + h.
+		/// The total cost, GCost + HCost.
 		float FCost = 0.0f;
 		/// The cost multiplier of the node.
 		float CostWeight = 1.0f;
@@ -54,6 +57,7 @@ namespace Zephyrus::AI
 	class NavGridManager
 	{
 	private:
+		/// Represents the private implementation of the navigation grid manager.
 		struct Impl;
 		std::unique_ptr<Impl> mImpl;
 
@@ -77,15 +81,17 @@ namespace Zephyrus::AI
 		/// A list is kept in case a new component is added before the old one is deleted.
 		void ComputeGrid();
 
-		/// Returns the node nearest to a world position.
+		/// Returns the nearest walkable node to a world position.
+		/// @return The node, or nullptr if no walkable node is found nearby.
 		GridNode* GetNearestNodeFromWorldPosition(const Vector3D& pWorldLocation);
 
 		/// Returns the shortest path between two nodes.
+		/// If the target is unreachable, the path ends at the closest node found.
 		std::vector<GridNode*> GetShortestPath(GridNode* pStartNode, GridNode* pTargetNode);
-		/// Smooths a path in place.
+		/// Removes the nodes of a path that can be skipped in a straight line.
 		void SmoothPath(std::vector<GridNode*>& pInOutPath);
 
-		/// Updates the debug display.
+		/// Shows or hides the debug elements according to the volume settings.
 		void UpdateDebug();
 	};
 }

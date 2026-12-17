@@ -5,7 +5,7 @@
 #include "Matrix4DRow.h"
 #include "Interface/IShaderProgram.h"
 #include "Window.h"
-#include "TextAlignementEnum.h"
+#include "TextAlignmentEnum.h"
 #include <map>
 
 namespace Zephyrus::Assets
@@ -19,7 +19,7 @@ using Zephyrus::UI::TextAlignment;
 namespace Zephyrus::Render 
 {
     /// Represents the singleton that renders text. 
-    ///TODO : Migrate to a non-singleton class.
+    /// TODO : Migrate to a non-singleton class.
     class TextRenderer
     {
     private:
@@ -30,7 +30,7 @@ namespace Zephyrus::Render
         TextRenderer(const TextRenderer&) = delete;
         TextRenderer& operator=(const TextRenderer&) = delete;
 
-        unsigned int mTextVAO = 0, mTextVBO = 0;
+        unsigned int mTextVAO{ 0 }, mTextVBO{ 0 };
         Window* mWindow{ nullptr };
         IShader* mVertexShader{ nullptr };
         IShader* mFragmentShader{ nullptr };

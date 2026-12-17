@@ -83,21 +83,21 @@ namespace Zephyrus::ActorComponent
 		mGun->SetDrawOrder(100000000);
 
 		mWeaponIconImage = new HudImage(mOwner->GetSceneContext(), gunIcon, Vector2D(400, -980), Vector2D(10, 10));
-		mWeaponIconImage->SetDrawOrder(100.0f);
+		mWeaponIconImage->SetDrawOrder(100);
 		HudImage* doomHudImage = new HudImage(mOwner->GetSceneContext(), doomHud, Vector2D(0, -920), Vector2D(10, 10));
-		doomHudImage->SetDrawOrder(10.0f);
+		doomHudImage->SetDrawOrder(10);
 		mFpsText = new HudText(mOwner->GetSceneContext(), "AAAAAAAAA", Vector2D(-1900.0f, 1000.0f), 0.5f, Vector4D(1, 0, 1, 1));
-		mFpsText->SetDrawOrder(101.0f);
+		mFpsText->SetDrawOrder(101);
 		mGunAmoText = new HudText(mOwner->GetSceneContext(), std::to_string(mGunAmo), Vector2D(-825.0f, -930.0f), 1, Vector4D(0.7f, 0, 0, 1), TextAlignment::CENTER);
-		mGunAmoText->SetDrawOrder(101.0f);
+		mGunAmoText->SetDrawOrder(101);
 		mHealthText = new HudText(mOwner->GetSceneContext(), std::to_string(mHealth), Vector2D(-325.0f, -930.0f), 1, Vector4D(0.7f, 0, 0, 1), TextAlignment::CENTER);
-		mHealthText->SetDrawOrder(101.0f);
+		mHealthText->SetDrawOrder(101);
 		mArmorText = new HudText(mOwner->GetSceneContext(), std::to_string(mArmor), Vector2D(840.0f, -930.0f), 1, Vector4D(0.7f, 0, 0, 1), TextAlignment::CENTER);
-		mArmorText->SetDrawOrder(101.0f);
+		mArmorText->SetDrawOrder(101);
 
 		Assets::ITexture2D* damageIndicator = AssetsManager::GetInstance().LoadTexture("Sprites/Doom/DamageIndicator.png");
 		mDamageIndicatorImage = new HudImage(mOwner->GetSceneContext(), damageIndicator, Vector2D(0, 0), 2);
-		mDamageIndicatorImage->SetDrawOrder(0.0f);
+		mDamageIndicatorImage->SetDrawOrder(0);
 		mDamageIndicatorImage->SetTint(Vector4D(1.0, 1.0, 1.0, 0.0));
 		CameraComponent* cam = mOwner->GetComponentOfType<CameraComponent>();
 		if (cam)

@@ -31,12 +31,12 @@ namespace Zephyrus::Render {
 
 	RendererOpenGl::~RendererOpenGl()
 	{
-		if (mSpriteVAO != nullptr) {
+		if (mSpriteVAO != nullptr)
 			delete mSpriteVAO;
-		}
-		if (mWindow) {
+		if (mFullscreenQuadVAO != nullptr)
+			delete mFullscreenQuadVAO;
+		if (mWindow)
 			mWindow = nullptr;
-		}
 		delete mHud;
 		delete mDebugRenderer;
 		delete mPhysicsDebugRenderer;
@@ -125,21 +125,16 @@ namespace Zephyrus::Render {
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 		glViewport(0, 0, static_cast<int>(mWindow->GetDimensions().x), static_cast<int>(mWindow->GetDimensions().y));
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-		glDisable(GL_DEPTH);
+		glDisable(GL_DEPTH_TEST);
 		mFullscreenQuadVAO->SetActive();
 		mFullscreenShaderProgram->Use();
 		glActiveTexture(GL_TEXTURE0);
 		glBindTexture(GL_TEXTURE_2D, pCam->GetRenderTarget()->GetColorTexture());
 
 		glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
-		glEnable(GL_DEPTH);
+		glEnable(GL_DEPTH_TEST);
 		
 		EndDraw();
-	}
-
-	void RendererOpenGl::Close()
-	{
-		delete mSpriteVAO;
 	}
 
 	void RendererOpenGl::Unload()
@@ -217,9 +212,7 @@ namespace Zephyrus::Render {
 
 	void RendererOpenGl::RemoveSprite(SpriteComponent* pSprite)
 	{
-		std::vector<SpriteComponent*>::iterator sc;
-		sc = std::find(mSprites.begin(), mSprites.end(), pSprite);
-		mSprites.erase(sc);
+		std::erase(mSprites, pSprite);
 	}
 
 	void RendererOpenGl::AddMesh(MeshComponent* pMesh)
@@ -229,9 +222,7 @@ namespace Zephyrus::Render {
 
 	void RendererOpenGl::RemoveMesh(MeshComponent* pMesh)
 	{
-		std::vector<MeshComponent*>::iterator sc;
-		sc = std::find(mMeshes.begin(), mMeshes.end(), pMesh);
-		mMeshes.erase(sc);
+		std::erase(mMeshes, pMesh);
 	}
 
 	void RendererOpenGl::AddSkySphere(SkySphereComponent* pSkySphere)
@@ -244,7 +235,7 @@ namespace Zephyrus::Render {
 
 	void RendererOpenGl::RemoveSkySphere(SkySphereComponent* pSkySphere)
 	{
-		mSkySphereComponents.erase(std::remove(mSkySphereComponents.begin(), mSkySphereComponents.end(), pSkySphere), mSkySphereComponents.end());
+		std::erase(mSkySphereComponents, pSkySphere);
 	}
 
 	void RendererOpenGl::SetSelectedActor(Actor* pSelectedActor)

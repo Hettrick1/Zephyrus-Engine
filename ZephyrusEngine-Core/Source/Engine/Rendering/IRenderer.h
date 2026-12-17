@@ -99,8 +99,6 @@ namespace Zephyrus::Render {
 		/// Renders the scene from a camera.
 		virtual void RenderActiveCamera(CameraComponent* pCam) {}
 
-		/// Closes the renderer.
-		virtual void Close() = 0;
 		/// Unloads the renderer.
 		virtual void Unload() = 0;
 

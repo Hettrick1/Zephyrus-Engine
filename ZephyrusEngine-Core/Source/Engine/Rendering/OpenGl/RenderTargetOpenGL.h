@@ -12,8 +12,8 @@ namespace Zephyrus::Render
         unsigned int mColorTexture{ 0u };
         unsigned int mDepthTexture{ 0u };
 
-        int mWidth = 800;
-        int mHeight = 600;
+        int mWidth{ 800 };
+        int mHeight{ 600 };
 
     private:
         void initRenderTarget() override;

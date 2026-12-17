@@ -4,7 +4,8 @@
 #include "HudManager.h"
 #include "ISceneContext.h"
 
-namespace Zephyrus::UI {
+namespace Zephyrus::UI 
+{
 	HudElement::HudElement(ISceneContext* pContext)
 		:mContext{ pContext }
 	{
@@ -16,7 +17,7 @@ namespace Zephyrus::UI {
 		mPosition = pPosition;
 	}
 
-	void HudElement::SetDrawOrder(float pDrawOrder)
+	void HudElement::SetDrawOrder(int pDrawOrder)
 	{
 		if (pDrawOrder >= 0)
 		{

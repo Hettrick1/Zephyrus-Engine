@@ -8,14 +8,19 @@
 
 namespace Zephyrus::ActorComponent
 {
+	/// Represents the private implementation of the navigation grid modifier component.
 	struct NavGridModifierComponent::Impl
 	{
-		NavGridModifierComponent::Impl() = default;
+		Impl() = default;
 
+		/// The half size of the volume.
 		Vector3D mVolumeSize{ 10.0f, 10.0f, 10.0f };
+		/// The persistent debug box currently drawn, kept to remove it later.
 		Debug::PersistentDebugBox mDebugBoxBackup = Debug::PersistentDebugBox(Matrix4DRow::Identity, Vector3D(0.0, 0.0, 1.0));
+		/// The oriented box used to test points.
 		Physics::OrientedBoundingBox mObb = Physics::OrientedBoundingBox(0, 0, Matrix4DRow::Identity);
 
+		/// The cost multiplier applied inside the volume.
 		float mWeight{ 1.0f };
 	};
 	
@@ -68,6 +73,7 @@ namespace Zephyrus::ActorComponent
 
 	std::vector<PropertyDescriptor> NavGridModifierComponent::GetProperties()
 	{
+		// TODO : Move this debug box somewhere else
 		Matrix4DRow wt;
 
 		auto rotationMatrix = Matrix4DRow::CreateFromQuaternion(mOwner->GetTransformComponent().GetRotation());

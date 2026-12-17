@@ -6,23 +6,25 @@
 
 #include <string>
 
-class Panel
+namespace Zephyrus
 {
-protected:
-	std::string mName{ "" };
-	bool mDrawPanel{ true };
-	ISceneContext* mContext{ nullptr };
-public:
-	Panel(ISceneContext* pSceneContext, const std::string& pName);
-	virtual ~Panel() = default;
+	class Panel
+	{
+	protected:
+		std::string mName{ "" };
+		bool mDrawPanel{ true };
+		ISceneContext* mContext{ nullptr };
+	public:
+		Panel(ISceneContext* pSceneContext, const std::string& pName);
+		virtual ~Panel() = default;
 
-	virtual void Update();
+		virtual void Update();
 
-	virtual void BeginDraw();
-	virtual void Draw() = 0;
-	virtual void EndDraw();
+		virtual void BeginDraw();
+		virtual void Draw() = 0;
+		virtual void EndDraw();
 
-	inline bool GetDrawPanel() const { return mDrawPanel; }
-	inline void SetDrawPanel(bool pDrawPanel) { mDrawPanel = pDrawPanel; }
-};
-
+		inline bool GetDrawPanel() const { return mDrawPanel; }
+		inline void SetDrawPanel(bool pDrawPanel) { mDrawPanel = pDrawPanel; }
+	};
+}

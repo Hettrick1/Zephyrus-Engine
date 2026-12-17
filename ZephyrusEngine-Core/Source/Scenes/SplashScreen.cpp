@@ -15,9 +15,10 @@ using Zephyrus::Assets::AssetsManager;
 using Zephyrus::Render::IShader;
 using Zephyrus::Render::ShaderType;
 
-namespace Zephyrus::Scenes {
+namespace Zephyrus::Scenes 
+{
 	SplashScreen::SplashScreen(ISceneContext* pContext, const std::string& pNextScene)
-		: Scene(pContext, "SplashScreen"), mZephyrusText(nullptr), mStudioText(nullptr), mVersionText(nullptr), mTime(0), mNextScene(pNextScene)
+		: Scene(pContext, "SplashScreen"), mNextScene(pNextScene)
 	{
 	}
 
@@ -46,9 +47,9 @@ namespace Zephyrus::Scenes {
 		mInputManager->SetCursorVisible(false);
 	}
 
-	void SplashScreen::Update(float pDetltaTime)
+	void SplashScreen::Update(float pDeltaTime)
 	{
-		Scene::Update(pDetltaTime);
+		Scene::Update(pDeltaTime);
 		mTime += Timer::deltaTime;
 		if (mTime > 0.2f && mTime < 0.7)
 		{

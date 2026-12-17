@@ -51,5 +51,4 @@ namespace Zephyrus::ActorComponent
 		/// Checks whether the sky is a sphere.
 		inline bool GetIsSphere() const { return mIsSphere; }
 	};
-
 }

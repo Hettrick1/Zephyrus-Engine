@@ -4,10 +4,12 @@ namespace Zephyrus::ActorComponent
 {
     class Actor;
 }
-
-class SelectedActorAccessor
+namespace Zephyrus
 {
+    class SelectedActorAccessor
+    {
     public:
-    virtual ~SelectedActorAccessor() = default;
-    virtual Zephyrus::ActorComponent::Actor* GetSelectedActor() const = 0;
-};
+        virtual ~SelectedActorAccessor() = default;
+        virtual ActorComponent::Actor* GetSelectedActor() const = 0;
+    };
+}

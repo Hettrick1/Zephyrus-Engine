@@ -2,20 +2,27 @@
 #include "HudManager.h"
 #include <algorithm>
 
-namespace Zephyrus::UI {
+namespace Zephyrus::UI 
+{
     void HudManager::AddElement(HudElement* pElement)
     {
         mHudElements.push_back(pElement);
     }
 
-    void HudManager::Draw(Zephyrus::Render::RendererOpenGl& pRenderer)
+    void HudManager::RemoveElement(HudElement* pElement)
+    {
+        std::erase(mHudElements, pElement);
+    }
+
+    void HudManager::Draw(Zephyrus::Render::IRenderer& pRenderer)
     {
         std::sort(mHudElements.begin(), mHudElements.end(), [](const auto& a, const auto& b)
             {
                 return a->GetDrawOrder() < b->GetDrawOrder();
             });
 
-        for (auto& element : mHudElements) {
+        for (auto& element : mHudElements) 
+        {
             element->Draw(pRenderer);
         }
     }

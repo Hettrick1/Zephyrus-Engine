@@ -4,40 +4,43 @@
 #include "GizmoSettingsBar.h"
 #include "Matrix4DRow.h"
 
-class SelectedActorAccessor;
-
 namespace Zephyrus::ActorComponent
 {
 	class Actor;
 }
 
-class ScenePanel : public Panel
+namespace Zephyrus
 {
-private:
-	unsigned int  mSceneRenderTexture = 0;
-	bool mIsHover = false;
-	Vector2D mDimensions;
-	GizmoSettingsBar mSettingsBar;
+	class SelectedActorAccessor;
 
-	Matrix4DRow cameraView;
-	Matrix4DRow cameraProjection;
-
-	SelectedActorAccessor* mSelectedActorAccessor = nullptr;
-
-	bool mDeactivatedAfterEdit = false;
-	Matrix4DRow oldTransform = Matrix4DRow::Identity;
-	
-public:
-	ScenePanel(ISceneContext* pSceneContext, const std::string& pName, unsigned int pSceneRenderTexture, SelectedActorAccessor* actorAccessor);
-	~ScenePanel() override;
-	void Draw() override;
-
-	void UpdateMatrices(Matrix4DRow view, Matrix4DRow projection)
+	class ScenePanel : public Panel
 	{
-		cameraView = view;
-		cameraProjection = projection;
-	}
-	
-	inline Vector2D GetDimensions() const { return mDimensions; }
-	inline bool GetIsHover() const { return mIsHover; }
-};
+	private:
+		unsigned int  mSceneRenderTexture = 0;
+		bool mIsHover = false;
+		Vector2D mDimensions;
+		GizmoSettingsBar mSettingsBar;
+
+		Matrix4DRow cameraView;
+		Matrix4DRow cameraProjection;
+
+		SelectedActorAccessor* mSelectedActorAccessor = nullptr;
+
+		bool mDeactivatedAfterEdit = false;
+		Matrix4DRow oldTransform = Matrix4DRow::Identity;
+
+	public:
+		ScenePanel(ISceneContext* pSceneContext, const std::string& pName, unsigned int pSceneRenderTexture, SelectedActorAccessor* actorAccessor);
+		~ScenePanel() override;
+		void Draw() override;
+
+		void UpdateMatrices(Matrix4DRow view, Matrix4DRow projection)
+		{
+			cameraView = view;
+			cameraProjection = projection;
+		}
+
+		inline Vector2D GetDimensions() const { return mDimensions; }
+		inline bool GetIsHover() const { return mIsHover; }
+	};
+}

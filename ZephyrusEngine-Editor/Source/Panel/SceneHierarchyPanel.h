@@ -7,16 +7,18 @@ namespace Zephyrus::ActorComponent
 	class Actor;
 }
 
-
-class SceneHierarchyPanel : public Panel, public SelectedActorAccessor
+namespace Zephyrus
 {
-private:
-	Zephyrus::ActorComponent::Actor* mSelectedActor = nullptr;
-	unsigned mLastNbOfActors = 0;
-public:
-	SceneHierarchyPanel(ISceneContext* pSceneContext, const std::string& pName);
-	~SceneHierarchyPanel() override;
-	void Draw() override;
-	void ResetSelectedActor();
-	Zephyrus::ActorComponent::Actor* GetSelectedActor() const override;
-};
+	class SceneHierarchyPanel : public Panel, public SelectedActorAccessor
+	{
+	private:
+		Zephyrus::ActorComponent::Actor* mSelectedActor = nullptr;
+		unsigned mLastNbOfActors = 0;
+	public:
+		SceneHierarchyPanel(ISceneContext* pSceneContext, const std::string& pName);
+		~SceneHierarchyPanel() override;
+		void Draw() override;
+		void ResetSelectedActor();
+		Zephyrus::ActorComponent::Actor* GetSelectedActor() const override;
+	};
+}

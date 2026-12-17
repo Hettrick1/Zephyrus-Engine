@@ -1,23 +1,26 @@
 #pragma once
 #include "HudElement.h"
-#include "RendererOpenGl.h"
+#include "IRenderer.h"
 #include <vector>
 
-/**
- * @brief Manages a collection of HUD elements and handles their rendering and unloading.
- */
-namespace Zephyrus::UI {
+namespace Zephyrus::UI 
+{
+    /// Represents the manager of the HUD elements.
     class HudManager
     {
     private:
         std::vector<HudElement*> mHudElements;
     public:
-        // Adds a HUD element to the manager.
+        /// Adds a HUD element.
         void AddElement(HudElement* pElement);
 
-        void Draw(Zephyrus::Render::RendererOpenGl& pRenderer);
+        /// Removes a HUD element.
+        void RemoveElement(HudElement* pElement);
 
-        // Unloads all HUD elements managed by this manager.
+        /// Draws the HUD elements.
+        void Draw(Zephyrus::Render::IRenderer& pRenderer);
+
+        /// Unloads all the HUD elements.
         void Unload();
     };
 }

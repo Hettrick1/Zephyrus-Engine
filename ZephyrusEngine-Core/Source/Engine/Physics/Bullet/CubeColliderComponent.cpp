@@ -49,6 +49,7 @@ namespace Zephyrus::ActorComponent {
 
     void CubeColliderComponent::OnEnd()
     {
+        BulletColliderComponent::OnEnd();
     }
 
     std::vector<PropertyDescriptor> CubeColliderComponent::GetProperties()

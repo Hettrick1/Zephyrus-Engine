@@ -10,6 +10,7 @@ namespace Zephyrus::ActorComponent
 	class NavGridModifierComponent : public Component
 	{
 	private:
+		/// Represents the private implementation of the navigation grid modifier component.
 		struct Impl;
 		std::unique_ptr<Impl> mImpl;
 

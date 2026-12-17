@@ -6,10 +6,11 @@
 
 namespace Zephyrus::ActorComponent
 {
-	/// Represents a component that controls an actor with AI.
+	/// Represents a component that moves an actor to a target along a navigation grid path.
 	class AiControllerComponent : public Component
 	{
 	private:
+		/// Represents the private implementation of the AI controller component.
 		struct Impl;
 		std::unique_ptr<Impl> mImpl;
 
@@ -29,9 +30,9 @@ namespace Zephyrus::ActorComponent
 		void OnStart() override;
 		void Update() override;
 
-		/// Sets the target of the AI.
+		/// Sets the position that the AI moves to.
 		void SetTarget(const Vector3D& pTarget);
-		/// Resets the target of the AI.
+		/// Clears the target and the path of the AI.
 		void ResetTarget();
 	};
 

@@ -1,7 +1,8 @@
 #pragma once
 #include "Actor.h"
 
-namespace Zephyrus::ActorComponent {
+namespace Zephyrus::ActorComponent 
+{
 	class EditorControllerActor : public Actor
 	{
 	public:

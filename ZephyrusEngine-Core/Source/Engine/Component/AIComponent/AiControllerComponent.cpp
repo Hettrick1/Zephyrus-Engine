@@ -8,20 +8,27 @@
 
 namespace Zephyrus::ActorComponent
 {
+	/// Represents the private implementation of the AI controller component.
 	struct AiControllerComponent::Impl
 	{
-		AiControllerComponent::Impl() = default;
+		Impl() = default;
 
+		/// The position to move to, if any.
 		std::optional<Vector3D> mTarget{ std::nullopt };
 
+		/// The nodes to follow to reach the target.
 		std::vector<AI::GridNode*> mPath;
+		/// The node that the actor is moving towards.
 		AI::GridNode* mCurrentNodeTarget{ nullptr };
+		/// The index of the current node in the path.
 		unsigned int mNodeIndex{ 0u };
 
 		bool mRecomputePath{ false };
 		bool mShouldMove{ true };
 
+		/// The squared distance to the current node when it was chosen.
 		float mLastDistance{ 0.0f };
+		/// Whether the next node is higher, so the actor must reach it precisely.
 		bool mNeedPreciseMovements{ false };
 	};
 

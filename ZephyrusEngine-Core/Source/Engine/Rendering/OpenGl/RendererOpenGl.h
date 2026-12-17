@@ -74,7 +74,6 @@ namespace Zephyrus::Render
 
 		void RenderActiveCamera(CameraComponent* pCam) override;
 
-		void Close() override;
 		void Unload() override;
 
 		Assets::IMesh* LoadMeshFromData(Assets::MeshData& pMeshData) override;

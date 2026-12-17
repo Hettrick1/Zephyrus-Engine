@@ -7,52 +7,60 @@ using Zephyrus::Factory::ComponentFactory;
 using Zephyrus::Factory::IPrefabFactory;
 using Zephyrus::Factory::ISceneFactory;
 using Zephyrus::Factory::ISerializationFactory;
-/**
- * @brief Manages the current scene, including loading, starting, updating, rendering, and unloading scenes.
- * Provides static methods to control the active scene in the editor or engine.
- */
+
 namespace Zephyrus::Scenes 
 {
+	/// Represents the manager of the active scene.
 	class SceneManager : public ISceneContext
 	{
 	public:
-
 		ComponentFactory* mComponentFactory{ nullptr };
 		IPrefabFactory* mPrefabFactory{ nullptr };
 		ISceneFactory* mSceneFactory{ nullptr };
 		ISerializationFactory* mSerializationFactory{ nullptr };
 		Render::IRenderer* mRenderer{ nullptr };
 
-		Scene* ActiveScene;
-		bool mIsSceneLoaded;
+		Scene* ActiveScene{ nullptr };
+		bool mIsSceneLoaded{ false };
+		/// Constructs a scene manager.
 		SceneManager(Render::IRenderer* pRenderer = nullptr);
 		SceneManager(const SceneManager&) = delete;
 		SceneManager& operator=(const SceneManager&) = delete;
+		/// Destructs the scene manager.
 		~SceneManager() override;
 
-		// Loads the given scene and sets it as the active scene
+		/// Loads a scene and sets it as the active scene.
 		void LoadScene(Scene* pScene, bool pCallPostStart = true);
+		/// Loads a splash screen scene.
 		void LoadSplashScreen(Scene* pScene, Zephyrus::Render::IRenderer* pRenderer);
 		void LoadSceneFromFileId(const std::string& pSceneFileId, Zephyrus::Render::IRenderer* pRenderer = nullptr, bool pCallPostStart = true) override;
 
-		// Starts the active scene with the provided renderer
+		/// Starts the active scene.
 		void StartScene();
+		/// Runs the post-start step of the active scene.
 		void PostStartScene();
 
+		/// Updates the active scene.
 		void Update(float pDetltaTime);
+		/// Updates the debug elements of the active scene.
 		void DebugUpdate();
+		/// Renders all the elements of the active scene.
 		void RenderAll();
 
+		/// Begins the rendering of the active scene.
 		void BeginRender();
+		/// Renders the active scene.
 		void RenderScene();
+		/// Ends the rendering of the active scene.
 		void EndRender();
 
+		/// Updates the inputs of the active scene.
 		void UpdateInput();
 
-		// Returns true if a scene is currently loaded
+		/// Checks whether a scene is loaded.
 		bool SceneLoaded();
 
-		// Unloads the current active scene
+		/// Unloads the active scene.
 		void Unload();
 
 		Zephyrus::Physics::PhysicWorld* GetPhysicsWorld() override;

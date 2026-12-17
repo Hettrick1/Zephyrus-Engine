@@ -10,6 +10,7 @@ namespace Zephyrus::ActorComponent
 	class NavGridVolumeComponent : public Component
 	{
 	private:
+		/// Represents the private implementation of the navigation grid volume component.
 		struct Impl;
 		std::unique_ptr<Impl> mImpl;
 
@@ -28,9 +29,9 @@ namespace Zephyrus::ActorComponent
 
 		void OnStart() override;
 
-		/// Returns the size of the grid.
-		Vector3D GetGridSize() const;
-		/// Returns the size of the agent.
+		/// Returns the half size of the grid.
+		Vector3D GetGridHalfSize() const;
+		/// Returns the width and height of the agent.
 		Vector2D GetAgentSize() const;
 		/// Returns the width of the agent.
 		float GetAgentWidth() const;
@@ -39,7 +40,7 @@ namespace Zephyrus::ActorComponent
 		/// Returns the number of grid points on each axis.
 		Vector2D GetNumberOfPoints() const;
 
-		/// Checks whether the grid lines are shown.
+		/// Checks whether the node connections are shown.
 		bool GetShowLines() const;
 		/// Checks whether the node positions are shown.
 		bool GetShowNodePosition() const;

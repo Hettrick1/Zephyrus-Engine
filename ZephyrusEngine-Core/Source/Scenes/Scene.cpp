@@ -83,9 +83,9 @@ namespace Zephyrus::Scenes {
 		mNavGridManager->ComputeGrid();
 	}
 
-	void Scene::Update(float pDetltaTime)
+	void Scene::Update(float pDeltaTime)
 	{
-		mPhysicWorld->Update(pDetltaTime);
+		mPhysicWorld->Update(pDeltaTime);
 		UpdateAllActors();
 	}
 
@@ -100,7 +100,7 @@ namespace Zephyrus::Scenes {
 		mRenderer->RenderActiveCamera(mCameraManager->GetActiveCamera());
 	}
 
-	void Scene::Inputs()
+	void Scene::UpdateInputs()
 	{
 		if (!mInputManager->HasPriority())
 		{
@@ -136,7 +136,8 @@ namespace Zephyrus::Scenes {
 
 	void Scene::Unload()
 	{
-		while (!mAllActors.empty()) {
+		while (!mAllActors.empty()) 
+		{
 			mAllActors.back()->Destroy();
 			delete mAllActors.back();
 			mAllActors.pop_back();

@@ -2,292 +2,294 @@
 #include "Actor.h"
 #include "Bullet/BulletRigidbodyComponent.h"
 
-SetActorPositionEvent::SetActorPositionEvent(Zephyrus::ActorComponent::Actor* pActor, const Vector3D& pCurrentPosition, const Vector3D& pNextPosition)
-	: Event("Move Actor"), mActor(pActor), mNextPosition(pNextPosition), mLastPosition(pCurrentPosition)
+namespace Zephyrus
 {
-}
-
-SetActorPositionEvent::~SetActorPositionEvent()
-{
-	mActor = nullptr;
-}
-
-void SetActorPositionEvent::Execute()
-{
-	if (mActor)
+	SetActorPositionEvent::SetActorPositionEvent(Zephyrus::ActorComponent::Actor* pActor, const Vector3D& pCurrentPosition, const Vector3D& pNextPosition)
+		: Event("Move Actor"), mActor(pActor), mNextPosition(pNextPosition), mLastPosition(pCurrentPosition)
 	{
-		mActor->SetPosition(mNextPosition);
-		std::vector<Zephyrus::ActorComponent::BulletRigidbodyComponent*> rigidbodies = mActor->GetAllComponentOfType<Zephyrus::ActorComponent::BulletRigidbodyComponent>();
-		if (!rigidbodies.empty())
+	}
+
+	SetActorPositionEvent::~SetActorPositionEvent()
+	{
+		mActor = nullptr;
+	}
+
+	void SetActorPositionEvent::Execute()
+	{
+		if (mActor)
 		{
-			for (auto rb : rigidbodies)
+			mActor->SetPosition(mNextPosition);
+			std::vector<Zephyrus::ActorComponent::BulletRigidbodyComponent*> rigidbodies = mActor->GetAllComponentOfType<Zephyrus::ActorComponent::BulletRigidbodyComponent>();
+			if (!rigidbodies.empty())
 			{
-				rb->ForceSyncFromActor();
+				for (auto rb : rigidbodies)
+				{
+					rb->ForceSyncFromActor();
+				}
 			}
-		}
-		std::vector<Zephyrus::ActorComponent::BulletColliderComponent*> colliders = mActor->GetAllComponentOfType<Zephyrus::ActorComponent::BulletColliderComponent>();
-		if (!colliders.empty())
-		{
-			for (auto col : colliders)
+			std::vector<Zephyrus::ActorComponent::BulletColliderComponent*> colliders = mActor->GetAllComponentOfType<Zephyrus::ActorComponent::BulletColliderComponent>();
+			if (!colliders.empty())
 			{
-				col->UpdateWorldTransform();
+				for (auto col : colliders)
+				{
+					col->UpdateWorldTransform();
+				}
 			}
 		}
 	}
-}
 
-void SetActorPositionEvent::Undo()
-{
-	if (mActor)
+	void SetActorPositionEvent::Undo()
 	{
-		mActor->SetPosition(mLastPosition);
-		std::vector<Zephyrus::ActorComponent::BulletRigidbodyComponent*> rigidbodies = mActor->GetAllComponentOfType<Zephyrus::ActorComponent::BulletRigidbodyComponent>();
-		if (!rigidbodies.empty())
+		if (mActor)
 		{
-			for (auto rb : rigidbodies)
+			mActor->SetPosition(mLastPosition);
+			std::vector<Zephyrus::ActorComponent::BulletRigidbodyComponent*> rigidbodies = mActor->GetAllComponentOfType<Zephyrus::ActorComponent::BulletRigidbodyComponent>();
+			if (!rigidbodies.empty())
 			{
-				rb->ForceSyncFromActor();
+				for (auto rb : rigidbodies)
+				{
+					rb->ForceSyncFromActor();
+				}
 			}
-		}
-		std::vector<Zephyrus::ActorComponent::BulletColliderComponent*> colliders = mActor->GetAllComponentOfType<Zephyrus::ActorComponent::BulletColliderComponent>();
-		if (!colliders.empty())
-		{
-			for (auto col : colliders)
+			std::vector<Zephyrus::ActorComponent::BulletColliderComponent*> colliders = mActor->GetAllComponentOfType<Zephyrus::ActorComponent::BulletColliderComponent>();
+			if (!colliders.empty())
 			{
-				col->UpdateWorldTransform();
+				for (auto col : colliders)
+				{
+					col->UpdateWorldTransform();
+				}
 			}
 		}
 	}
-}
 
-SetActorRotationEvent::SetActorRotationEvent(Zephyrus::ActorComponent::Actor* pActor, const Quaternion& pCurrentRotation, const Quaternion& pNextRotation)
-	: Event("Rotate Actor"), mActor(pActor), mNextRotation(pNextRotation), mLastRotation(pCurrentRotation)
-{
-}
-
-SetActorRotationEvent::~SetActorRotationEvent()
-{
-	mActor = nullptr;
-}
-
-void SetActorRotationEvent::Execute()
-{
-	if (mActor)
+	SetActorRotationEvent::SetActorRotationEvent(Zephyrus::ActorComponent::Actor* pActor, const Quaternion& pCurrentRotation, const Quaternion& pNextRotation)
+		: Event("Rotate Actor"), mActor(pActor), mNextRotation(pNextRotation), mLastRotation(pCurrentRotation)
 	{
-		mActor->SetRotation(mNextRotation);
-		std::vector<Zephyrus::ActorComponent::BulletRigidbodyComponent*> rigidbodies = mActor->GetAllComponentOfType<Zephyrus::ActorComponent::BulletRigidbodyComponent>();
-		if (!rigidbodies.empty())
+	}
+
+	SetActorRotationEvent::~SetActorRotationEvent()
+	{
+		mActor = nullptr;
+	}
+
+	void SetActorRotationEvent::Execute()
+	{
+		if (mActor)
 		{
-			for (auto rb : rigidbodies)
+			mActor->SetRotation(mNextRotation);
+			std::vector<Zephyrus::ActorComponent::BulletRigidbodyComponent*> rigidbodies = mActor->GetAllComponentOfType<Zephyrus::ActorComponent::BulletRigidbodyComponent>();
+			if (!rigidbodies.empty())
 			{
-				rb->ForceSyncFromActor();
+				for (auto rb : rigidbodies)
+				{
+					rb->ForceSyncFromActor();
+				}
 			}
-		}
-		std::vector<Zephyrus::ActorComponent::BulletColliderComponent*> colliders = mActor->GetAllComponentOfType<Zephyrus::ActorComponent::BulletColliderComponent>();
-		if (!colliders.empty())
-		{
-			for (auto col : colliders)
+			std::vector<Zephyrus::ActorComponent::BulletColliderComponent*> colliders = mActor->GetAllComponentOfType<Zephyrus::ActorComponent::BulletColliderComponent>();
+			if (!colliders.empty())
 			{
-				col->UpdateWorldTransform();
+				for (auto col : colliders)
+				{
+					col->UpdateWorldTransform();
+				}
 			}
 		}
 	}
-}
 
-void SetActorRotationEvent::Undo()
-{
-	if (mActor)
+	void SetActorRotationEvent::Undo()
 	{
-		mActor->SetRotation(mLastRotation);
-		std::vector<Zephyrus::ActorComponent::BulletRigidbodyComponent*> rigidbodies = mActor->GetAllComponentOfType<Zephyrus::ActorComponent::BulletRigidbodyComponent>();
-		if (!rigidbodies.empty())
+		if (mActor)
 		{
-			for (auto rb : rigidbodies)
+			mActor->SetRotation(mLastRotation);
+			std::vector<Zephyrus::ActorComponent::BulletRigidbodyComponent*> rigidbodies = mActor->GetAllComponentOfType<Zephyrus::ActorComponent::BulletRigidbodyComponent>();
+			if (!rigidbodies.empty())
 			{
-				rb->ForceSyncFromActor();
+				for (auto rb : rigidbodies)
+				{
+					rb->ForceSyncFromActor();
+				}
 			}
-		}
-		std::vector<Zephyrus::ActorComponent::BulletColliderComponent*> colliders = mActor->GetAllComponentOfType<Zephyrus::ActorComponent::BulletColliderComponent>();
-		if (!colliders.empty())
-		{
-			for (auto col : colliders)
+			std::vector<Zephyrus::ActorComponent::BulletColliderComponent*> colliders = mActor->GetAllComponentOfType<Zephyrus::ActorComponent::BulletColliderComponent>();
+			if (!colliders.empty())
 			{
-				col->UpdateWorldTransform();
+				for (auto col : colliders)
+				{
+					col->UpdateWorldTransform();
+				}
 			}
 		}
 	}
-}
 
-SetActorSizeEvent::SetActorSizeEvent(Zephyrus::ActorComponent::Actor* pActor, const Vector3D& pCurrentSize, const Vector3D& pNextSize)
-	: Event("Resize Actor"), mActor(pActor), mNextSize(pNextSize), mLastSize(pCurrentSize)
-{
-}
-
-SetActorSizeEvent::~SetActorSizeEvent()
-{
-	mActor = nullptr;
-}
-
-void SetActorSizeEvent::Execute()
-{
-	if (mActor)
+	SetActorSizeEvent::SetActorSizeEvent(Zephyrus::ActorComponent::Actor* pActor, const Vector3D& pCurrentSize, const Vector3D& pNextSize)
+		: Event("Resize Actor"), mActor(pActor), mNextSize(pNextSize), mLastSize(pCurrentSize)
 	{
-		mActor->SetSize(mNextSize);
 	}
-}
 
-void SetActorSizeEvent::Undo()
-{
-	if (mActor)
+	SetActorSizeEvent::~SetActorSizeEvent()
 	{
-		mActor->SetSize(mLastSize);
+		mActor = nullptr;
 	}
-}
 
-
-// COMPONENT POSITION
-SetComponentPositionEvent::SetComponentPositionEvent(Zephyrus::ActorComponent::Component* pComponent, const Vector3D& pCurrentPosition, const Vector3D& pNextPosition)
-	: Event("Move Component"), mComponent(pComponent), mNextPosition(pNextPosition), mLastPosition(pCurrentPosition)
-{
-}
-
-SetComponentPositionEvent::~SetComponentPositionEvent()
-{
-	mComponent = nullptr;
-}
-
-void SetComponentPositionEvent::Execute()
-{
-	if (mComponent)
+	void SetActorSizeEvent::Execute()
 	{
-		mComponent->SetRelativePosition(mNextPosition);
-		std::vector<Zephyrus::ActorComponent::BulletRigidbodyComponent*> rigidbodies = mComponent->GetOwner()->GetAllComponentOfType<Zephyrus::ActorComponent::BulletRigidbodyComponent>();
-		if (!rigidbodies.empty())
+		if (mActor)
 		{
-			for (auto rb : rigidbodies)
-			{
-				rb->ForceSyncFromActor();
-			}
-		}
-		std::vector<Zephyrus::ActorComponent::BulletColliderComponent*> colliders = mComponent->GetOwner()->GetAllComponentOfType<Zephyrus::ActorComponent::BulletColliderComponent>();
-		if (!colliders.empty())
-		{
-			for (auto col : colliders)
-			{
-				col->UpdateWorldTransform();
-			}
+			mActor->SetSize(mNextSize);
 		}
 	}
-}
 
-void SetComponentPositionEvent::Undo()
-{
-	if (mComponent)
+	void SetActorSizeEvent::Undo()
 	{
-		mComponent->SetRelativePosition(mLastPosition);
-		std::vector<Zephyrus::ActorComponent::BulletRigidbodyComponent*> rigidbodies = mComponent->GetOwner()->GetAllComponentOfType<Zephyrus::ActorComponent::BulletRigidbodyComponent>();
-		if (!rigidbodies.empty())
+		if (mActor)
 		{
-			for (auto rb : rigidbodies)
-			{
-				rb->ForceSyncFromActor();
-			}
+			mActor->SetSize(mLastSize);
 		}
-		std::vector<Zephyrus::ActorComponent::BulletColliderComponent*> colliders = mComponent->GetOwner()->GetAllComponentOfType<Zephyrus::ActorComponent::BulletColliderComponent>();
-		if (!colliders.empty())
+	}
+
+
+	// COMPONENT POSITION
+	SetComponentPositionEvent::SetComponentPositionEvent(Zephyrus::ActorComponent::Component* pComponent, const Vector3D& pCurrentPosition, const Vector3D& pNextPosition)
+		: Event("Move Component"), mComponent(pComponent), mNextPosition(pNextPosition), mLastPosition(pCurrentPosition)
+	{
+	}
+
+	SetComponentPositionEvent::~SetComponentPositionEvent()
+	{
+		mComponent = nullptr;
+	}
+
+	void SetComponentPositionEvent::Execute()
+	{
+		if (mComponent)
 		{
-			for (auto col : colliders)
+			mComponent->SetRelativePosition(mNextPosition);
+			std::vector<Zephyrus::ActorComponent::BulletRigidbodyComponent*> rigidbodies = mComponent->GetOwner()->GetAllComponentOfType<Zephyrus::ActorComponent::BulletRigidbodyComponent>();
+			if (!rigidbodies.empty())
 			{
-				col->UpdateWorldTransform();
+				for (auto rb : rigidbodies)
+				{
+					rb->ForceSyncFromActor();
+				}
+			}
+			std::vector<Zephyrus::ActorComponent::BulletColliderComponent*> colliders = mComponent->GetOwner()->GetAllComponentOfType<Zephyrus::ActorComponent::BulletColliderComponent>();
+			if (!colliders.empty())
+			{
+				for (auto col : colliders)
+				{
+					col->UpdateWorldTransform();
+				}
 			}
 		}
 	}
-}
 
-
-// COMPONENT ROTATION
-SetComponentRotationEvent::SetComponentRotationEvent(Zephyrus::ActorComponent::Component* pComponent, const Quaternion& pCurrentRotation, const Quaternion& pNextRotation)
-	: Event("Rotate Component"), mComponent(pComponent), mNextRotation(pNextRotation), mLastRotation(pCurrentRotation)
-{
-}
-
-SetComponentRotationEvent::~SetComponentRotationEvent()
-{
-	mComponent = nullptr;
-}
-
-void SetComponentRotationEvent::Execute()
-{
-	if (mComponent)
+	void SetComponentPositionEvent::Undo()
 	{
-		mComponent->SetRelativeRotation(mNextRotation);
-		std::vector<Zephyrus::ActorComponent::BulletRigidbodyComponent*> rigidbodies = mComponent->GetOwner()->GetAllComponentOfType<Zephyrus::ActorComponent::BulletRigidbodyComponent>();
-		if (!rigidbodies.empty())
+		if (mComponent)
 		{
-			for (auto rb : rigidbodies)
+			mComponent->SetRelativePosition(mLastPosition);
+			std::vector<Zephyrus::ActorComponent::BulletRigidbodyComponent*> rigidbodies = mComponent->GetOwner()->GetAllComponentOfType<Zephyrus::ActorComponent::BulletRigidbodyComponent>();
+			if (!rigidbodies.empty())
 			{
-				rb->ForceSyncFromActor();
+				for (auto rb : rigidbodies)
+				{
+					rb->ForceSyncFromActor();
+				}
 			}
-		}
-		std::vector<Zephyrus::ActorComponent::BulletColliderComponent*> colliders = mComponent->GetOwner()->GetAllComponentOfType<Zephyrus::ActorComponent::BulletColliderComponent>();
-		if (!colliders.empty())
-		{
-			for (auto col : colliders)
+			std::vector<Zephyrus::ActorComponent::BulletColliderComponent*> colliders = mComponent->GetOwner()->GetAllComponentOfType<Zephyrus::ActorComponent::BulletColliderComponent>();
+			if (!colliders.empty())
 			{
-				col->UpdateWorldTransform();
+				for (auto col : colliders)
+				{
+					col->UpdateWorldTransform();
+				}
 			}
 		}
 	}
-}
 
-void SetComponentRotationEvent::Undo()
-{
-	if (mComponent)
+
+	// COMPONENT ROTATION
+	SetComponentRotationEvent::SetComponentRotationEvent(Zephyrus::ActorComponent::Component* pComponent, const Quaternion& pCurrentRotation, const Quaternion& pNextRotation)
+		: Event("Rotate Component"), mComponent(pComponent), mNextRotation(pNextRotation), mLastRotation(pCurrentRotation)
 	{
-		mComponent->SetRelativeRotation(mLastRotation);
-		std::vector<Zephyrus::ActorComponent::BulletRigidbodyComponent*> rigidbodies = mComponent->GetOwner()->GetAllComponentOfType<Zephyrus::ActorComponent::BulletRigidbodyComponent>();
-		if (!rigidbodies.empty())
+	}
+
+	SetComponentRotationEvent::~SetComponentRotationEvent()
+	{
+		mComponent = nullptr;
+	}
+
+	void SetComponentRotationEvent::Execute()
+	{
+		if (mComponent)
 		{
-			for (auto rb : rigidbodies)
+			mComponent->SetRelativeRotation(mNextRotation);
+			std::vector<Zephyrus::ActorComponent::BulletRigidbodyComponent*> rigidbodies = mComponent->GetOwner()->GetAllComponentOfType<Zephyrus::ActorComponent::BulletRigidbodyComponent>();
+			if (!rigidbodies.empty())
 			{
-				rb->ForceSyncFromActor();
+				for (auto rb : rigidbodies)
+				{
+					rb->ForceSyncFromActor();
+				}
+			}
+			std::vector<Zephyrus::ActorComponent::BulletColliderComponent*> colliders = mComponent->GetOwner()->GetAllComponentOfType<Zephyrus::ActorComponent::BulletColliderComponent>();
+			if (!colliders.empty())
+			{
+				for (auto col : colliders)
+				{
+					col->UpdateWorldTransform();
+				}
 			}
 		}
-		std::vector<Zephyrus::ActorComponent::BulletColliderComponent*> colliders = mComponent->GetOwner()->GetAllComponentOfType<Zephyrus::ActorComponent::BulletColliderComponent>();
-		if (!colliders.empty())
+	}
+
+	void SetComponentRotationEvent::Undo()
+	{
+		if (mComponent)
 		{
-			for (auto col : colliders)
+			mComponent->SetRelativeRotation(mLastRotation);
+			std::vector<Zephyrus::ActorComponent::BulletRigidbodyComponent*> rigidbodies = mComponent->GetOwner()->GetAllComponentOfType<Zephyrus::ActorComponent::BulletRigidbodyComponent>();
+			if (!rigidbodies.empty())
 			{
-				col->UpdateWorldTransform();
+				for (auto rb : rigidbodies)
+				{
+					rb->ForceSyncFromActor();
+				}
+			}
+			std::vector<Zephyrus::ActorComponent::BulletColliderComponent*> colliders = mComponent->GetOwner()->GetAllComponentOfType<Zephyrus::ActorComponent::BulletColliderComponent>();
+			if (!colliders.empty())
+			{
+				for (auto col : colliders)
+				{
+					col->UpdateWorldTransform();
+				}
 			}
 		}
 	}
-}
 
-// COMPONENT SIZE
-SetComponentSizeEvent::SetComponentSizeEvent(Zephyrus::ActorComponent::Component* pComponent, const Vector3D& pCurrentSize, const Vector3D& pNextSize)
-	: Event("Resize Component"), mComponent(pComponent), mNextSize(pNextSize), mLastSize(pCurrentSize)
-{
-}
-
-SetComponentSizeEvent::~SetComponentSizeEvent()
-{
-	mComponent = nullptr;
-}
-
-void SetComponentSizeEvent::Execute()
-{
-	if (mComponent)
+	// COMPONENT SIZE
+	SetComponentSizeEvent::SetComponentSizeEvent(Zephyrus::ActorComponent::Component* pComponent, const Vector3D& pCurrentSize, const Vector3D& pNextSize)
+		: Event("Resize Component"), mComponent(pComponent), mNextSize(pNextSize), mLastSize(pCurrentSize)
 	{
-		mComponent->SetRelativeSize(mNextSize);
+	}
+
+	SetComponentSizeEvent::~SetComponentSizeEvent()
+	{
+		mComponent = nullptr;
+	}
+
+	void SetComponentSizeEvent::Execute()
+	{
+		if (mComponent)
+		{
+			mComponent->SetRelativeSize(mNextSize);
+		}
+	}
+
+	void SetComponentSizeEvent::Undo()
+	{
+		if (mComponent)
+		{
+			mComponent->SetRelativeSize(mLastSize);
+		}
 	}
 }
-
-void SetComponentSizeEvent::Undo()
-{
-	if (mComponent)
-	{
-		mComponent->SetRelativeSize(mLastSize);
-	}
-}
-

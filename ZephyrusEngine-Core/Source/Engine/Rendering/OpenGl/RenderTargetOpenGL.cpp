@@ -2,12 +2,14 @@
 #include "RenderTargetOpenGL.h"
 #include "Log.h"
 
-namespace Zephyrus::Render {
+namespace Zephyrus::Render 
+{
     RenderTargetOpenGL::RenderTargetOpenGL(int pWidth, int pHeight)
         : mWidth(pWidth), mHeight(pHeight)
     {
         RenderTargetOpenGL::initRenderTarget();
     }
+
     RenderTargetOpenGL::~RenderTargetOpenGL()
     {
         RenderTargetOpenGL::destroyRenderTarget();
