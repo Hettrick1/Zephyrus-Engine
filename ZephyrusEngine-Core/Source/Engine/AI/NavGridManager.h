@@ -62,6 +62,7 @@ namespace Zephyrus::AI
 		std::unique_ptr<Impl> mImpl;
 
 	public:
+		NavGridManager() = delete;
 		/// Constructs a navigation grid manager.
 		explicit NavGridManager(ISceneContext* pContext);
 		/// Destructs the navigation grid manager.

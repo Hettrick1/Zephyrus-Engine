@@ -25,7 +25,13 @@ namespace Zephyrus::Material
         /// Constructs a material instance.
         MaterialInstance() = default;
         /// Destructs the material instance.
-        ~MaterialInstance() override = default;
+        ~MaterialInstance() override;
+
+        /// Copies the material instance.
+        MaterialInstance(const MaterialInstance& pOther);
+        /// Assigns the material instance.
+        MaterialInstance& operator=(const MaterialInstance& pOther);
+
         /// Sets the base material.
         void SetMaterial(IMaterial* pNewMaterial);
         /// Clears an override.

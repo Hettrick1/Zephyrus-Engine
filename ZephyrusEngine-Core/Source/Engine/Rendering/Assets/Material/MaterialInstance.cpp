@@ -6,6 +6,52 @@
 
 namespace Zephyrus::Material
 {
+	MaterialInstance::~MaterialInstance()
+	{
+		if (mBaseMaterial)
+		{
+			mBaseMaterial->RemoveMaterialListener(this);
+			mBaseMaterial = nullptr;
+		}
+	}
+
+	MaterialInstance::MaterialInstance(const MaterialInstance& pOther)
+		: mBaseMaterial(pOther.mBaseMaterial)
+		, mFloatOverrides(pOther.mFloatOverrides)
+		, mIntOverrides(pOther.mIntOverrides)
+		, mVector2DOverrides(pOther.mVector2DOverrides)
+		, mVector3DOverrides(pOther.mVector3DOverrides)
+		, mVector4DOverrides(pOther.mVector4DOverrides)
+		, mMatrix4DOverrides(pOther.mMatrix4DOverrides)
+		, mTextureOverrides(pOther.mTextureOverrides)
+	{
+		if (mBaseMaterial)
+			mBaseMaterial->AddMaterialListener(this);
+	}
+
+	MaterialInstance& MaterialInstance::operator=(const MaterialInstance& pOther)
+	{
+		if (this == &pOther)
+			return *this;
+
+		if (mBaseMaterial)
+			mBaseMaterial->RemoveMaterialListener(this);
+
+		mBaseMaterial = pOther.mBaseMaterial;
+		mFloatOverrides = pOther.mFloatOverrides;
+		mIntOverrides = pOther.mIntOverrides;
+		mVector2DOverrides = pOther.mVector2DOverrides;
+		mVector3DOverrides = pOther.mVector3DOverrides;
+		mVector4DOverrides = pOther.mVector4DOverrides;
+		mMatrix4DOverrides = pOther.mMatrix4DOverrides;
+		mTextureOverrides = pOther.mTextureOverrides;
+
+		if (mBaseMaterial)
+			mBaseMaterial->AddMaterialListener(this);
+
+		return *this;
+	}
+
 	void MaterialInstance::SetMaterial(IMaterial* pNewMaterial)
 	{
 		if (mBaseMaterial)

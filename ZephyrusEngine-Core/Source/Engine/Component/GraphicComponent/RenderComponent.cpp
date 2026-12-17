@@ -10,7 +10,6 @@ namespace Zephyrus::ActorComponent
 	RenderComponent::RenderComponent(Actor* pOwner, const std::string& pName, const std::string& pDefaultMat)
 		: Component(pOwner, pName)
 	{
-		mMaterial = Material::MaterialInstance();
 		auto mat = Assets::AssetsManager::GetInstance().LoadMaterial(pDefaultMat);
 		SetMaterial(mat);
 		auto reader = mOwner->GetSceneContext()->GetSerializationFactory()->CreateDeserializer();
