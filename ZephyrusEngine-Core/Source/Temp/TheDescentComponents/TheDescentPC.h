@@ -13,7 +13,8 @@ using Zephyrus::Inputs::InputManager;
 using Zephyrus::Inputs::BooleanActions;
 using Zephyrus::Inputs::Axis2DAction;
 
-namespace Zephyrus::ActorComponent {
+namespace Zephyrus::ActorComponent 
+{
     class TheDescentPC : public Component
     {
     private:

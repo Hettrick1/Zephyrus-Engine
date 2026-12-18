@@ -70,8 +70,8 @@ namespace Zephyrus
             Vector2D currentCursorPos = Vector2D(ImGui::GetMousePos().x, ImGui::GetMousePos().y);
 
             Rectangle2D popup;
-            popup.position = Vector2D(ImGui::GetWindowPos().x, ImGui::GetWindowPos().y);
-            popup.dimensions = Vector2D(ImGui::GetWindowSize().x, ImGui::GetWindowSize().y);
+            popup.Position = Vector2D(ImGui::GetWindowPos().x, ImGui::GetWindowPos().y);
+            popup.Dimensions = Vector2D(ImGui::GetWindowSize().x, ImGui::GetWindowSize().y);
 
             if (HidePopUpCheck && !popup.IsPointInside(currentCursorPos, 10.0f))
             {

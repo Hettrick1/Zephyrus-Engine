@@ -15,6 +15,8 @@ using Zephyrus::Inputs::Axis2DAction;
 
 namespace Zephyrus::ActorComponent
 {
+	/// Represents a Doom player controller component
+	/// TODO : Remove this component, it's obsolete
 	class DoomPC : public Component
 	{
 	public:

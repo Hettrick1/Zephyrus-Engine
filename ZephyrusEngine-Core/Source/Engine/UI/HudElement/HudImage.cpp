@@ -12,8 +12,8 @@ namespace Zephyrus::UI {
     void HudImage::Draw(Zephyrus::Render::IRenderer& pRenderer)
     {
         Rectangle2D rect;
-        rect.dimensions = { mWidth, mHeight };
-        rect.position = mPosition;
+        rect.Dimensions = { mWidth, mHeight };
+        rect.Position = mPosition;
         glDisable(GL_CULL_FACE);
         pRenderer.DrawHudImage(mTexture, rect, mOrigin, mTint);
     }

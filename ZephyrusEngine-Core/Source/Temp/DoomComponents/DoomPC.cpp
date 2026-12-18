@@ -84,8 +84,6 @@ namespace Zephyrus::ActorComponent
 				body->setLinearVelocity(smoothVel);
 			
 				moveDir.Normalize();
-
-				//ZP_CORE_LOAD(Physics::FromBtVec3(body->getLinearVelocity()).ToString());
 			}
 		}
 	}

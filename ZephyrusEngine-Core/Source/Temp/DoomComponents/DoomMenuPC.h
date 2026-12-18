@@ -17,6 +17,8 @@ using Zephyrus::Inputs::Axis2DAction;
 
 namespace Zephyrus::ActorComponent
 {
+	/// Represents a DoomMenuPC
+	/// TODO : Remove this component, it's obsolete
 	class DoomMenuPC : public Component
 	{
 	private:

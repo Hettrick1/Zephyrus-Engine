@@ -2,9 +2,10 @@
 
 #include "Vector3D.h"
 
+/// Represents a four-dimensional vector.
 class Vector4D
 {
-    friend class Matrix4D;
+	friend class Matrix4D;
 
 public:
 	float x;
@@ -12,50 +13,54 @@ public:
 	float z;
 	float w;
 
-	Vector3D xyz;
-
+	/// Constructs a zero vector.
 	Vector4D()
 		:x(0.0f)
-		,y(0.0f)
-		,z(0.0f)
-		,w(0.0f)
-		,xyz(Vector3D(0,0,0))
-	{}
+		, y(0.0f)
+		, z(0.0f)
+		, w(0.0f)
+	{
+	}
 
+	/// Constructs a vector from its components.
 	explicit Vector4D(float inX, float inY, float inZ, float inW)
 		:x(inX)
-		,y(inY)
-		,z(inZ)
-		,w(inW)
-		, xyz(Vector3D(inX, inY, inZ))
-	{}
+		, y(inY)
+		, z(inZ)
+		, w(inW)
+	{
+	}
+	/// Constructs a vector with the same value on each component.
 	explicit Vector4D(float in)
 		:x(in)
 		, y(in)
 		, z(in)
 		, w(in)
-		, xyz(Vector3D(in, in, in))
-	{}
+	{
+	}
+	/// Constructs a vector from a vector and a W component.
 	explicit Vector4D(Vector3D in, float x = 1.0f)
 		:x(in.x)
 		, y(in.y)
 		, z(in.z)
 		, w(x)
-		, xyz(Vector3D(in.x, in.y, in.z))
 	{
 	}
 
+	/// Returns the squared length of the vector.
 	float LengthSqr() const;
+	/// Returns the length of the vector.
 	float Length() const;
+	/// Normalizes the vector.
 	void Normalize();
 
-	// Cast to a const float pointer
+	/// Returns a pointer to the components.
 	const float* GetAsFloatPtr() const
 	{
 		return reinterpret_cast<const float*>(&x);
 	}
 
-	// Set all four components in one line
+	/// Sets the four components of the vector.
 	void Set(float inX, float inY, float inZ, float inW)
 	{
 		x = inX;
@@ -64,54 +69,61 @@ public:
 		w = inW;
 	}
 
+	/// Returns the X, Y and Z components.
+	inline Vector3D xyz() const
+	{
+		return Vector3D(x, y, z);
+	}
+
+	/// Returns the component at an index.
 	float& operator[](int i)
 	{
 		return *(reinterpret_cast<float*>(&x) + i);
 	}
 
-		// Vector addition (a + b)
+	/// Adds two vectors.
 	friend Vector4D operator+(const Vector4D& a, const Vector4D& b)
 	{
 		return Vector4D(a.x + b.x, a.y + b.y, a.z + b.z, a.w + b.w);
 	}
 
-	// Vector subtraction (a - b)
+	/// Subtracts two vectors.
 	friend Vector4D operator-(const Vector4D& a, const Vector4D& b)
 	{
 		return Vector4D(a.x - b.x, a.y - b.y, a.z - b.z, a.w - b.w);
 	}
 
-	// Component-wise multiplication
+	/// Multiplies two vectors component by component.
 	friend Vector4D operator*(const Vector4D& left, const Vector4D& right)
 	{
 		return Vector4D(left.x * right.x, left.y * right.y, left.z * right.z, left.w * right.w);
 	}
 
-	// Scalar multiplication
+	/// Multiplies a vector by a scalar.
 	friend Vector4D operator*(const Vector4D& vec, float scalar)
 	{
 		return Vector4D(vec.x * scalar, vec.y * scalar, vec.z * scalar, vec.w * scalar);
 	}
 
-	// Scalar multiplication
+	/// Multiplies a scalar by a vector.
 	friend Vector4D operator*(float scalar, const Vector4D& vec)
 	{
 		return Vector4D(vec.x * scalar, vec.y * scalar, vec.z * scalar, vec.w * scalar);
 	}
 
-	// Component-wise division
+	/// Divides two vectors component by component.
 	friend Vector4D operator/(const Vector4D& left, const Vector4D& right)
 	{
 		return Vector4D(left.x / right.x, left.y / right.y, left.z / right.z, left.w / right.w);
 	}
 
-	// Scalar multiplication
+	/// Divides a vector by a scalar.
 	friend Vector4D operator/(const Vector4D& vec, float scalar)
 	{
 		return Vector4D(vec.x / scalar, vec.y / scalar, vec.z / scalar, vec.w / scalar);
 	}
 
-	// Scalar /=
+	/// Divides the vector by a scalar.
 	Vector4D& operator/=(float scalar)
 	{
 		x /= scalar;
@@ -121,7 +133,7 @@ public:
 		return *this;
 	}
 
-	// Scalar *=
+	/// Multiplies the vector by a scalar.
 	Vector4D& operator*=(float scalar)
 	{
 		x *= scalar;
@@ -131,7 +143,7 @@ public:
 		return *this;
 	}
 
-	// Vector +=
+	/// Adds a vector.
 	Vector4D& operator+=(const Vector4D& right)
 	{
 		x += right.x;
@@ -141,7 +153,7 @@ public:
 		return *this;
 	}
 
-	// Vector -=
+	/// Subtracts a vector.
 	Vector4D& operator-=(const Vector4D& right)
 	{
 		x -= right.x;
@@ -151,7 +163,7 @@ public:
 		return *this;
 	}
 
-	// Normalize the provided vector
+	/// Returns a normalized copy of a vector.
 	static Vector4D Normalize(const Vector4D& vec)
 	{
 		Vector4D temp = vec;
@@ -159,13 +171,13 @@ public:
 		return temp;
 	}
 
-	// Dot product between two vectors (a dot b)
+	/// Returns the dot product of the X, Y, and Z components.
 	static float Dot(const Vector4D& a, const Vector4D& b)
 	{
 		return (a.x * b.x + a.y * b.y + a.z * b.z);
 	}
 
-	// Cross product between two vectors (a cross b)
+	/// Returns the cross product of the X, Y, and Z components.
 	static Vector4D Cross(const Vector4D& a, const Vector4D& b)
 	{
 		Vector4D temp;
@@ -175,16 +187,15 @@ public:
 		return temp;
 	}
 
-	// Lerp from A to B by f
+	/// Interpolates linearly between two vectors.
 	static Vector4D Lerp(const Vector4D& a, const Vector4D& b, float f)
 	{
 		return Vector4D(a + f * (b - a));
 	}
 
-	// Reflect V about (normalized) N
+	/// Reflects a vector about a normalized normal.
 	static Vector4D Reflect(const Vector4D& v, const Vector4D& n)
 	{
 		return v - 2.0f * Vector4D::Dot(v, n) * n;
 	}
-
 };

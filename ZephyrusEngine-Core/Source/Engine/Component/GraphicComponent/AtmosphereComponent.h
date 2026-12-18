@@ -29,8 +29,8 @@ namespace Zephyrus::ActorComponent
         inline float GetFogStart() const { return mFogStart; }
         /// Returns the end distance of the fog.
         inline float GetFogEnd() const { return mFogEnd; }
-        /// Returns the color of the fog.
-        inline Vector3D GetFogColor() const { return mFogColor.xyz; }
+        /// Returns the color of the fog without alpha.
+        inline Vector3D GetFogColor() const { return mFogColor.xyz(); }
     };
 
 }

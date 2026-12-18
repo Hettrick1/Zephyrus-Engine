@@ -54,12 +54,12 @@ namespace Zephyrus::Scenes
 		if (mTime > 0.2f && mTime < 0.7)
 		{
 			float alpha1 = (mTime - 0.2f) * 2;
-			mZephyrusText->SetColor(Vector4D(mZephyrusText->GetColor().xyz, alpha1));
+			mZephyrusText->SetColor(Vector4D(mZephyrusText->GetColor().xyz(), alpha1));
 		}
 		if (mTime > 2.1f && mTime < 2.6)
 		{
 			float alpha2 = (mTime - 2.1f) * 2;
-			mStudioText->SetColor(Vector4D(mStudioText->GetColor().xyz, alpha2));
+			mStudioText->SetColor(Vector4D(mStudioText->GetColor().xyz(), alpha2));
 		}
 		if (mTime > 3.0f)
 		{

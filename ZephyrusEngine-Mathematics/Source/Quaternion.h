@@ -3,6 +3,7 @@
 #include "Maths.h"
 #include "Vector3D.h"
 
+/// Represents a rotation.
 class Quaternion
 {
 public:
@@ -11,18 +12,18 @@ public:
 	float z;
 	float w;
 
+	/// Constructs an identity quaternion.
 	Quaternion()
 	{
 		*this = Quaternion::Identity;
 	}
 
-	// This directly sets the quaternion components --
-	// don't use for axis/angle
+	/// Constructs a quaternion from its components, not from an axis and an angle.
 	explicit Quaternion(float inX, float inY, float inZ, float inW);
 
-	// Construct the quaternion from an axis and angle
-	// It is assumed that axis is already normalized,
-	// and the angle is in radians
+	/// Constructs a quaternion from an axis and an angle.
+	/// @param axis The axis, which must be normalized.
+	/// @param angle The angle, in radians.
 	explicit Quaternion(const Vector3D& axis, float angle);
 	explicit Quaternion(const Vector3D& axis);
 
@@ -31,46 +32,55 @@ public:
 		return btQuaternion(x, y, z, w);
 	}*/
 
+	/// Rotates a vector by a quaternion.
 	friend Vector3D operator*(const Quaternion& q, const Vector3D& v)
 	{
-		Quaternion qv(0, v.x, v.y, v.z); 
+		Quaternion qv(0, v.x, v.y, v.z);
 		Quaternion qr = q;
 		qr.Normalize();
-		
+
 		Quaternion qvRotated = qr * qv * qr.ConjugateQuat();
-		
+
 		return Vector3D(qvRotated.x, qvRotated.y, qvRotated.z);
 	}
 
+	/// Multiplies two quaternions.
 	friend Quaternion operator*(const Quaternion& q, const Quaternion& p)
 	{
 		float w = q.w * p.w - q.x * p.x - q.y * p.y - q.z * p.z;
 		float x = q.w * p.x + q.x * p.w + q.y * p.z - q.z * p.y;
 		float y = q.w * p.y - q.x * p.z + q.y * p.w + q.z * p.x;
 		float z = q.w * p.z + q.x * p.y - q.y * p.x + q.z * p.w;
-		
+
 		return Quaternion(x, y, z, w);
 	}
 
+	/// Sets the components of the quaternion.
 	void Set(float inX, float inY, float inZ, float inW);
+	/// Conjugates the quaternion.
 	void Conjugate();
+	/// Normalizes the quaternion.
 	void Normalize();
 
+	/// Returns the conjugate of the quaternion.
 	Quaternion ConjugateQuat();
 
+	/// Returns the squared length of the quaternion.
 	float LengthSqr() const
 	{
 		return (x * x + y * y + z * z + w * w);
 	}
 
+	/// Returns the length of the quaternion.
 	float Length() const
 	{
 		return zpMaths::Sqrt(LengthSqr());
 	}
 
+	/// Converts the quaternion to Euler angles, in degrees.
 	Vector3D ToEuler() const;
 
-	// Normalize the provided quaternion
+	/// Returns a normalized copy of a quaternion.
 	static Quaternion Normalize(const Quaternion& q)
 	{
 		Quaternion retVal = q;
@@ -78,7 +88,7 @@ public:
 		return retVal;
 	}
 
-	// Linear interpolation
+	/// Interpolates linearly between two quaternions.
 	static Quaternion Lerp(const Quaternion& a, const Quaternion& b, float f)
 	{
 		Quaternion retVal;
@@ -90,12 +100,13 @@ public:
 		return retVal;
 	}
 
+	/// Returns the dot product of two quaternions.
 	static float Dot(const Quaternion& a, const Quaternion& b)
 	{
 		return a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;
 	}
 
-	// Spherical Linear Interpolation
+	/// Interpolates spherically between two quaternions.
 	static Quaternion Slerp(const Quaternion& a, const Quaternion& b, float f)
 	{
 		float rawCosm = Quaternion::Dot(a, b);
@@ -137,8 +148,7 @@ public:
 		return retVal;
 	}
 
-	// Concatenate
-	// Rotate by q FOLLOWED BY p
+	/// Combines two rotations, q followed by p.
 	static Quaternion Concatenate(const Quaternion& q, const Quaternion& p)
 	{
 		Quaternion retVal;
@@ -159,9 +169,13 @@ public:
 		return retVal;
 	}
 
+	/// Converts the quaternion to a column-major matrix.
 	class Matrix4D AsMatrix() const;
 
+	/// Converts the quaternion to a row-major matrix.
 	class Matrix4DRow AsMatrixRow() const;
 
+	/// The identity quaternion.
 	static const Quaternion Identity;
+
 };

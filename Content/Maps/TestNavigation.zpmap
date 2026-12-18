@@ -6,7 +6,7 @@
             "name": "CubeActor",
             "state": "active",
             "transform": {
-                "position": [0.0, 0.0, -1.508],
+                "position": [0.0, 0.0, -1.50800001],
                 "rotation": [0.0, 0.0, 0.0],
                 "size": [100.0, 100.0, 1.0]
             },
@@ -51,7 +51,7 @@
             "name": "PlayerStart",
             "state": "active",
             "transform": {
-                "position": [0.0, 0.0, 7.782],
+                "position": [0.0, 0.0, 7.78200006],
                 "rotation": [0.0, 0.0, 0.0],
                 "size": [1.0, 1.0, 1.0]
             },
@@ -94,7 +94,7 @@
             "name": "NavGridVolume",
             "state": "active",
             "transform": {
-                "position": [0.0, 0.0, 1.128],
+                "position": [0.0, 0.0, 1.12800002],
                 "rotation": [0.0, 0.0, 0.0],
                 "size": [1.0, 1.0, 1.0]
             },
@@ -121,7 +121,7 @@
             "name": "CubeActor",
             "state": "active",
             "transform": {
-                "position": [4.734, 0.0, 0.0],
+                "position": [4.7340002, 0.0, 0.0],
                 "rotation": [0.0, 0.0, 0.0],
                 "size": [1.0, 1.0, 1.0]
             },
@@ -211,8 +211,8 @@
             "name": "CubeActor",
             "state": "active",
             "transform": {
-                "position": [-3.726, -7.888, 0.861],
-                "rotation": [89.0, 0.0, 45.0],
+                "position": [-3.72600007, -7.88800001, 0.861],
+                "rotation": [89.0, 0.0, 45.00000381],
                 "size": [1.0, 1.0, 12.0]
             },
             "components": [{
@@ -257,7 +257,7 @@
             "state": "active",
             "actorTags": ["AI"],
             "transform": {
-                "position": [-7.635, 4.164, -0.006],
+                "position": [-7.63500022, 4.16400003, -0.00679866],
                 "rotation": [0.0, 0.0, 0.0],
                 "size": [1.0, 1.0, 1.0]
             },
@@ -303,7 +303,7 @@
                         "isQuery": false,
                         "ignoreSelf": true,
                         "radius": 0.5,
-                        "height": 1.299
+                        "height": 1.29900002
                     }
                 }, {
                     "type": "RigidbodyComponent",
@@ -328,8 +328,8 @@
             "name": "ModifierVolume",
             "state": "active",
             "transform": {
-                "position": [16.177, 14.956, 0.824],
-                "rotation": [0.0, 0.0, 45.0],
+                "position": [16.17700004, 14.95600032, 0.824],
+                "rotation": [0.0, 0.0, 45.00000381],
                 "size": [1.0, 1.0, 1.0]
             },
             "components": [{
@@ -350,7 +350,7 @@
             "name": "ModifierVolume",
             "state": "active",
             "transform": {
-                "position": [-12.498, 10.802, 0.0],
+                "position": [-12.49800014, 10.80200004, 0.0],
                 "rotation": [0.0, 0.0, 0.0],
                 "size": [1.0, 1.0, 1.0]
             },
@@ -364,6 +364,29 @@
                         "relativeRotation": [0.0, 0.0, 0.0],
                         "volumeSize": [4.0, 4.0, 5.0],
                         "weight": 4.0
+                    }
+                }]
+        }, {
+            "prefabName": "5fe3f128-ef62-46a8-b643-ce517f4e9742",
+            "uuid": "3d56cf0c-dd3a-476d-b338-e164ecd7bb49",
+            "name": "AtmosphereActor",
+            "state": "active",
+            "transform": {
+                "position": [0.0, 0.0, 0.0],
+                "rotation": [0.0, 0.0, 0.0],
+                "size": [1.0, 1.0, 1.0]
+            },
+            "components": [{
+                    "type": "AtmosphereComponent",
+                    "componentId": "AtmosphereComponent1",
+                    "componentName": "AtmosphereComponent",
+                    "properties": {
+                        "relativePosition": [0.0, 0.0, 0.0],
+                        "relativeSize": [1.0, 1.0, 1.0],
+                        "relativeRotation": [0.0, 0.0, 0.0],
+                        "fogStart": 50.0,
+                        "fogEnd": 200.0,
+                        "fogColor": [0.40611356, 0.40611356, 0.40611356, 1.0]
                     }
                 }]
         }]

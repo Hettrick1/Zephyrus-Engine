@@ -108,8 +108,7 @@ namespace Zephyrus::ActorComponent
 
 		auto playerRef = mOwner->GetScene().GetPlayerRef();
 
-		// bilboard
-		//Vector3D camPos = SceneManager::ActiveScene->GetCameraManager()->GetActiveCamera()->GetWorldTransform().GetTranslation();
+		// billboard
 		Vector3D camPos = mOwner->GetSceneContext()->GetCameraManager()->GetActiveCamera()->GetWorldTransform().GetTranslation();
 		Vector3D direction = camPos - mOwner->GetTransformComponent().GetPosition();
 

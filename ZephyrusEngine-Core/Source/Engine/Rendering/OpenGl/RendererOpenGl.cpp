@@ -378,11 +378,11 @@ namespace Zephyrus::Render {
 		mSpriteShaderProgram->Use();
 		mSpriteShaderProgram->SetMatrix4Row("uViewProj", mSpriteViewProj);
 		Vector3D adjustedPosition = Vector3D(
-			pRect.position.x - (pOrigin.x * pRect.dimensions.x),
-			pRect.position.y - (pOrigin.y * pRect.dimensions.y),
+			pRect.Position.x - (pOrigin.x * pRect.Dimensions.x),
+			pRect.Position.y - (pOrigin.y * pRect.Dimensions.y),
 			0
 		);
-		Matrix4DRow scaleMat = Matrix4DRow::CreateScale(Vector3D(pRect.dimensions.x, pRect.dimensions.y, 0));
+		Matrix4DRow scaleMat = Matrix4DRow::CreateScale(Vector3D(pRect.Dimensions.x, pRect.Dimensions.y, 0));
 		Matrix4DRow world = scaleMat * Matrix4DRow::CreateTranslation(adjustedPosition);
 		mSpriteShaderProgram->SetMatrix4Row("uWorldTransform", world);
 		mSpriteShaderProgram->SetVector4f("uTint", pTint);

@@ -17,6 +17,8 @@ using Zephyrus::UI::TextAlignment;
 
 namespace Zephyrus::ActorComponent
 {
+	/// Represents a DoomPlayerComponent
+	/// TODO : Remove this component, it's obsolete
 	class DoomPlayerComponent : public Component
 	{
 	private:
