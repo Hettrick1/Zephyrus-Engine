@@ -1,6 +1,7 @@
 # Directories
 .vs/
 Binaries/
+Doxygen/
 
 # Files
 *.vcxproj

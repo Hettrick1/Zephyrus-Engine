@@ -77,7 +77,7 @@ PROJECT_ICON           =
 # est entre, il sera relatif à l'emplacement ou Doxygen a été lance. Si laissé
 # vide, le répertoire courant sera utilisé.
 
-OUTPUT_DIRECTORY       =
+OUTPUT_DIRECTORY       = Doxygen
 
 # Si la balise CREATE_SUBDIRS est définie à YES, Doxygen créera jusqu'à 4096
 # sous-répertoires (sur 2 niveaux) sous le répertoire de sortie de chaque format
@@ -1098,7 +1098,7 @@ WARN_LOGFILE           = E:/02.Prog/Git/Zephyrus-Engine/Doxygen/doxygen_warnings
 # EXTENSION_MAPPING
 # Note : Si cette balise est vide, le répertoire courant est recherche.
 
-INPUT                  = E:/02.Prog/Git/Zephyrus-Engine/ZephyrusEngine-Core
+INPUT                  = ZephyrusEngine-Core
 
 # Cette balise peut être utilisée pour spécifier l'encodage de caractères des
 # fichiers sources que Doxygen analyse. Interne Doxygen utilise l'encodage
@@ -1519,7 +1519,7 @@ GENERATE_HTML          = YES
 # Le répertoire par défaut est : html.
 # Cette balise nécessite que la balise GENERATE_HTML soit définie sur YES.
 
-HTML_OUTPUT            = E:/02.Prog/Git/Zephyrus-Engine/Doxygen/html
+HTML_OUTPUT            = Doxygen/html
 
 # La balise HTML_FILE_EXTENSION peut être utilisée pour spécifier l'extension de
 # fichier pour chaque page HTML générée (par exemple: .htm, .php, .asp).

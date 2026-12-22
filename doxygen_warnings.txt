@@ -1,0 +1,37 @@
+C:/Users/evann/Documents/GitHub/Zephyrus-Engine/ZephyrusEngine-Core/Source/Engine/Factory/IPrefabFactory.h:31: warning: The following parameters of IPrefabFactory::SpawnActorFromPrefab(Scene *pScene, const std::string &pPrefabId, const Vector3D &pInitialPos=0, const Vector3D &pInitialRot=0, const Vector3D &pInitialSize=1)=0 are not documented:
+  parameter 'pScene'
+  parameter 'pPrefabId'
+  parameter 'pInitialPos'
+  parameter 'pInitialSize'
+C:/Users/evann/Documents/GitHub/Zephyrus-Engine/ZephyrusEngine-Core/Source/Engine/Factory/IPrefabFactory.h:31: warning: The following parameters of Zephyrus::Factory::IPrefabFactory::SpawnActorFromPrefab(Scene *pScene, const std::string &pPrefabId, const Vector3D &pInitialPos=0, const Vector3D &pInitialRot=0, const Vector3D &pInitialSize=1)=0 are not documented:
+  parameter 'pScene'
+  parameter 'pPrefabId'
+  parameter 'pInitialPos'
+  parameter 'pInitialSize'
+C:/Users/evann/Documents/GitHub/Zephyrus-Engine/ZephyrusEngine-Core/Source/Engine/Factory/IPrefabFactory.h:31: warning: The following parameters of Zephyrus::Factory::PrefabFactory::SpawnActorFromPrefab(Scene *pScene, const std::string &pPrefabId, const Vector3D &pInitialPos=0, const Vector3D &pInitialRot=0, const Vector3D &pInitialSize=1) are not documented:
+  parameter 'pScene'
+  parameter 'pPrefabId'
+  parameter 'pInitialPos'
+  parameter 'pInitialSize'
+C:/Users/evann/Documents/GitHub/Zephyrus-Engine/ZephyrusEngine-Core/Source/Engine/Rendering/OpenGl/DebugRenderer.h:35: warning: The following parameter of Zephyrus::Render::DebugRenderer::AddDebugLine(const Zephyrus::Debug::DebugLine &pLine, int index=-1) is not documented:
+  parameter 'pLine'
+C:/Users/evann/Documents/GitHub/Zephyrus-Engine/ZephyrusEngine-Core/Source/Engine/Rendering/OpenGl/DebugRenderer.h:40: warning: The following parameter of Zephyrus::Render::DebugRenderer::AddDebugBox(const Zephyrus::Debug::DebugBox &pBox, int index=-1) is not documented:
+  parameter 'pBox'
+C:/Users/evann/Documents/GitHub/Zephyrus-Engine/ZephyrusEngine-Core/Source/Engine/Rendering/OpenGl/DebugRenderer.h:43: warning: The following parameter of Zephyrus::Render::DebugRenderer::AddDebugArrow(const Zephyrus::Debug::Debug2DArrow &pBox, int index=-1) is not documented:
+  parameter 'pBox'
+C:/Users/evann/Documents/GitHub/Zephyrus-Engine/ZephyrusEngine-Core/Source/Engine/Rendering/OpenGl/DebugRenderer.h:62: warning: argument 'index' of command @param is not found in the argument list of Zephyrus::Render::DebugRenderer::FlushDebugLines(int pIndex=-1)
+C:/Users/evann/Documents/GitHub/Zephyrus-Engine/ZephyrusEngine-Core/Source/Engine/Rendering/OpenGl/DebugRenderer.h:62: warning: The following parameter of Zephyrus::Render::DebugRenderer::FlushDebugLines(int pIndex=-1) is not documented:
+  parameter 'pIndex'
+C:/Users/evann/Documents/GitHub/Zephyrus-Engine/ZephyrusEngine-Core/Source/Engine/Rendering/OpenGl/DebugRenderer.h:65: warning: argument 'index' of command @param is not found in the argument list of Zephyrus::Render::DebugRenderer::FlushDebugBoxes(int pIndex=-1)
+C:/Users/evann/Documents/GitHub/Zephyrus-Engine/ZephyrusEngine-Core/Source/Engine/Rendering/OpenGl/DebugRenderer.h:65: warning: The following parameter of Zephyrus::Render::DebugRenderer::FlushDebugBoxes(int pIndex=-1) is not documented:
+  parameter 'pIndex'
+C:/Users/evann/Documents/GitHub/Zephyrus-Engine/ZephyrusEngine-Core/Source/Engine/Rendering/OpenGl/DebugRenderer.h:68: warning: argument 'index' of command @param is not found in the argument list of Zephyrus::Render::DebugRenderer::FlushDebugArrows(int pIndex=-1)
+C:/Users/evann/Documents/GitHub/Zephyrus-Engine/ZephyrusEngine-Core/Source/Engine/Rendering/OpenGl/DebugRenderer.h:68: warning: The following parameter of Zephyrus::Render::DebugRenderer::FlushDebugArrows(int pIndex=-1) is not documented:
+  parameter 'pIndex'
+C:/Users/evann/Documents/GitHub/Zephyrus-Engine/ZephyrusEngine-Core/Source/Engine/Rendering/OpenGl/TextRenderer.h:47: warning: The following parameters of Zephyrus::Render::TextRenderer::RenderText(std::string pText, const Vector2D &pPos, float pScale, Vector4D pColor, Assets::IFont *pFont, TextAlignment pAlignment, IShaderProgram *pShaderProgram=nullptr) are not documented:
+  parameter 'pText'
+  parameter 'pScale'
+  parameter 'pColor'
+  parameter 'pFont'
+  parameter 'pAlignment'
+  parameter 'pShaderProgram'
