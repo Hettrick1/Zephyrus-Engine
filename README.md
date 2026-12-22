@@ -10,12 +10,12 @@ The objective of Zephyrus is to serve both as a **technical sandbox** for experi
 
 ---
 
-## ⚠️ Warning: Outdated Documentation (WIP)
+## Documentation
 
-> **The current documentation is out of date.** > Some recent engine features are not yet documented, and the code architecture has changed a lot.
-> An update is planned soon.
+Here you will find the documentation for the Zephyrus-Engine-Core library. For now, only the main library is documented. An update including documentation for the editor is planned for the near future.
+> This documentation is automatically generated using Doxygen. If you find any errors, I would greatly appreciate it if you could let me know so I can correct them.
 
-📚 [View Documentation (Old Version)](https://sites.google.com/artfx.fr/zephyrus-engine-wiki/home)
+📚 [View Documentation](https://hettrick1.github.io/Zephyrus-Engine/)
 
 ---
 
@@ -46,7 +46,8 @@ The objective of Zephyrus is to serve both as a **technical sandbox** for experi
 
 ## 🚀 How to Run
 
-Go to 📁 Scripts and run the windows one, then open the solution.
+Go to 📁 Scripts and run the Setup-Windows.bat file, then open the created visual studio solution. 
+I use Premake5 to generate thoses files.
 
 ---
 
