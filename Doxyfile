@@ -199,7 +199,7 @@ FULL_PATH_NAMES        = YES
 # chemins relatifs, qui seront relatifs au répertoire ou Doxygen est lance.
 # Cette balise nécessite que la balise FULL_PATH_NAMES soit définie sur YES.
 
-STRIP_FROM_PATH        = E:/02.Prog/Git/Zephyrus-Engine
+STRIP_FROM_PATH        =
 
 # La balise STRIP_FROM_INC_PATH peut être utilisée pour retirer une partie
 # définie par l'utilisateur du chemin mentionne dans la documentation d'une
@@ -1085,7 +1085,7 @@ WARN_LINE_FORMAT       = "at line $line of file $file"
 # standard. Lorsqu'un fichier - est spécifié, les messages d'avertissement et
 # d'erreur sont écrits vers la sortie standard (stdout).
 
-WARN_LOGFILE           = E:/02.Prog/Git/Zephyrus-Engine/Doxygen/doxygen_warnings.txt
+WARN_LOGFILE           =
 
 #---------------------------------------------------------------------------
 # Options de configuration relatives aux fichiers d'entrée
@@ -1519,7 +1519,7 @@ GENERATE_HTML          = YES
 # Le répertoire par défaut est : html.
 # Cette balise nécessite que la balise GENERATE_HTML soit définie sur YES.
 
-HTML_OUTPUT            = Doxygen/html
+HTML_OUTPUT            = html
 
 # La balise HTML_FILE_EXTENSION peut être utilisée pour spécifier l'extension de
 # fichier pour chaque page HTML générée (par exemple: .htm, .php, .asp).
