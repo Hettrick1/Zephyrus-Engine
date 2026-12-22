@@ -44,7 +44,7 @@ DOXYFILE_ENCODING      = UTF-8
 # titre de la plupart des pages générées et dans quelques autres endroits.
 # La valeur par défaut est : My Project.
 
-PROJECT_NAME           = Zephyrus-Core
+PROJECT_NAME           = Zephyrus-Engine
 
 # La balise PROJECT_NUMBER peut être utilisée pour entrer un numéro de projet ou
 # de révision. Cela peut être utile pour archiver la documentation générée ou si
@@ -57,7 +57,7 @@ PROJECT_NUMBER         = 1.0
 # devrait donner aux lecteurs une idée rapide du but du projet. Gardez la
 # description courte.
 
-PROJECT_BRIEF          = "Core librairie de Zephyrus-Engine"
+PROJECT_BRIEF          = "Zephyrus-Engine documentation"
 
 # Avec la balise PROJECT_LOGO, on peut spécifier un logo ou une icône qui est
 # inclus dans la documentation. La hauteur maximale du logo ne doit pas dépasser
@@ -70,7 +70,7 @@ PROJECT_LOGO           =
 # les onglets lorsque le document HTML est affiché. Doxygen copiera le logo dans
 # le répertoire de sortie.
 
-PROJECT_ICON           =
+PROJECT_ICON           = Content/Sprites/Icons/ZephyrusLogo.png
 
 # La balise OUTPUT_DIRECTORY est utilisée pour spécifier le chemin (relatif ou
 # absolu) dans lequel la documentation générée sera écrite. Si un chemin relatif
@@ -1098,7 +1098,8 @@ WARN_LOGFILE           =
 # EXTENSION_MAPPING
 # Note : Si cette balise est vide, le répertoire courant est recherche.
 
-INPUT                  = ZephyrusEngine-Core
+INPUT                  = ZephyrusEngine-Core \
+                         ZephyrusEngine-Mathematics
 
 # Cette balise peut être utilisée pour spécifier l'encodage de caractères des
 # fichiers sources que Doxygen analyse. Interne Doxygen utilise l'encodage
